@@ -1,0 +1,36 @@
+PY = .venv/bin/python
+MANAGE = $(PY) manage.py
+
+.PHONY: up down psql run migrations migrate db shell superuser test check
+
+up:
+	docker compose up -d
+
+down:
+	docker compose down
+
+psql:
+	docker compose exec db psql -U django django_temp
+
+run:
+	$(MANAGE) runserver
+
+migrations:
+	$(MANAGE) makemigrations
+
+migrate:
+	$(MANAGE) migrate
+
+db: migrations migrate
+
+shell:
+	$(MANAGE) shell
+
+superuser:
+	$(MANAGE) createsuperuser
+
+test:
+	$(MANAGE) test
+
+check:
+	$(MANAGE) makemigrations --check --dry-run
