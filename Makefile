@@ -1,7 +1,7 @@
 PY = .venv/bin/python
 MANAGE = $(PY) manage.py
 
-.PHONY: up down psql run migrations migrate db shell superuser test check
+.PHONY: up down psql run migrations migrate db shell superuser test check typecheck
 
 up:
 	docker compose up -d
@@ -34,3 +34,6 @@ test:
 
 check:
 	$(MANAGE) makemigrations --check --dry-run
+
+typecheck:
+	$(PY) -m mypy

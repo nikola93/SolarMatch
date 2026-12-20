@@ -1,0 +1,2 @@
+-r requirements.txt
+django-stubs[compatible-mypy]==6.1.3
