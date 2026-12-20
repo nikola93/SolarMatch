@@ -1,12 +1,10 @@
-from django.shortcuts import render
+from django.http import HttpRequest, JsonResponse
 
-TEMPLATE_ROOT = "test_app/"
-
-def hello(request):
-    context = {"name": "Nikola"}
-    return render(request, "test_app/hello.html", context)
+from .models import Item
+from .schemas import ItemListResponse
 
 
-def home(request):
-    context = {"url": "homepage"}
-    return render(request, TEMPLATE_ROOT+"index.html", context)
+def item_list(request: HttpRequest) -> JsonResponse:
+    items = Item.objects.order_by("name")
+    response = ItemListResponse.model_validate({"items": items})
+    return JsonResponse(response.model_dump(mode="json"))
