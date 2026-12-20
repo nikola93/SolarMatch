@@ -1,4 +1,18 @@
-from pydantic import BaseModel, ConfigDict
+from typing import Any
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class ErrorResponse(BaseModel):
+    errors: list[dict[str, Any]]
+
+
+class ItemListRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class ItemSearchRequest(BaseModel):
+    q: str = Field(min_length=1)
 
 
 class ItemResponse(BaseModel):
