@@ -12,8 +12,12 @@ def items() -> None:
     Item.objects.bulk_create([Item(name="Korpa"), Item(name="Kesa"), Item(name="Banana")])
 
 
+def url(name: str) -> str:
+    return reverse(f"api:{name}")
+
+
 def post(client: Client, name: str, body: dict | str):
-    return client.post(reverse(name), body, content_type="application/json")
+    return client.post(url(name), body, content_type="application/json")
 
 
 def names(response) -> list[str]:
@@ -44,7 +48,7 @@ class TestAuthCsrf:
         assert error_types(response) == ["extra_forbidden"]
 
     def test_get_is_not_allowed(self, client):
-        response = client.get(reverse("auth.csrf"))
+        response = client.get(url("auth.csrf"))
 
         assert response.status_code == 405
 
@@ -59,7 +63,7 @@ class TestAuthCsrf:
         token = post(csrf_client, "auth.csrf", {}).cookies["csrftoken"].value
 
         response = csrf_client.post(
-            reverse("items.list"), {}, content_type="application/json", headers={"X-CSRFToken": token}
+            url("items.list"), {}, content_type="application/json", headers={"X-CSRFToken": token}
         )
 
         assert response.status_code == 200
@@ -91,7 +95,7 @@ class TestItemList:
         assert error_types(response) == ["extra_forbidden"]
 
     def test_get_is_not_allowed(self, client):
-        response = client.get(reverse("items.list"))
+        response = client.get(url("items.list"))
 
         assert response.status_code == 405
 
@@ -135,6 +139,6 @@ class TestItemSearch:
         assert error_types(response) == [error_type]
 
     def test_get_is_not_allowed(self, client):
-        response = client.get(reverse("items.search"))
+        response = client.get(url("items.search"))
 
         assert response.status_code == 405
