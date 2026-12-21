@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AuthCsrfData, AuthCsrfErrors, AuthCsrfResponses, ItemListData, ItemListErrors, ItemListResponses, ItemSearchData, ItemSearchErrors, ItemSearchResponses } from './types.gen';
+import type { AuthCsrfData, AuthCsrfErrors, AuthCsrfResponses, ItemsListData, ItemsListErrors, ItemsListResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -33,23 +33,11 @@ export const authCsrf = <ThrowOnError extends boolean = false>(options?: Options
 /**
  * Item List
  */
-export const itemList = <ThrowOnError extends boolean = false>(options?: Options<ItemListData, ThrowOnError>): RequestResult<ItemListResponses, ItemListErrors, ThrowOnError> => (options?.client ?? client).post<ItemListResponses, ItemListErrors, ThrowOnError>({
+export const itemsList = <ThrowOnError extends boolean = false>(options?: Options<ItemsListData, ThrowOnError>): RequestResult<ItemsListResponses, ItemsListErrors, ThrowOnError> => (options?.client ?? client).post<ItemsListResponses, ItemsListErrors, ThrowOnError>({
     url: '/api/items.list',
     ...options,
     headers: {
         'Content-Type': 'application/json',
         ...options?.headers
-    }
-});
-
-/**
- * Item Search
- */
-export const itemSearch = <ThrowOnError extends boolean = false>(options: Options<ItemSearchData, ThrowOnError>): RequestResult<ItemSearchResponses, ItemSearchErrors, ThrowOnError> => (options.client ?? client).post<ItemSearchResponses, ItemSearchErrors, ThrowOnError>({
-    url: '/api/items.search',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
     }
 });

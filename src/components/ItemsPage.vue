@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { keepPreviousData, useQuery } from '@tanstack/vue-query'
 import { computed, ref } from 'vue'
-import { api } from '../api'
+import { itemsListOptions } from '../client/@tanstack/vue-query.gen'
 import { refDebounced } from "@vueuse/core";
 
 const query = ref('')
@@ -13,13 +13,11 @@ const {
   isFetching: loading,
   isError: failed,
   refetch,
-} = useQuery({
-  queryKey: ['items', search],
-  queryFn: ({ signal }) =>
-    search.value ? api.itemsSearch({ q: search.value }, signal) : api.itemsList(signal),
+} = useQuery(() => ({
+  ...itemsListOptions({ body: { q: search.value } }),
   placeholderData: keepPreviousData,
   retry: false,
-})
+}))
 
 const items = computed(() => data.value?.items ?? [])
 </script>

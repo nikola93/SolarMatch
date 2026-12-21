@@ -58,17 +58,10 @@ export type ItemResponse = {
  * ItemListRequest
  */
 export type ItemListRequest = {
-    [key: string]: never;
-};
-
-/**
- * ItemSearchRequest
- */
-export type ItemSearchRequest = {
     /**
      * Q
      */
-    q: string;
+    q?: string;
 };
 
 export type AuthCsrfData = {
@@ -96,52 +89,27 @@ export type AuthCsrfResponses = {
 
 export type AuthCsrfResponse = AuthCsrfResponses[keyof AuthCsrfResponses];
 
-export type ItemListData = {
+export type ItemsListData = {
     body?: ItemListRequest | null;
     path?: never;
     query?: never;
     url: '/api/items.list';
 };
 
-export type ItemListErrors = {
+export type ItemsListErrors = {
     /**
      * Bad Request
      */
     400: ErrorResponse;
 };
 
-export type ItemListError = ItemListErrors[keyof ItemListErrors];
+export type ItemsListError = ItemsListErrors[keyof ItemsListErrors];
 
-export type ItemListResponses = {
+export type ItemsListResponses = {
     /**
      * OK
      */
     200: ItemListResponse;
 };
 
-export type ItemListResponse2 = ItemListResponses[keyof ItemListResponses];
-
-export type ItemSearchData = {
-    body: ItemSearchRequest;
-    path?: never;
-    query?: never;
-    url: '/api/items.search';
-};
-
-export type ItemSearchErrors = {
-    /**
-     * Bad Request
-     */
-    400: ErrorResponse;
-};
-
-export type ItemSearchError = ItemSearchErrors[keyof ItemSearchErrors];
-
-export type ItemSearchResponses = {
-    /**
-     * OK
-     */
-    200: ItemListResponse;
-};
-
-export type ItemSearchResponse = ItemSearchResponses[keyof ItemSearchResponses];
+export type ItemsListResponse = ItemsListResponses[keyof ItemsListResponses];
