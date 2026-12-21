@@ -30,7 +30,7 @@ superuser:
 	$(MANAGE) createsuperuser
 
 test:
-	$(MANAGE) test
+	$(PY) -m pytest
 
 check:
 	$(MANAGE) makemigrations --check --dry-run
