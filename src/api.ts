@@ -35,7 +35,7 @@ function readCookie(name: string): string | undefined {
     ?.split('=')[1]
 }
 
-async function rpc<Res>(name: string, body: object = {}): Promise<Res> {
+async function rpc<Res>(name: string, body: object = {}, signal?: AbortSignal): Promise<Res> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' }
   const csrfToken = readCookie(CSRF_COOKIE)
   if (csrfToken) {
@@ -46,6 +46,7 @@ async function rpc<Res>(name: string, body: object = {}): Promise<Res> {
     method: 'POST',
     headers,
     body: JSON.stringify(body),
+    signal,
   })
 
   if (!response.ok) {
@@ -64,6 +65,7 @@ export async function initApi(): Promise<void> {
 }
 
 export const api = {
-  itemsList: () => rpc<ItemListResponse>('items.list'),
-  itemsSearch: (request: ItemSearchRequest) => rpc<ItemListResponse>('items.search', request),
+  itemsList: (signal?: AbortSignal) => rpc<ItemListResponse>('items.list', {}, signal),
+  itemsSearch: (request: ItemSearchRequest, signal?: AbortSignal) =>
+    rpc<ItemListResponse>('items.search', request, signal),
 }

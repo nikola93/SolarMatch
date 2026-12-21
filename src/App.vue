@@ -1,7 +1,12 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import { useBootstrap } from './bootstrap'
+import ItemsPage from './components/ItemsPage.vue'
+import ServerDownError from "./components/ServerDownError.vue";
+
+const { status, retrying, retry } = useBootstrap()
 </script>
 
 <template>
-  <HelloWorld />
+  <ItemsPage v-if="status === 'ready'" />
+  <ServerDownError :retrying="retrying" :status="status" @retry="retry"/>
 </template>
