@@ -142,3 +142,12 @@ class TestItemSearch:
         response = client.get(url("items.search"))
 
         assert response.status_code == 405
+
+
+class TestOpenapi:
+    def test_every_operation_declares_the_error_response(self, client):
+        spec = client.get(url("openapi-json")).json()
+
+        for path, operations in spec["paths"].items():
+            schema = operations["post"]["responses"]["400"]["content"]["application/json"]["schema"]
+            assert schema == {"$ref": "#/components/schemas/ErrorResponse"}, path
