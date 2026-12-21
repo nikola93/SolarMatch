@@ -9,6 +9,7 @@ def rpc(name, view):
 
 
 urlpatterns = [
+    rpc("auth.csrf", views.auth_csrf),
     rpc("items.list", views.item_list),
     rpc("items.search", views.item_search),
 ]
