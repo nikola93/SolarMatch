@@ -2,11 +2,12 @@ from django.http import HttpRequest
 from django.middleware.csrf import get_token
 from ninja import Router
 
+from config.schemas import ErrorResponse
+
 from .models import Item
 from .schemas import (
     CsrfRequest,
     CsrfResponse,
-    ErrorResponse,
     ItemListRequest,
     ItemListResponse,
 )

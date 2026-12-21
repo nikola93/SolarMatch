@@ -4,8 +4,9 @@ from ninja.errors import HttpError, ValidationError
 from ninja.operation import Operation
 from ninja.utils import check_csrf
 
+from test_app.views import router
+
 from .schemas import ErrorResponse
-from .views import router
 
 
 class Api(NinjaAPI):

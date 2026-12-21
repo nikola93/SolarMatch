@@ -1,10 +1,4 @@
-from typing import Any
-
 from pydantic import BaseModel, ConfigDict
-
-
-class ErrorResponse(BaseModel):
-    errors: list[dict[str, Any]]
 
 
 class CsrfRequest(BaseModel):
