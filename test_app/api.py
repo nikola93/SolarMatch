@@ -10,8 +10,8 @@ from .views import router
 
 class Api(NinjaAPI):
     def get_openapi_operation_id(self, operation: Operation) -> str:
-        """item_search -> itemSearch, which becomes the function name in generated clients."""
-        first, *rest = operation.view_func.__name__.split("_")
+        """/items.list -> itemsList, which becomes the function name in generated clients."""
+        first, *rest = operation.path.strip("/").split(".")
         return first + "".join(word.capitalize() for word in rest)
 
 

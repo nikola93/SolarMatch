@@ -1,6 +1,6 @@
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 
 class ErrorResponse(BaseModel):
@@ -18,9 +18,7 @@ class CsrfResponse(BaseModel):
 class ItemListRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-
-class ItemSearchRequest(BaseModel):
-    q: str = Field(min_length=1)
+    q: str = ""
 
 
 class ItemResponse(BaseModel):

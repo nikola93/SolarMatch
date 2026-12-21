@@ -9,7 +9,6 @@ from .schemas import (
     ErrorResponse,
     ItemListRequest,
     ItemListResponse,
-    ItemSearchRequest,
 )
 
 router = Router()
@@ -25,10 +24,6 @@ def auth_csrf(request: HttpRequest, data: CsrfRequest | None = None) -> CsrfResp
 @router.post("/items.list", response={200: ItemListResponse, 400: ErrorResponse}, url_name="items.list")
 def item_list(request: HttpRequest, data: ItemListRequest | None = None) -> ItemListResponse:
     items = Item.objects.order_by("name")
-    return ItemListResponse.model_validate({"items": list(items)})
-
-
-@router.post("/items.search", response={200: ItemListResponse, 400: ErrorResponse}, url_name="items.search")
-def item_search(request: HttpRequest, data: ItemSearchRequest) -> ItemListResponse:
-    items = Item.objects.filter(name__icontains=data.q).order_by("name")
+    if data and data.q:
+        items = items.filter(name__icontains=data.q)
     return ItemListResponse.model_validate({"items": list(items)})

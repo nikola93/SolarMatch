@@ -88,19 +88,6 @@ class TestItemList:
         assert response.status_code == 200
         assert response.json() == {"items": []}
 
-    def test_unknown_field_returns_400(self, client):
-        response = post(client, "items.list", {"q": "pen"})
-
-        assert response.status_code == 400
-        assert error_types(response) == ["extra_forbidden"]
-
-    def test_get_is_not_allowed(self, client):
-        response = client.get(url("items.list"))
-
-        assert response.status_code == 405
-
-
-class TestItemSearch:
     @pytest.mark.parametrize(
         "q, expected",
         [
@@ -108,10 +95,11 @@ class TestItemSearch:
             ("KES", ["Kesa"]),
             ("ana", ["Banana"]),
             ("xyz", []),
+            ("", ["Banana", "Kesa", "Korpa"]),
         ],
     )
-    def test_filters_case_insensitively(self, client, items, q, expected):
-        response = post(client, "items.search", {"q": q})
+    def test_q_filters_case_insensitively(self, client, items, q, expected):
+        response = post(client, "items.list", {"q": q})
 
         assert response.status_code == 200
         assert names(response) == expected
@@ -119,27 +107,25 @@ class TestItemSearch:
     def test_response_contains_id_and_name(self, client, items):
         kesa = Item.objects.get(name="Kesa")
 
-        response = post(client, "items.search", {"q": "kesa"})
+        response = post(client, "items.list", {"q": "kesa"})
 
         assert response.json() == {"items": [{"id": kesa.id, "name": "Kesa"}]}
 
     @pytest.mark.parametrize(
         "body, error_type",
         [
-            ("", "missing"),
-            ({}, "missing"),
-            ({"q": ""}, "string_too_short"),
+            ({"x": 1}, "extra_forbidden"),
             ({"q": 5}, "string_type"),
         ],
     )
     def test_invalid_request_returns_400(self, client, body, error_type):
-        response = post(client, "items.search", body)
+        response = post(client, "items.list", body)
 
         assert response.status_code == 400
         assert error_types(response) == [error_type]
 
     def test_get_is_not_allowed(self, client):
-        response = client.get(url("items.search"))
+        response = client.get(url("items.list"))
 
         assert response.status_code == 405
 
