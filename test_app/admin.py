@@ -4,6 +4,7 @@ from .models import Item
 
 # admin.site.register(Item)
 
+
 @admin.register(Item)
 class ItemAdmin(admin.ModelAdmin):
     list_display = ("id", "name")
