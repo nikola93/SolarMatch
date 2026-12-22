@@ -7,5 +7,5 @@ const { status, retrying, retry } = useBootstrap()
 
 <template>
   <RouterView v-if="status === 'ready'" />
-  <ServerDownError :retrying="retrying" :status="status" @retry="retry"/>
+  <ServerDownError v-else-if="status === 'error'" :retrying="retrying" @retry="retry" />
 </template>

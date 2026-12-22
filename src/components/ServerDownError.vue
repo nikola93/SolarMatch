@@ -1,7 +1,6 @@
 <script setup lang="ts">
 defineProps<{
   retrying: boolean
-  status: 'loading' | 'ready' | 'error'
 }>()
 
 defineEmits<{
@@ -10,10 +9,7 @@ defineEmits<{
 </script>
 
 <template>
-  <main
-      v-if="status === 'error'"
-      class="flex min-h-svh flex-col items-center justify-center px-5 py-8 text-center"
-  >
+  <main class="flex min-h-svh flex-col items-center justify-center px-5 py-8 text-center">
     <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">Can't reach the server</h1>
     <p class="mt-2">The app couldn't start. Check that the server is running, then try again.</p>
     <button
