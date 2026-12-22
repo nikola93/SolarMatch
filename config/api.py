@@ -4,7 +4,8 @@ from ninja.errors import HttpError, ValidationError
 from ninja.operation import Operation
 from ninja.utils import check_csrf
 
-from test_app.views import router
+from auth.views import router as auth_router
+from test_app.views import router as items_router
 
 from .schemas import ErrorResponse
 
@@ -24,7 +25,8 @@ def csrf_protect(request: HttpRequest) -> bool:
 
 
 api = Api(title="Django-temp API", urls_namespace="api", auth=csrf_protect)
-api.add_router("", router)
+api.add_router("", auth_router)
+api.add_router("", items_router)
 
 
 @api.exception_handler(ValidationError)
