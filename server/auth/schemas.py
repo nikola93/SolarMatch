@@ -28,3 +28,11 @@ class LogoutRequest(BaseModel):
 
 class LogoutResponse(BaseModel):
     pass
+
+
+class MeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class MeResponse(BaseModel):
+    user: UserResponse

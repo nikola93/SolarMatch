@@ -5,8 +5,17 @@ from ninja import Router
 
 from config.schemas import ErrorResponse
 
-from .errors import InvalidCredentialsError
-from .schemas import CsrfRequest, CsrfResponse, LoginRequest, LoginResponse, LogoutRequest, LogoutResponse
+from .errors import InvalidCredentialsError, NotAuthenticatedError
+from .schemas import (
+    CsrfRequest,
+    CsrfResponse,
+    LoginRequest,
+    LoginResponse,
+    LogoutRequest,
+    LogoutResponse,
+    MeRequest,
+    MeResponse,
+)
 
 router = Router()
 
@@ -35,3 +44,14 @@ def auth_login(request: HttpRequest, data: LoginRequest) -> LoginResponse:
 def auth_logout(request: HttpRequest, data: LogoutRequest | None = None) -> LogoutResponse:
     logout(request)
     return LogoutResponse()
+
+
+@router.post(
+    "/auth.me",
+    response={200: MeResponse, 400: ErrorResponse, 401: ErrorResponse},
+    url_name="auth.me",
+)
+def auth_me(request: HttpRequest, data: MeRequest | None = None) -> MeResponse:
+    if not request.user.is_authenticated:
+        raise NotAuthenticatedError
+    return MeResponse.model_validate({"user": request.user})

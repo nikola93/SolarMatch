@@ -1,28 +1,27 @@
-from typing import Any
-
 from django.http import HttpRequest, HttpResponse
 from ninja import NinjaAPI
 from ninja.errors import ValidationError
 
-from auth.errors import InvalidCredentialsError
+from auth.errors import InvalidCredentialsError, NotAuthenticatedError
 from users.errors import EmailTakenError, WeakPasswordError
 
-from .schemas import ErrorResponse
+from .schemas import ErrorDetail, ErrorResponse
 
 
-def error(code: str, msg: str, field: str | None = None) -> dict[str, Any]:
-    """An entry in the same shape as Pydantic's validation errors."""
-    loc = ["body", "data", field] if field else ["body", "data"]
-    return {"type": code, "loc": loc, "msg": msg}
+def error(code: str, msg: str, field: str | None = None) -> ErrorDetail:
+    loc: list[str | int] = ["body", "data"]
+    if field:
+        loc.append(field)
+    return ErrorDetail(type=code, loc=loc, msg=msg)
 
 
 def register_error_handlers(api: NinjaAPI) -> None:
-    def error_response(request: HttpRequest, status: int, *errors: dict[str, Any]) -> HttpResponse:
+    def error_response(request: HttpRequest, status: int, *errors: ErrorDetail) -> HttpResponse:
         return api.create_response(request, ErrorResponse(errors=list(errors)), status=status)
 
     @api.exception_handler(ValidationError)
     def validation_error(request: HttpRequest, exc: ValidationError) -> HttpResponse:
-        return error_response(request, 400, *exc.errors)
+        return error_response(request, 400, *(ErrorDetail.model_validate(e) for e in exc.errors))
 
     @api.exception_handler(EmailTakenError)
     def email_taken(request: HttpRequest, exc: EmailTakenError) -> HttpResponse:
@@ -37,3 +36,7 @@ def register_error_handlers(api: NinjaAPI) -> None:
     @api.exception_handler(InvalidCredentialsError)
     def invalid_credentials(request: HttpRequest, exc: InvalidCredentialsError) -> HttpResponse:
         return error_response(request, 401, error("invalid_credentials", "Wrong email or password."))
+
+    @api.exception_handler(NotAuthenticatedError)
+    def not_authenticated(request: HttpRequest, exc: NotAuthenticatedError) -> HttpResponse:
+        return error_response(request, 401, error("not_authenticated", "You are not logged in."))

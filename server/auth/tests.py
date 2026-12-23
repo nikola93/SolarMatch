@@ -136,3 +136,27 @@ class TestAuthLogout:
         response = client.get(url("auth.logout"))
 
         assert response.status_code == 405
+
+
+class TestAuthMe:
+    def test_returns_the_logged_in_user(self, client, user):
+        client.force_login(user)
+
+        response = post(client, "auth.me", {})
+
+        assert response.status_code == 200
+        assert response.json() == {"user": {"id": user.id, "email": "ana@example.com", "role": "homeowner"}}
+
+    def test_not_logged_in_returns_401(self, client):
+        response = post(client, "auth.me", {})
+
+        assert response.status_code == 401
+        assert error_types(response) == ["not_authenticated"]
+
+    def test_returns_401_after_logout(self, client, user):
+        client.force_login(user)
+        post(client, "auth.logout", {})
+
+        response = post(client, "auth.me", {})
+
+        assert response.status_code == 401
