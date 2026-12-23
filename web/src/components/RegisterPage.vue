@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { useMutation } from '@tanstack/vue-query'
-import { computed, ref } from 'vue'
+import { toTypedSchema } from '@vee-validate/zod'
+import { useForm } from 'vee-validate'
+import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { homeownersRegister, installersRegister, type Role } from '../client'
 import { parseApiErrors } from '../errors'
 import { currentUser } from '../session'
 import FormField from './FormField.vue'
+import { type RegisterValues, registerSchema } from './zod/register'
 
 const ROLES: { value: Role; label: string }[] = [
   { value: 'homeowner', label: 'Homeowner' },
@@ -14,40 +17,39 @@ const ROLES: { value: Role; label: string }[] = [
 
 const router = useRouter()
 
-const role = ref<Role>('homeowner')
-const email = ref('')
-const password = ref('')
-const companyName = ref('')
+const { handleSubmit, setErrors, defineField } = useForm({
+  validationSchema: toTypedSchema(registerSchema),
+  initialValues: { role: 'homeowner' },
+})
+const [role] = defineField('role')
 
 const { mutate, isPending, error } = useMutation({
-  mutationFn: () =>
-    role.value === 'homeowner'
+  mutationFn: (values: RegisterValues) =>
+    values.role === 'homeowner'
       ? homeownersRegister({
-          body: { email: email.value, password: password.value },
+          body: { email: values.email, password: values.password },
           throwOnError: true,
         })
       : installersRegister({
-          body: { email: email.value, password: password.value, company_name: companyName.value },
+          body: { email: values.email, password: values.password, company_name: values.company_name },
           throwOnError: true,
         }),
   onSuccess: ({ data }) => {
     currentUser.value = data.user
     return router.push({ name: 'home' })
   },
+  onError: (error) => setErrors(parseApiErrors(error).fields),
 })
 
-const errors = computed(() => parseApiErrors(error.value))
-
-function messagesFor(field: string | null): string[] {
-  return errors.value.filter((e) => e.field === field).map((e) => e.message)
-}
+const submit = handleSubmit((values) => mutate(values))
+const formErrors = computed(() => parseApiErrors(error.value).form)
 </script>
 
 <template>
   <main class="mx-auto w-full max-w-sm px-4 py-10">
     <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">Create an account</h1>
 
-    <form class="mt-6 space-y-4" @submit.prevent="mutate()">
+    <form class="mt-6 space-y-4" novalidate @submit="submit">
       <fieldset>
         <legend class="text-sm font-medium text-gray-900 dark:text-gray-100">You are a</legend>
         <div class="mt-1 grid grid-cols-2 rounded-md border border-gray-300 p-1 dark:border-gray-700">
@@ -64,34 +66,15 @@ function messagesFor(field: string | null): string[] {
 
       <FormField
         v-if="role === 'installer'"
-        v-model="companyName"
+        name="company_name"
         label="Company name"
-        :errors="messagesFor('company_name')"
         type="text"
         autocomplete="organization"
-        maxlength="200"
-        required
       />
-      <FormField
-        v-model="email"
-        label="Email"
-        :errors="messagesFor('email')"
-        type="email"
-        autocomplete="email"
-        required
-      />
-      <FormField
-        v-model="password"
-        label="Password"
-        :errors="messagesFor('password')"
-        type="password"
-        autocomplete="new-password"
-        minlength="8"
-        maxlength="128"
-        required
-      />
+      <FormField name="email" label="Email" type="email" autocomplete="email" />
+      <FormField name="password" label="Password" type="password" autocomplete="new-password" />
 
-      <p v-for="message in messagesFor(null)" :key="message" role="alert" class="text-sm text-red-600 dark:text-red-400">
+      <p v-for="message in formErrors" :key="message" role="alert" class="text-sm text-red-600 dark:text-red-400">
         {{ message }}
       </p>
 

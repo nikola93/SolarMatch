@@ -1,16 +1,18 @@
 <script setup lang="ts">
 import { useMutation } from '@tanstack/vue-query'
-import { computed, ref } from 'vue'
+import { toTypedSchema } from '@vee-validate/zod'
+import { useForm } from 'vee-validate'
+import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { authLoginMutation } from '../client/@tanstack/vue-query.gen'
 import { parseApiErrors } from '../errors'
 import { currentUser } from '../session'
 import FormField from './FormField.vue'
+import { loginSchema } from './zod/login'
 
 const router = useRouter()
 
-const email = ref('')
-const password = ref('')
+const { handleSubmit, setErrors } = useForm({ validationSchema: toTypedSchema(loginSchema) })
 
 const { mutate, isPending, error } = useMutation({
   ...authLoginMutation(),
@@ -18,39 +20,22 @@ const { mutate, isPending, error } = useMutation({
     currentUser.value = user
     return router.push({ name: 'home' })
   },
+  onError: (error) => setErrors(parseApiErrors(error).fields),
 })
 
-const errors = computed(() => parseApiErrors(error.value))
-
-function messagesFor(field: string | null): string[] {
-  return errors.value.filter((e) => e.field === field).map((e) => e.message)
-}
+const submit = handleSubmit((values) => mutate({ body: values }))
+const formErrors = computed(() => parseApiErrors(error.value).form)
 </script>
 
 <template>
   <main class="mx-auto w-full max-w-sm px-4 py-10">
     <h1 class="text-2xl font-semibold text-center text-gray-900 dark:text-gray-100">Log in</h1>
 
-    <form class="mt-6 space-y-4" @submit.prevent="mutate({ body: { email, password } })">
-      <FormField
-        v-model="email"
-        label="Email"
-        :errors="messagesFor('email')"
-        type="email"
-        autocomplete="email"
-        required
-      />
-      <FormField
-        v-model="password"
-        label="Password"
-        :errors="messagesFor('password')"
-        type="password"
-        autocomplete="current-password"
-        maxlength="128"
-        required
-      />
+    <form class="mt-6 space-y-4" novalidate @submit="submit">
+      <FormField name="email" label="Email" type="email" autocomplete="email" />
+      <FormField name="password" label="Password" type="password" autocomplete="current-password" />
 
-      <p v-for="message in messagesFor(null)" :key="message" role="alert" class="text-sm text-red-600 dark:text-red-400">
+      <p v-for="message in formErrors" :key="message" role="alert" class="text-sm text-red-600 dark:text-red-400">
         {{ message }}
       </p>
 
