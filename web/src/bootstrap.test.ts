@@ -4,6 +4,7 @@ import { initApi } from './api'
 import { useBootstrap } from './bootstrap'
 
 vi.mock('./api', () => ({ initApi: vi.fn() }))
+vi.mock('./session', () => ({ loadCurrentUser: vi.fn() }))
 
 describe('useBootstrap', () => {
   beforeEach(() => {

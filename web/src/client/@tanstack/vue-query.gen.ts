@@ -2,8 +2,8 @@
 
 import type { UseMutationOptions } from '@tanstack/vue-query';
 
-import { authCsrf, authLogin, authLogout, homeownersRegister, installersRegister, type Options } from '../sdk.gen';
-import type { AuthCsrfData, AuthCsrfError, AuthCsrfResponse, AuthLoginData, AuthLoginError, AuthLoginResponse, AuthLogoutData, AuthLogoutError, AuthLogoutResponse, HomeownersRegisterData, HomeownersRegisterError, HomeownersRegisterResponse, InstallersRegisterData, InstallersRegisterError, InstallersRegisterResponse } from '../types.gen';
+import { authCsrf, authLogin, authLogout, authMe, homeownersRegister, installersRegister, type Options } from '../sdk.gen';
+import type { AuthCsrfData, AuthCsrfError, AuthCsrfResponse, AuthLoginData, AuthLoginError, AuthLoginResponse, AuthLogoutData, AuthLogoutError, AuthLogoutResponse, AuthMeData, AuthMeError, AuthMeResponse, HomeownersRegisterData, HomeownersRegisterError, HomeownersRegisterResponse, InstallersRegisterData, InstallersRegisterError, InstallersRegisterResponse } from '../types.gen';
 
 /**
  * Auth Csrf
@@ -46,6 +46,23 @@ export const authLogoutMutation = (options?: Partial<Options<AuthLogoutData>>): 
     const mutationOptions: UseMutationOptions<AuthLogoutResponse, AuthLogoutError, Options<AuthLogoutData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await authLogout({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Auth Me
+ */
+export const authMeMutation = (options?: Partial<Options<AuthMeData>>): UseMutationOptions<AuthMeResponse, AuthMeError, Options<AuthMeData>> => {
+    const mutationOptions: UseMutationOptions<AuthMeResponse, AuthMeError, Options<AuthMeData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await authMe({
                 ...options,
                 ...fnOptions,
                 throwOnError: true

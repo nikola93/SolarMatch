@@ -12,15 +12,33 @@ export type CsrfResponse = {
 };
 
 /**
+ * ErrorDetail
+ *
+ * One entry in the shape of Pydantic's validation errors; loc is ["body", "data", <field>].
+ */
+export type ErrorDetail = {
+    /**
+     * Type
+     */
+    type: string;
+    /**
+     * Loc
+     */
+    loc: Array<string | number>;
+    /**
+     * Msg
+     */
+    msg: string;
+};
+
+/**
  * ErrorResponse
  */
 export type ErrorResponse = {
     /**
      * Errors
      */
-    errors: Array<{
-        [key: string]: unknown;
-    }>;
+    errors: Array<ErrorDetail>;
 };
 
 /**
@@ -82,6 +100,20 @@ export type LogoutResponse = {
  * LogoutRequest
  */
 export type LogoutRequest = {
+    [key: string]: never;
+};
+
+/**
+ * MeResponse
+ */
+export type MeResponse = {
+    user: UserResponse;
+};
+
+/**
+ * MeRequest
+ */
+export type MeRequest = {
     [key: string]: never;
 };
 
@@ -209,6 +241,35 @@ export type AuthLogoutResponses = {
 };
 
 export type AuthLogoutResponse = AuthLogoutResponses[keyof AuthLogoutResponses];
+
+export type AuthMeData = {
+    body?: MeRequest | null;
+    path?: never;
+    query?: never;
+    url: '/api/auth.me';
+};
+
+export type AuthMeErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: ErrorResponse;
+};
+
+export type AuthMeError = AuthMeErrors[keyof AuthMeErrors];
+
+export type AuthMeResponses = {
+    /**
+     * OK
+     */
+    200: MeResponse;
+};
+
+export type AuthMeResponse = AuthMeResponses[keyof AuthMeResponses];
 
 export type HomeownersRegisterData = {
     body: HomeownerRegisterRequest;

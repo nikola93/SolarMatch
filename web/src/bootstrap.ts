@@ -1,5 +1,6 @@
 import { ref } from 'vue'
 import { initApi } from './api'
+import { loadCurrentUser } from './session'
 
 export function useBootstrap() {
   const status = ref<'loading' | 'ready' | 'error'>('loading')
@@ -8,6 +9,7 @@ export function useBootstrap() {
   async function bootstrap() {
     try {
       await initApi()
+      await loadCurrentUser()
       status.value = 'ready'
     } catch (error) {
       console.error(error)
