@@ -5,6 +5,8 @@ from ninja.operation import Operation
 from ninja.utils import check_csrf
 
 from auth.views import router as auth_router
+from homeowners.views import router as homeowners_router
+from installers.views import router as installers_router
 
 from .error_handlers import register_error_handlers
 
@@ -25,4 +27,6 @@ def csrf_protect(request: HttpRequest) -> bool:
 
 api = Api(title="SolarMatch API", urls_namespace="api", auth=csrf_protect)
 api.add_router("", auth_router)
+api.add_router("", homeowners_router)
+api.add_router("", installers_router)
 register_error_handlers(api)

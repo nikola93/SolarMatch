@@ -2,8 +2,8 @@
 
 import type { UseMutationOptions } from '@tanstack/vue-query';
 
-import { authCsrf, authLogin, authLogout, type Options } from '../sdk.gen';
-import type { AuthCsrfData, AuthCsrfError, AuthCsrfResponse, AuthLoginData, AuthLoginError, AuthLoginResponse, AuthLogoutData, AuthLogoutError, AuthLogoutResponse } from '../types.gen';
+import { authCsrf, authLogin, authLogout, homeownersRegister, installersRegister, type Options } from '../sdk.gen';
+import type { AuthCsrfData, AuthCsrfError, AuthCsrfResponse, AuthLoginData, AuthLoginError, AuthLoginResponse, AuthLogoutData, AuthLogoutError, AuthLogoutResponse, HomeownersRegisterData, HomeownersRegisterError, HomeownersRegisterResponse, InstallersRegisterData, InstallersRegisterError, InstallersRegisterResponse } from '../types.gen';
 
 /**
  * Auth Csrf
@@ -46,6 +46,40 @@ export const authLogoutMutation = (options?: Partial<Options<AuthLogoutData>>): 
     const mutationOptions: UseMutationOptions<AuthLogoutResponse, AuthLogoutError, Options<AuthLogoutData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await authLogout({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Homeowner Register
+ */
+export const homeownersRegisterMutation = (options?: Partial<Options<HomeownersRegisterData>>): UseMutationOptions<HomeownersRegisterResponse, HomeownersRegisterError, Options<HomeownersRegisterData>> => {
+    const mutationOptions: UseMutationOptions<HomeownersRegisterResponse, HomeownersRegisterError, Options<HomeownersRegisterData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await homeownersRegister({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Installer Register
+ */
+export const installersRegisterMutation = (options?: Partial<Options<InstallersRegisterData>>): UseMutationOptions<InstallersRegisterResponse, InstallersRegisterError, Options<InstallersRegisterData>> => {
+    const mutationOptions: UseMutationOptions<InstallersRegisterResponse, InstallersRegisterError, Options<InstallersRegisterData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await installersRegister({
                 ...options,
                 ...fnOptions,
                 throwOnError: true

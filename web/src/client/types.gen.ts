@@ -85,6 +85,52 @@ export type LogoutRequest = {
     [key: string]: never;
 };
 
+/**
+ * HomeownerRegisterResponse
+ */
+export type HomeownerRegisterResponse = {
+    user: UserResponse;
+};
+
+/**
+ * HomeownerRegisterRequest
+ */
+export type HomeownerRegisterRequest = {
+    /**
+     * Email
+     */
+    email: string;
+    /**
+     * Password
+     */
+    password: string;
+};
+
+/**
+ * InstallerRegisterResponse
+ */
+export type InstallerRegisterResponse = {
+    user: UserResponse;
+};
+
+/**
+ * InstallerRegisterRequest
+ */
+export type InstallerRegisterRequest = {
+    /**
+     * Email
+     */
+    email: string;
+    /**
+     * Password
+     */
+    password: string;
+    /**
+     * Company Name
+     */
+    company_name: string;
+};
+
 export type AuthCsrfData = {
     body?: CsrfRequest | null;
     path?: never;
@@ -163,3 +209,53 @@ export type AuthLogoutResponses = {
 };
 
 export type AuthLogoutResponse = AuthLogoutResponses[keyof AuthLogoutResponses];
+
+export type HomeownersRegisterData = {
+    body: HomeownerRegisterRequest;
+    path?: never;
+    query?: never;
+    url: '/api/homeowners.register';
+};
+
+export type HomeownersRegisterErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+};
+
+export type HomeownersRegisterError = HomeownersRegisterErrors[keyof HomeownersRegisterErrors];
+
+export type HomeownersRegisterResponses = {
+    /**
+     * OK
+     */
+    200: HomeownerRegisterResponse;
+};
+
+export type HomeownersRegisterResponse = HomeownersRegisterResponses[keyof HomeownersRegisterResponses];
+
+export type InstallersRegisterData = {
+    body: InstallerRegisterRequest;
+    path?: never;
+    query?: never;
+    url: '/api/installers.register';
+};
+
+export type InstallersRegisterErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+};
+
+export type InstallersRegisterError = InstallersRegisterErrors[keyof InstallersRegisterErrors];
+
+export type InstallersRegisterResponses = {
+    /**
+     * OK
+     */
+    200: InstallerRegisterResponse;
+};
+
+export type InstallersRegisterResponse = InstallersRegisterResponses[keyof InstallersRegisterResponses];

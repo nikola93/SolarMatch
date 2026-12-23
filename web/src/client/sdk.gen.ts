@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AuthCsrfData, AuthCsrfErrors, AuthCsrfResponses, AuthLoginData, AuthLoginErrors, AuthLoginResponses, AuthLogoutData, AuthLogoutErrors, AuthLogoutResponses } from './types.gen';
+import type { AuthCsrfData, AuthCsrfErrors, AuthCsrfResponses, AuthLoginData, AuthLoginErrors, AuthLoginResponses, AuthLogoutData, AuthLogoutErrors, AuthLogoutResponses, HomeownersRegisterData, HomeownersRegisterErrors, HomeownersRegisterResponses, InstallersRegisterData, InstallersRegisterErrors, InstallersRegisterResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -51,5 +51,29 @@ export const authLogout = <ThrowOnError extends boolean = false>(options?: Optio
     headers: {
         'Content-Type': 'application/json',
         ...options?.headers
+    }
+});
+
+/**
+ * Homeowner Register
+ */
+export const homeownersRegister = <ThrowOnError extends boolean = false>(options: Options<HomeownersRegisterData, ThrowOnError>): RequestResult<HomeownersRegisterResponses, HomeownersRegisterErrors, ThrowOnError> => (options.client ?? client).post<HomeownersRegisterResponses, HomeownersRegisterErrors, ThrowOnError>({
+    url: '/api/homeowners.register',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Installer Register
+ */
+export const installersRegister = <ThrowOnError extends boolean = false>(options: Options<InstallersRegisterData, ThrowOnError>): RequestResult<InstallersRegisterResponses, InstallersRegisterErrors, ThrowOnError> => (options.client ?? client).post<InstallersRegisterResponses, InstallersRegisterErrors, ThrowOnError>({
+    url: '/api/installers.register',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
     }
 });
