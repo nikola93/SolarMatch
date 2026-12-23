@@ -1,4 +1,4 @@
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Self
 
 from django.db import models
@@ -66,4 +66,13 @@ class Quote(models.Model):
 
     @property
     def price_per_watt_usd(self) -> Decimal:
-        return (self.total_price_usd / (self.system_size_kw * 1000)).quantize(Decimal("0.01"))
+        price_per_watt = self.total_price_usd / (self.system_size_kw * 1000)
+        # Python rounds a half to the even digit unless told otherwise: 2.125 would become 2.12.
+        return price_per_watt.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+    @property
+    def project_street_address(self) -> str | None:
+        """The address is handed to the installer only once this quote is accepted."""
+        if self.status != QuoteStatus.ACCEPTED:
+            return None
+        return self.project.street_address

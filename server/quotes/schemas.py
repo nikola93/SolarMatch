@@ -44,7 +44,10 @@ class QuoteResponse(BaseModel):
 
 
 class QuoteWithProjectResponse(QuoteResponse):
+    """An installer's own quote. The street address is null until the quote is accepted."""
+
     project: ProjectSummaryResponse
+    project_street_address: str | None
 
 
 class QuoteWithInstallerResponse(QuoteResponse):

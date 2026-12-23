@@ -631,6 +631,8 @@ export type InstallerQuoteGetResponse = {
 
 /**
  * QuoteWithProjectResponse
+ *
+ * An installer's own quote. The street address is null until the quote is accepted.
  */
 export type QuoteWithProjectResponse = {
     /**
@@ -683,6 +685,10 @@ export type QuoteWithProjectResponse = {
      */
     updated_at: string;
     project: ProjectSummaryResponse;
+    /**
+     * Project Street Address
+     */
+    project_street_address: string | null;
 };
 
 /**

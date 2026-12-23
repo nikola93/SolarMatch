@@ -61,6 +61,11 @@ const withdrawErrors = computed(() => parseApiErrors(withdrawError.value).form)
         <ProjectSummary :project="quote.project">
           <QuoteStatusBadge :status="quote.status" />
         </ProjectSummary>
+        <!-- The server sends the address only for an accepted quote. -->
+        <p v-if="quote.project_street_address" class="mt-2 text-sm">
+          Street address:
+          <span class="text-gray-900 dark:text-gray-100">{{ quote.project_street_address }}</span>
+        </p>
 
         <dl class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-gray-300 pt-3 text-sm sm:grid-cols-3 dark:border-gray-700">
           <div>
