@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [vue(), tailwindcss()],
   server: {
     proxy: {
-      '/api': { target: 'http://localhost:8000', changeOrigin: false },
+      '/api': { target: process.env.API_TARGET ?? 'http://localhost:8000', changeOrigin: false },
     },
   },
   test: {
