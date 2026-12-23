@@ -9,6 +9,7 @@ from installers.models import Installer
 from projects.errors import ProjectClosedError, ProjectNotFoundError
 from projects.models import Project
 from projects.project_statuses import ProjectStatus
+from projects.services import get_own_project
 
 from .errors import QuoteNotFoundError, QuoteNotPendingError
 from .models import Quote
@@ -94,16 +95,22 @@ def withdraw_quote(*, installer: Installer, quote_id: int) -> Quote:
     return quote
 
 
+def get_own_quote(*, installer: Installer, quote_id: int) -> Quote:
+    quote = Quote.objects.filter(id=quote_id, installer=installer).select_related("project").first()
+    if quote is None:
+        raise QuoteNotFoundError
+    return quote
+
+
 def list_own_quotes(*, installer: Installer) -> QuerySet[Quote]:
     return Quote.objects.filter(installer=installer).select_related("project").order_by("-created_at")
 
 
 def list_project_quotes(*, homeowner: Homeowner, project_id: int, sort: QuoteSort) -> QuerySet[Quote]:
-    if not Project.objects.filter(id=project_id, homeowner=homeowner).exists():
-        raise ProjectNotFoundError
+    project = get_own_project(homeowner=homeowner, project_id=project_id)
     return (
         Quote.objects.sorted_by(sort)
-        .filter(project_id=project_id)
+        .filter(project=project)
         .exclude(status=QuoteStatus.WITHDRAWN)
         .select_related("installer")
     )

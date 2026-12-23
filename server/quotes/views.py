@@ -11,6 +11,8 @@ from .schemas import (
     HomeownerQuoteListResponse,
     InstallerQuoteCreateRequest,
     InstallerQuoteCreateResponse,
+    InstallerQuoteGetRequest,
+    InstallerQuoteGetResponse,
     InstallerQuoteListRequest,
     InstallerQuoteListResponse,
     InstallerQuoteUpdateRequest,
@@ -21,6 +23,7 @@ from .schemas import (
 from .services import (
     accept_quote,
     create_quote,
+    get_own_quote,
     list_own_quotes,
     list_project_quotes,
     update_quote,
@@ -88,6 +91,18 @@ def installer_quote_withdraw(
 ) -> InstallerQuoteWithdrawResponse:
     quote = withdraw_quote(installer=request.auth, quote_id=data.quote_id)
     return InstallerQuoteWithdrawResponse.model_validate({"quote": quote})
+
+
+@installer_router.post(
+    "/quotes/get",
+    response={200: InstallerQuoteGetResponse, **ERRORS_WITH_404},
+    url_name="installers.quotes.get",
+)
+def installer_quote_get(
+    request: InstallerRequest, data: InstallerQuoteGetRequest
+) -> InstallerQuoteGetResponse:
+    quote = get_own_quote(installer=request.auth, quote_id=data.quote_id)
+    return InstallerQuoteGetResponse.model_validate({"quote": quote})
 
 
 @installer_router.post(

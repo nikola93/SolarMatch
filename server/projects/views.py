@@ -7,17 +7,22 @@ from installers.guards import InstallerRequest, installer_only
 from .schemas import (
     HomeownerProjectCreateRequest,
     HomeownerProjectCreateResponse,
+    HomeownerProjectGetRequest,
+    HomeownerProjectGetResponse,
     HomeownerProjectListRequest,
     HomeownerProjectListResponse,
+    InstallerProjectGetRequest,
+    InstallerProjectGetResponse,
     InstallerProjectListRequest,
     InstallerProjectListResponse,
 )
-from .services import create_project, list_open_projects, list_own_projects
+from .services import create_project, get_open_project, get_own_project, list_open_projects, list_own_projects
 
 homeowner_router = Router(auth=homeowner_only)
 installer_router = Router(auth=installer_only)
 
 ERRORS = {400: ErrorResponse, 401: ErrorResponse, 403: ErrorResponse}
+ERRORS_WITH_404 = {**ERRORS, 404: ErrorResponse}
 
 
 @homeowner_router.post(
@@ -52,6 +57,18 @@ def homeowner_project_list(
     return HomeownerProjectListResponse.model_validate({"projects": list(projects)})
 
 
+@homeowner_router.post(
+    "/projects/get",
+    response={200: HomeownerProjectGetResponse, **ERRORS_WITH_404},
+    url_name="homeowners.projects.get",
+)
+def homeowner_project_get(
+    request: HomeownerRequest, data: HomeownerProjectGetRequest
+) -> HomeownerProjectGetResponse:
+    project = get_own_project(homeowner=request.auth, project_id=data.project_id)
+    return HomeownerProjectGetResponse.model_validate({"project": project})
+
+
 @installer_router.post(
     "/projects/list",
     response={200: InstallerProjectListResponse, **ERRORS},
@@ -62,3 +79,15 @@ def installer_project_list(
 ) -> InstallerProjectListResponse:
     projects = list_open_projects(state=data.state)
     return InstallerProjectListResponse.model_validate({"projects": list(projects)})
+
+
+@installer_router.post(
+    "/projects/get",
+    response={200: InstallerProjectGetResponse, **ERRORS_WITH_404},
+    url_name="installers.projects.get",
+)
+def installer_project_get(
+    request: InstallerRequest, data: InstallerProjectGetRequest
+) -> InstallerProjectGetResponse:
+    project = get_open_project(project_id=data.project_id)
+    return InstallerProjectGetResponse.model_validate({"project": project})

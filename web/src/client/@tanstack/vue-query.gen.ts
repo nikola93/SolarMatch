@@ -3,8 +3,8 @@
 import { queryOptions, type UseMutationOptions } from '@tanstack/vue-query';
 
 import { client } from '../client.gen';
-import { authCsrf, authLogin, authLogout, authMe, homeownersProjectsCreate, homeownersProjectsList, homeownersQuotesAccept, homeownersQuotesList, homeownersRegister, installersProjectsList, installersQuotesCreate, installersQuotesList, installersQuotesUpdate, installersQuotesWithdraw, installersRegister, type Options } from '../sdk.gen';
-import type { AuthCsrfData, AuthCsrfError, AuthCsrfResponse, AuthLoginData, AuthLoginError, AuthLoginResponse, AuthLogoutData, AuthLogoutError, AuthLogoutResponse, AuthMeData, AuthMeError, AuthMeResponse, HomeownersProjectsCreateData, HomeownersProjectsCreateError, HomeownersProjectsCreateResponse, HomeownersProjectsListData, HomeownersProjectsListError, HomeownersProjectsListResponse, HomeownersQuotesAcceptData, HomeownersQuotesAcceptError, HomeownersQuotesAcceptResponse, HomeownersQuotesListData, HomeownersQuotesListError, HomeownersQuotesListResponse, HomeownersRegisterData, HomeownersRegisterError, HomeownersRegisterResponse, InstallersProjectsListData, InstallersProjectsListError, InstallersProjectsListResponse, InstallersQuotesCreateData, InstallersQuotesCreateError, InstallersQuotesCreateResponse, InstallersQuotesListData, InstallersQuotesListError, InstallersQuotesListResponse, InstallersQuotesUpdateData, InstallersQuotesUpdateError, InstallersQuotesUpdateResponse, InstallersQuotesWithdrawData, InstallersQuotesWithdrawError, InstallersQuotesWithdrawResponse, InstallersRegisterData, InstallersRegisterError, InstallersRegisterResponse } from '../types.gen';
+import { authCsrf, authLogin, authLogout, authMe, homeownersProjectsCreate, homeownersProjectsGet, homeownersProjectsList, homeownersQuotesAccept, homeownersQuotesList, homeownersRegister, installersProjectsGet, installersProjectsList, installersQuotesCreate, installersQuotesGet, installersQuotesList, installersQuotesUpdate, installersQuotesWithdraw, installersRegister, type Options } from '../sdk.gen';
+import type { AuthCsrfData, AuthCsrfError, AuthCsrfResponse, AuthLoginData, AuthLoginError, AuthLoginResponse, AuthLogoutData, AuthLogoutError, AuthLogoutResponse, AuthMeData, AuthMeError, AuthMeResponse, HomeownersProjectsCreateData, HomeownersProjectsCreateError, HomeownersProjectsCreateResponse, HomeownersProjectsGetData, HomeownersProjectsGetError, HomeownersProjectsGetResponse, HomeownersProjectsListData, HomeownersProjectsListError, HomeownersProjectsListResponse, HomeownersQuotesAcceptData, HomeownersQuotesAcceptError, HomeownersQuotesAcceptResponse, HomeownersQuotesListData, HomeownersQuotesListError, HomeownersQuotesListResponse, HomeownersRegisterData, HomeownersRegisterError, HomeownersRegisterResponse, InstallersProjectsGetData, InstallersProjectsGetError, InstallersProjectsGetResponse, InstallersProjectsListData, InstallersProjectsListError, InstallersProjectsListResponse, InstallersQuotesCreateData, InstallersQuotesCreateError, InstallersQuotesCreateResponse, InstallersQuotesGetData, InstallersQuotesGetError, InstallersQuotesGetResponse, InstallersQuotesListData, InstallersQuotesListError, InstallersQuotesListResponse, InstallersQuotesUpdateData, InstallersQuotesUpdateError, InstallersQuotesUpdateResponse, InstallersQuotesWithdrawData, InstallersQuotesWithdrawError, InstallersQuotesWithdrawResponse, InstallersRegisterData, InstallersRegisterError, InstallersRegisterResponse } from '../types.gen';
 
 /**
  * Auth Csrf
@@ -159,6 +159,24 @@ export const homeownersProjectsListOptions = (options?: Options<HomeownersProjec
     queryKey: homeownersProjectsListQueryKey(options)
 });
 
+export const homeownersProjectsGetQueryKey = (options: Options<HomeownersProjectsGetData>) => createQueryKey('homeownersProjectsGet', options);
+
+/**
+ * Homeowner Project Get
+ */
+export const homeownersProjectsGetOptions = (options: Options<HomeownersProjectsGetData>) => queryOptions<HomeownersProjectsGetResponse, HomeownersProjectsGetError, HomeownersProjectsGetResponse, ReturnType<typeof homeownersProjectsGetQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await homeownersProjectsGet({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: homeownersProjectsGetQueryKey(options)
+});
+
 export const homeownersQuotesListQueryKey = (options: Options<HomeownersQuotesListData>) => createQueryKey('homeownersQuotesList', options);
 
 /**
@@ -229,6 +247,24 @@ export const installersProjectsListOptions = (options: Options<InstallersProject
     queryKey: installersProjectsListQueryKey(options)
 });
 
+export const installersProjectsGetQueryKey = (options: Options<InstallersProjectsGetData>) => createQueryKey('installersProjectsGet', options);
+
+/**
+ * Installer Project Get
+ */
+export const installersProjectsGetOptions = (options: Options<InstallersProjectsGetData>) => queryOptions<InstallersProjectsGetResponse, InstallersProjectsGetError, InstallersProjectsGetResponse, ReturnType<typeof installersProjectsGetQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await installersProjectsGet({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: installersProjectsGetQueryKey(options)
+});
+
 /**
  * Installer Quote Create
  */
@@ -279,6 +315,24 @@ export const installersQuotesWithdrawMutation = (options?: Partial<Options<Insta
     };
     return mutationOptions;
 };
+
+export const installersQuotesGetQueryKey = (options: Options<InstallersQuotesGetData>) => createQueryKey('installersQuotesGet', options);
+
+/**
+ * Installer Quote Get
+ */
+export const installersQuotesGetOptions = (options: Options<InstallersQuotesGetData>) => queryOptions<InstallersQuotesGetResponse, InstallersQuotesGetError, InstallersQuotesGetResponse, ReturnType<typeof installersQuotesGetQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await installersQuotesGet({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: installersQuotesGetQueryKey(options)
+});
 
 export const installersQuotesListQueryKey = (options?: Options<InstallersQuotesListData>) => createQueryKey('installersQuotesList', options);
 

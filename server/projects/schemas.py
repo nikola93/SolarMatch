@@ -45,6 +45,16 @@ class HomeownerProjectListResponse(BaseModel):
     projects: list[ProjectResponse]
 
 
+class HomeownerProjectGetRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    project_id: int
+
+
+class HomeownerProjectGetResponse(BaseModel):
+    project: ProjectResponse
+
+
 class InstallerProjectListRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -67,3 +77,13 @@ class ProjectSummaryResponse(BaseModel):
 
 class InstallerProjectListResponse(BaseModel):
     projects: list[ProjectSummaryResponse]
+
+
+class InstallerProjectGetRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    project_id: int
+
+
+class InstallerProjectGetResponse(BaseModel):
+    project: ProjectSummaryResponse

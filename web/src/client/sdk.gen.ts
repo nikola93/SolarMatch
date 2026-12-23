@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AuthCsrfData, AuthCsrfErrors, AuthCsrfResponses, AuthLoginData, AuthLoginErrors, AuthLoginResponses, AuthLogoutData, AuthLogoutErrors, AuthLogoutResponses, AuthMeData, AuthMeErrors, AuthMeResponses, HomeownersProjectsCreateData, HomeownersProjectsCreateErrors, HomeownersProjectsCreateResponses, HomeownersProjectsListData, HomeownersProjectsListErrors, HomeownersProjectsListResponses, HomeownersQuotesAcceptData, HomeownersQuotesAcceptErrors, HomeownersQuotesAcceptResponses, HomeownersQuotesListData, HomeownersQuotesListErrors, HomeownersQuotesListResponses, HomeownersRegisterData, HomeownersRegisterErrors, HomeownersRegisterResponses, InstallersProjectsListData, InstallersProjectsListErrors, InstallersProjectsListResponses, InstallersQuotesCreateData, InstallersQuotesCreateErrors, InstallersQuotesCreateResponses, InstallersQuotesListData, InstallersQuotesListErrors, InstallersQuotesListResponses, InstallersQuotesUpdateData, InstallersQuotesUpdateErrors, InstallersQuotesUpdateResponses, InstallersQuotesWithdrawData, InstallersQuotesWithdrawErrors, InstallersQuotesWithdrawResponses, InstallersRegisterData, InstallersRegisterErrors, InstallersRegisterResponses } from './types.gen';
+import type { AuthCsrfData, AuthCsrfErrors, AuthCsrfResponses, AuthLoginData, AuthLoginErrors, AuthLoginResponses, AuthLogoutData, AuthLogoutErrors, AuthLogoutResponses, AuthMeData, AuthMeErrors, AuthMeResponses, HomeownersProjectsCreateData, HomeownersProjectsCreateErrors, HomeownersProjectsCreateResponses, HomeownersProjectsGetData, HomeownersProjectsGetErrors, HomeownersProjectsGetResponses, HomeownersProjectsListData, HomeownersProjectsListErrors, HomeownersProjectsListResponses, HomeownersQuotesAcceptData, HomeownersQuotesAcceptErrors, HomeownersQuotesAcceptResponses, HomeownersQuotesListData, HomeownersQuotesListErrors, HomeownersQuotesListResponses, HomeownersRegisterData, HomeownersRegisterErrors, HomeownersRegisterResponses, InstallersProjectsGetData, InstallersProjectsGetErrors, InstallersProjectsGetResponses, InstallersProjectsListData, InstallersProjectsListErrors, InstallersProjectsListResponses, InstallersQuotesCreateData, InstallersQuotesCreateErrors, InstallersQuotesCreateResponses, InstallersQuotesGetData, InstallersQuotesGetErrors, InstallersQuotesGetResponses, InstallersQuotesListData, InstallersQuotesListErrors, InstallersQuotesListResponses, InstallersQuotesUpdateData, InstallersQuotesUpdateErrors, InstallersQuotesUpdateResponses, InstallersQuotesWithdrawData, InstallersQuotesWithdrawErrors, InstallersQuotesWithdrawResponses, InstallersRegisterData, InstallersRegisterErrors, InstallersRegisterResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -103,6 +103,18 @@ export const homeownersProjectsList = <ThrowOnError extends boolean = false>(opt
 });
 
 /**
+ * Homeowner Project Get
+ */
+export const homeownersProjectsGet = <ThrowOnError extends boolean = false>(options: Options<HomeownersProjectsGetData, ThrowOnError>): RequestResult<HomeownersProjectsGetResponses, HomeownersProjectsGetErrors, ThrowOnError> => (options.client ?? client).post<HomeownersProjectsGetResponses, HomeownersProjectsGetErrors, ThrowOnError>({
+    url: '/api/homeowners/projects/get',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
  * Homeowner Quote List
  */
 export const homeownersQuotesList = <ThrowOnError extends boolean = false>(options: Options<HomeownersQuotesListData, ThrowOnError>): RequestResult<HomeownersQuotesListResponses, HomeownersQuotesListErrors, ThrowOnError> => (options.client ?? client).post<HomeownersQuotesListResponses, HomeownersQuotesListErrors, ThrowOnError>({
@@ -151,6 +163,18 @@ export const installersProjectsList = <ThrowOnError extends boolean = false>(opt
 });
 
 /**
+ * Installer Project Get
+ */
+export const installersProjectsGet = <ThrowOnError extends boolean = false>(options: Options<InstallersProjectsGetData, ThrowOnError>): RequestResult<InstallersProjectsGetResponses, InstallersProjectsGetErrors, ThrowOnError> => (options.client ?? client).post<InstallersProjectsGetResponses, InstallersProjectsGetErrors, ThrowOnError>({
+    url: '/api/installers/projects/get',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
  * Installer Quote Create
  */
 export const installersQuotesCreate = <ThrowOnError extends boolean = false>(options: Options<InstallersQuotesCreateData, ThrowOnError>): RequestResult<InstallersQuotesCreateResponses, InstallersQuotesCreateErrors, ThrowOnError> => (options.client ?? client).post<InstallersQuotesCreateResponses, InstallersQuotesCreateErrors, ThrowOnError>({
@@ -179,6 +203,18 @@ export const installersQuotesUpdate = <ThrowOnError extends boolean = false>(opt
  */
 export const installersQuotesWithdraw = <ThrowOnError extends boolean = false>(options: Options<InstallersQuotesWithdrawData, ThrowOnError>): RequestResult<InstallersQuotesWithdrawResponses, InstallersQuotesWithdrawErrors, ThrowOnError> => (options.client ?? client).post<InstallersQuotesWithdrawResponses, InstallersQuotesWithdrawErrors, ThrowOnError>({
     url: '/api/installers/quotes/withdraw',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Installer Quote Get
+ */
+export const installersQuotesGet = <ThrowOnError extends boolean = false>(options: Options<InstallersQuotesGetData, ThrowOnError>): RequestResult<InstallersQuotesGetResponses, InstallersQuotesGetErrors, ThrowOnError> => (options.client ?? client).post<InstallersQuotesGetResponses, InstallersQuotesGetErrors, ThrowOnError>({
+    url: '/api/installers/quotes/get',
     ...options,
     headers: {
         'Content-Type': 'application/json',

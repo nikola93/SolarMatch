@@ -2,6 +2,7 @@ from django.db.models import QuerySet
 
 from homeowners.models import Homeowner
 
+from .errors import ProjectNotFoundError
 from .models import Project
 from .project_statuses import ProjectStatus
 from .roof_types import RoofType
@@ -33,8 +34,22 @@ def list_own_projects(*, homeowner: Homeowner) -> QuerySet[Project]:
     return Project.objects.filter(homeowner=homeowner).order_by("-created_at")
 
 
+def get_own_project(*, homeowner: Homeowner, project_id: int) -> Project:
+    project = Project.objects.filter(id=project_id, homeowner=homeowner).first()
+    if project is None:
+        raise ProjectNotFoundError
+    return project
+
+
 def list_open_projects(*, state: StateCode | None = None) -> QuerySet[Project]:
     projects = Project.objects.filter(status=ProjectStatus.OPEN).order_by("-created_at")
     if state is not None:
         projects = projects.filter(state=state)
     return projects
+
+
+def get_open_project(*, project_id: int) -> Project:
+    project = Project.objects.filter(id=project_id, status=ProjectStatus.OPEN).first()
+    if project is None:
+        raise ProjectNotFoundError
+    return project

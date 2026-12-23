@@ -7,8 +7,13 @@ export type ApiErrors = {
 
 const UNEXPECTED = 'Something went wrong. Please try again.'
 
-function isErrorResponse(error: unknown): error is ErrorResponse {
+export function isErrorResponse(error: unknown): error is ErrorResponse {
   return typeof error === 'object' && error !== null && 'errors' in error && Array.isArray(error.errors)
+}
+
+// A failed query carries no status code, only the body, so a 404 is recognised by its error type.
+export function hasErrorType(error: unknown, type: string): boolean {
+  return isErrorResponse(error) && error.errors.some((entry) => entry.type === type)
 }
 
 // Anything that is not the server's error body (network failure, 403, 500) becomes one general error.

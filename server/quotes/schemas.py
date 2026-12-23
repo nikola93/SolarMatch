@@ -77,6 +77,16 @@ class InstallerQuoteWithdrawResponse(BaseModel):
     quote: QuoteResponse
 
 
+class InstallerQuoteGetRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    quote_id: int
+
+
+class InstallerQuoteGetResponse(BaseModel):
+    quote: QuoteWithProjectResponse
+
+
 class InstallerQuoteListRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
