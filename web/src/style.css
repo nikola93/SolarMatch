@@ -1,1 +1,4 @@
 @import "tailwindcss";
+
+/* dark: follows the "dark" class on <html> instead of the operating system's setting. */
+@custom-variant dark (&:where(.dark, .dark *));
