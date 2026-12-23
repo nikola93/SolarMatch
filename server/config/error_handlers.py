@@ -3,6 +3,8 @@ from ninja import NinjaAPI
 from ninja.errors import ValidationError
 
 from auth.errors import InvalidCredentialsError, NotAuthenticatedError
+from projects.errors import ProjectClosedError, ProjectNotFoundError
+from quotes.errors import QuoteNotFoundError, QuoteNotPendingError
 from users.errors import EmailTakenError, WeakPasswordError, WrongRoleError
 
 from .schemas import ErrorDetail, ErrorResponse
@@ -44,3 +46,19 @@ def register_error_handlers(api: NinjaAPI) -> None:
     @api.exception_handler(WrongRoleError)
     def wrong_role(request: HttpRequest, exc: WrongRoleError) -> HttpResponse:
         return error_response(request, 403, error("wrong_role", "Your account cannot do this."))
+
+    @api.exception_handler(ProjectNotFoundError)
+    def project_not_found(request: HttpRequest, exc: ProjectNotFoundError) -> HttpResponse:
+        return error_response(request, 404, error("project_not_found", "This project does not exist."))
+
+    @api.exception_handler(ProjectClosedError)
+    def project_closed(request: HttpRequest, exc: ProjectClosedError) -> HttpResponse:
+        return error_response(request, 400, error("project_closed", "This project no longer takes quotes."))
+
+    @api.exception_handler(QuoteNotFoundError)
+    def quote_not_found(request: HttpRequest, exc: QuoteNotFoundError) -> HttpResponse:
+        return error_response(request, 404, error("quote_not_found", "This quote does not exist."))
+
+    @api.exception_handler(QuoteNotPendingError)
+    def quote_not_pending(request: HttpRequest, exc: QuoteNotPendingError) -> HttpResponse:
+        return error_response(request, 400, error("quote_not_pending", "This quote is no longer pending."))

@@ -1,10 +1,19 @@
 from ninja import Router
 
-from auth.guards import AuthenticatedRequest, logged_in
+from auth.guards import logged_in
 from config.schemas import ErrorResponse
+from homeowners.guards import HomeownerRequest, homeowner_only
+from installers.guards import InstallerRequest, installer_only
 
-from .schemas import ProjectCreateRequest, ProjectCreateResponse, ProjectListRequest, ProjectListResponse
-from .services import create_project, list_projects
+from .schemas import (
+    ProjectCreateRequest,
+    ProjectCreateResponse,
+    ProjectListRequest,
+    ProjectListResponse,
+    ProjectMineRequest,
+    ProjectMineResponse,
+)
+from .services import create_project, list_open_projects, list_own_projects
 
 router = Router(auth=logged_in)
 
@@ -13,10 +22,11 @@ router = Router(auth=logged_in)
     "/projects.create",
     response={200: ProjectCreateResponse, 400: ErrorResponse, 401: ErrorResponse, 403: ErrorResponse},
     url_name="projects.create",
+    auth=homeowner_only,
 )
-def project_create(request: AuthenticatedRequest, data: ProjectCreateRequest) -> ProjectCreateResponse:
+def project_create(request: HomeownerRequest, data: ProjectCreateRequest) -> ProjectCreateResponse:
     project = create_project(
-        user=request.auth,
+        homeowner=request.auth,
         street_address=data.street_address,
         zip_code=data.zip_code,
         state=data.state,
@@ -28,10 +38,22 @@ def project_create(request: AuthenticatedRequest, data: ProjectCreateRequest) ->
 
 
 @router.post(
+    "/projects.mine",
+    response={200: ProjectMineResponse, 400: ErrorResponse, 401: ErrorResponse, 403: ErrorResponse},
+    url_name="projects.mine",
+    auth=homeowner_only,
+)
+def project_mine(request: HomeownerRequest, data: ProjectMineRequest | None = None) -> ProjectMineResponse:
+    projects = list_own_projects(homeowner=request.auth)
+    return ProjectMineResponse.model_validate({"projects": list(projects)})
+
+
+@router.post(
     "/projects.list",
     response={200: ProjectListResponse, 400: ErrorResponse, 401: ErrorResponse, 403: ErrorResponse},
     url_name="projects.list",
+    auth=installer_only,
 )
-def project_list(request: AuthenticatedRequest, data: ProjectListRequest) -> ProjectListResponse:
-    projects = list_projects(user=request.auth, state=data.state)
+def project_list(request: InstallerRequest, data: ProjectListRequest) -> ProjectListResponse:
+    projects = list_open_projects(state=data.state)
     return ProjectListResponse.model_validate({"projects": list(projects)})

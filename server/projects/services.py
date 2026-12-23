@@ -1,16 +1,16 @@
 from django.db.models import QuerySet
 
-from users.errors import WrongRoleError
-from users.models import User
+from homeowners.models import Homeowner
 
 from .models import Project
+from .project_statuses import ProjectStatus
 from .roof_types import RoofType
 from .state_codes import StateCode
 
 
 def create_project(
     *,
-    user: User,
+    homeowner: Homeowner,
     street_address: str,
     zip_code: str,
     state: StateCode,
@@ -18,10 +18,8 @@ def create_project(
     roof_type: RoofType,
     note: str = "",
 ) -> Project:
-    if user.role != User.Role.HOMEOWNER:
-        raise WrongRoleError
     return Project.objects.create(
-        homeowner=user.homeowner,
+        homeowner=homeowner,
         street_address=street_address,
         zip_code=zip_code,
         state=state,
@@ -31,10 +29,12 @@ def create_project(
     )
 
 
-def list_projects(*, user: User, state: StateCode | None = None) -> QuerySet[Project]:
-    if user.role != User.Role.INSTALLER:
-        raise WrongRoleError
-    projects = Project.objects.order_by("-created_at")
+def list_own_projects(*, homeowner: Homeowner) -> QuerySet[Project]:
+    return Project.objects.filter(homeowner=homeowner).order_by("-created_at")
+
+
+def list_open_projects(*, state: StateCode | None = None) -> QuerySet[Project]:
+    projects = Project.objects.filter(status=ProjectStatus.OPEN).order_by("-created_at")
     if state is not None:
         projects = projects.filter(state=state)
     return projects

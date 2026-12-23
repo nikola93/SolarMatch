@@ -6,12 +6,8 @@ from homeowners.models import Homeowner
 from homeowners.services import register_homeowner
 from installers.models import Installer
 from installers.services import register_installer
-from users.errors import WrongRoleError
 
 from .models import Project
-from .roof_types import RoofType
-from .services import create_project, list_projects
-from .state_codes import StateCode
 
 pytestmark = pytest.mark.django_db
 
@@ -69,7 +65,7 @@ class TestProjectCreate:
         assert project.homeowner == homeowner
         body = response.json()["project"]
         assert body.pop("created_at")
-        assert body == VALID | {"id": project.id}
+        assert body == VALID | {"id": project.id, "status": "open"}
 
     def test_note_is_optional(self, client, homeowner):
         client.force_login(homeowner.user)
@@ -221,20 +217,3 @@ class TestProjectList:
         response = client.get(url("projects.list"))
 
         assert response.status_code == 405
-
-
-class TestServices:
-    def test_create_project_rejects_an_installer(self, installer):
-        with pytest.raises(WrongRoleError):
-            create_project(
-                user=installer.user,
-                street_address="12 Oak Street",
-                zip_code="94110",
-                state=StateCode.CA,
-                average_monthly_bill_usd=180,
-                roof_type=RoofType.TILE,
-            )
-
-    def test_list_projects_rejects_a_homeowner(self, homeowner):
-        with pytest.raises(WrongRoleError):
-            list_projects(user=homeowner.user)

@@ -3,6 +3,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
+from .project_statuses import ProjectStatus
 from .roof_types import RoofType
 from .state_codes import StateCode
 
@@ -22,6 +23,7 @@ class ProjectResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+    status: ProjectStatus
     street_address: str
     zip_code: str
     state: StateCode
@@ -33,6 +35,14 @@ class ProjectResponse(BaseModel):
 
 class ProjectCreateResponse(BaseModel):
     project: ProjectResponse
+
+
+class ProjectMineRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class ProjectMineResponse(BaseModel):
+    projects: list[ProjectResponse]
 
 
 class ProjectListRequest(BaseModel):

@@ -6,6 +6,7 @@ from auth.views import router as auth_router
 from homeowners.views import router as homeowners_router
 from installers.views import router as installers_router
 from projects.views import router as projects_router
+from quotes.views import router as quotes_router
 
 from .error_handlers import register_error_handlers
 
@@ -22,4 +23,5 @@ api.add_router("", auth_router)
 api.add_router("", homeowners_router)
 api.add_router("", installers_router)
 api.add_router("", projects_router)
+api.add_router("", quotes_router)
 register_error_handlers(api)

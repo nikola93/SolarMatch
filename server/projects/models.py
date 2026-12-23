@@ -1,11 +1,13 @@
 from django.db import models
 
+from .project_statuses import ProjectStatus
 from .roof_types import RoofType
 from .state_codes import StateCode
 
 
 class Project(models.Model):
     homeowner = models.ForeignKey("homeowners.Homeowner", on_delete=models.CASCADE, related_name="projects")
+    status = models.CharField(max_length=20, choices=ProjectStatus, default=ProjectStatus.OPEN)
     street_address = models.CharField(max_length=200)
     zip_code = models.CharField(max_length=5)
     state = models.CharField(max_length=2, choices=StateCode)
@@ -16,6 +18,9 @@ class Project(models.Model):
 
     class Meta:
         constraints = [
+            models.CheckConstraint(
+                condition=models.Q(status__in=ProjectStatus.values), name="projects_project_status_valid"
+            ),
             models.CheckConstraint(
                 condition=~models.Q(street_address=""), name="projects_project_street_address_not_empty"
             ),

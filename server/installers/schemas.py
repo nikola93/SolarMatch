@@ -15,3 +15,12 @@ class InstallerRegisterRequest(BaseModel):
 
 class InstallerRegisterResponse(BaseModel):
     user: UserResponse
+
+
+class InstallerSummaryResponse(BaseModel):
+    """What a homeowner sees of the installer behind a quote."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    company_name: str
