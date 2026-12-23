@@ -1,4 +1,4 @@
-PY = .venv/bin/python
+PY = cd server && .venv/bin/python
 MANAGE = $(PY) manage.py
 
 .PHONY: up down psql run migrations migrate db shell superuser test check typecheck lint format
