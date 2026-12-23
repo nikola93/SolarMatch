@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "auth",
+    "demo",
     "homeowners",
     "installers",
     "projects",
