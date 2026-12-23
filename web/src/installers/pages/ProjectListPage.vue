@@ -2,7 +2,7 @@
 import { useQuery } from '@tanstack/vue-query'
 import { computed, ref, useId } from 'vue'
 import type { StateCode } from '../../client'
-import { projectsListOptions } from '../../client/@tanstack/vue-query.gen'
+import { installersProjectsListOptions } from '../../client/@tanstack/vue-query.gen'
 import { ROOF_TYPE_LABELS } from '../../roofTypes'
 import { STATE_LABELS } from '../../stateCodes'
 
@@ -11,7 +11,7 @@ const stateId = useId()
 
 // The filter is part of the query key, so choosing another state fetches again.
 const { data, isPending, isError, refetch } = useQuery(
-  computed(() => projectsListOptions({ body: state.value ? { state: state.value } : {} })),
+  computed(() => installersProjectsListOptions({ body: state.value ? { state: state.value } : {} })),
 )
 const projects = computed(() => data.value?.projects ?? [])
 

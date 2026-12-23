@@ -1,23 +1,22 @@
 from ninja import Router
 
-from auth.guards import logged_in
 from config.schemas import ErrorResponse
 from homeowners.guards import HomeownerRequest, homeowner_only
 from installers.guards import InstallerRequest, installer_only
 
 from .schemas import (
-    QuoteAcceptRequest,
-    QuoteAcceptResponse,
-    QuoteCreateRequest,
-    QuoteCreateResponse,
-    QuoteListRequest,
-    QuoteListResponse,
-    QuoteMineRequest,
-    QuoteMineResponse,
-    QuoteUpdateRequest,
-    QuoteUpdateResponse,
-    QuoteWithdrawRequest,
-    QuoteWithdrawResponse,
+    HomeownerQuoteAcceptRequest,
+    HomeownerQuoteAcceptResponse,
+    HomeownerQuoteListRequest,
+    HomeownerQuoteListResponse,
+    InstallerQuoteCreateRequest,
+    InstallerQuoteCreateResponse,
+    InstallerQuoteListRequest,
+    InstallerQuoteListResponse,
+    InstallerQuoteUpdateRequest,
+    InstallerQuoteUpdateResponse,
+    InstallerQuoteWithdrawRequest,
+    InstallerQuoteWithdrawResponse,
 )
 from .services import (
     accept_quote,
@@ -28,18 +27,21 @@ from .services import (
     withdraw_quote,
 )
 
-router = Router(auth=logged_in)
+homeowner_router = Router(auth=homeowner_only)
+installer_router = Router(auth=installer_only)
 
-ERRORS = {400: ErrorResponse, 401: ErrorResponse, 403: ErrorResponse, 404: ErrorResponse}
+ERRORS = {400: ErrorResponse, 401: ErrorResponse, 403: ErrorResponse}
+ERRORS_WITH_404 = {**ERRORS, 404: ErrorResponse}
 
 
-@router.post(
+@installer_router.post(
     "/quotes/create",
-    response={200: QuoteCreateResponse, **ERRORS},
-    url_name="quotes.create",
-    auth=installer_only,
+    response={200: InstallerQuoteCreateResponse, **ERRORS_WITH_404},
+    url_name="installers.quotes.create",
 )
-def quote_create(request: InstallerRequest, data: QuoteCreateRequest) -> QuoteCreateResponse:
+def installer_quote_create(
+    request: InstallerRequest, data: InstallerQuoteCreateRequest
+) -> InstallerQuoteCreateResponse:
     quote = create_quote(
         installer=request.auth,
         project_id=data.project_id,
@@ -51,16 +53,17 @@ def quote_create(request: InstallerRequest, data: QuoteCreateRequest) -> QuoteCr
         estimated_annual_production_kwh=data.estimated_annual_production_kwh,
         message=data.message,
     )
-    return QuoteCreateResponse.model_validate({"quote": quote})
+    return InstallerQuoteCreateResponse.model_validate({"quote": quote})
 
 
-@router.post(
+@installer_router.post(
     "/quotes/update",
-    response={200: QuoteUpdateResponse, **ERRORS},
-    url_name="quotes.update",
-    auth=installer_only,
+    response={200: InstallerQuoteUpdateResponse, **ERRORS_WITH_404},
+    url_name="installers.quotes.update",
 )
-def quote_update(request: InstallerRequest, data: QuoteUpdateRequest) -> QuoteUpdateResponse:
+def installer_quote_update(
+    request: InstallerRequest, data: InstallerQuoteUpdateRequest
+) -> InstallerQuoteUpdateResponse:
     quote = update_quote(
         installer=request.auth,
         quote_id=data.quote_id,
@@ -72,45 +75,52 @@ def quote_update(request: InstallerRequest, data: QuoteUpdateRequest) -> QuoteUp
         estimated_annual_production_kwh=data.estimated_annual_production_kwh,
         message=data.message,
     )
-    return QuoteUpdateResponse.model_validate({"quote": quote})
+    return InstallerQuoteUpdateResponse.model_validate({"quote": quote})
 
 
-@router.post(
+@installer_router.post(
     "/quotes/withdraw",
-    response={200: QuoteWithdrawResponse, **ERRORS},
-    url_name="quotes.withdraw",
-    auth=installer_only,
+    response={200: InstallerQuoteWithdrawResponse, **ERRORS_WITH_404},
+    url_name="installers.quotes.withdraw",
 )
-def quote_withdraw(request: InstallerRequest, data: QuoteWithdrawRequest) -> QuoteWithdrawResponse:
+def installer_quote_withdraw(
+    request: InstallerRequest, data: InstallerQuoteWithdrawRequest
+) -> InstallerQuoteWithdrawResponse:
     quote = withdraw_quote(installer=request.auth, quote_id=data.quote_id)
-    return QuoteWithdrawResponse.model_validate({"quote": quote})
+    return InstallerQuoteWithdrawResponse.model_validate({"quote": quote})
 
 
-@router.post(
-    "/quotes/mine",
-    response={200: QuoteMineResponse, 400: ErrorResponse, 401: ErrorResponse, 403: ErrorResponse},
-    url_name="quotes.mine",
-    auth=installer_only,
+@installer_router.post(
+    "/quotes/list",
+    response={200: InstallerQuoteListResponse, **ERRORS},
+    url_name="installers.quotes.list",
 )
-def quote_mine(request: InstallerRequest, data: QuoteMineRequest | None = None) -> QuoteMineResponse:
+def installer_quote_list(
+    request: InstallerRequest, data: InstallerQuoteListRequest | None = None
+) -> InstallerQuoteListResponse:
     quotes = list_own_quotes(installer=request.auth)
-    return QuoteMineResponse.model_validate({"quotes": list(quotes)})
+    return InstallerQuoteListResponse.model_validate({"quotes": list(quotes)})
 
 
-@router.post(
-    "/quotes/list", response={200: QuoteListResponse, **ERRORS}, url_name="quotes.list", auth=homeowner_only
+@homeowner_router.post(
+    "/quotes/list",
+    response={200: HomeownerQuoteListResponse, **ERRORS_WITH_404},
+    url_name="homeowners.quotes.list",
 )
-def quote_list(request: HomeownerRequest, data: QuoteListRequest) -> QuoteListResponse:
+def homeowner_quote_list(
+    request: HomeownerRequest, data: HomeownerQuoteListRequest
+) -> HomeownerQuoteListResponse:
     quotes = list_project_quotes(homeowner=request.auth, project_id=data.project_id, sort=data.sort)
-    return QuoteListResponse.model_validate({"quotes": list(quotes)})
+    return HomeownerQuoteListResponse.model_validate({"quotes": list(quotes)})
 
 
-@router.post(
+@homeowner_router.post(
     "/quotes/accept",
-    response={200: QuoteAcceptResponse, **ERRORS},
-    url_name="quotes.accept",
-    auth=homeowner_only,
+    response={200: HomeownerQuoteAcceptResponse, **ERRORS_WITH_404},
+    url_name="homeowners.quotes.accept",
 )
-def quote_accept(request: HomeownerRequest, data: QuoteAcceptRequest) -> QuoteAcceptResponse:
+def homeowner_quote_accept(
+    request: HomeownerRequest, data: HomeownerQuoteAcceptRequest
+) -> HomeownerQuoteAcceptResponse:
     quote = accept_quote(homeowner=request.auth, quote_id=data.quote_id)
-    return QuoteAcceptResponse.model_validate({"quote": quote})
+    return HomeownerQuoteAcceptResponse.model_validate({"quote": quote})

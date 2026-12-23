@@ -3,7 +3,7 @@ import { useMutation } from '@tanstack/vue-query'
 import { toTypedSchema } from '@vee-validate/zod'
 import { useForm } from 'vee-validate'
 import { computed } from 'vue'
-import { projectsCreateMutation } from '../../client/@tanstack/vue-query.gen'
+import { homeownersProjectsCreateMutation } from '../../client/@tanstack/vue-query.gen'
 import FormField from '../../components/FormField.vue'
 import FormSelect from '../../components/FormSelect.vue'
 import FormTextarea from '../../components/FormTextarea.vue'
@@ -20,7 +20,7 @@ const {
   error,
   data: created,
 } = useMutation({
-  ...projectsCreateMutation(),
+  ...homeownersProjectsCreateMutation(),
   onSuccess: () => resetForm(),
   onError: (error) => setErrors(parseApiErrors(error).fields),
 })

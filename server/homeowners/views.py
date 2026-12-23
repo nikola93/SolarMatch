@@ -11,7 +11,7 @@ router = Router()
 
 
 @router.post(
-    "/homeowners/register",
+    "/register",
     response={200: HomeownerRegisterResponse, 400: ErrorResponse},
     url_name="homeowners.register",
 )

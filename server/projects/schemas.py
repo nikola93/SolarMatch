@@ -8,7 +8,7 @@ from .roof_types import RoofType
 from .state_codes import StateCode
 
 
-class ProjectCreateRequest(BaseModel):
+class HomeownerProjectCreateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     street_address: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
@@ -33,19 +33,19 @@ class ProjectResponse(BaseModel):
     created_at: datetime
 
 
-class ProjectCreateResponse(BaseModel):
+class HomeownerProjectCreateResponse(BaseModel):
     project: ProjectResponse
 
 
-class ProjectMineRequest(BaseModel):
+class HomeownerProjectListRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-class ProjectMineResponse(BaseModel):
+class HomeownerProjectListResponse(BaseModel):
     projects: list[ProjectResponse]
 
 
-class ProjectListRequest(BaseModel):
+class InstallerProjectListRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     state: StateCode | None = None
@@ -65,5 +65,5 @@ class ProjectSummaryResponse(BaseModel):
     created_at: datetime
 
 
-class ProjectListResponse(BaseModel):
+class InstallerProjectListResponse(BaseModel):
     projects: list[ProjectSummaryResponse]

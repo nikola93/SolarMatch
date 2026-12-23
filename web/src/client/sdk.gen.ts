@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AuthCsrfData, AuthCsrfErrors, AuthCsrfResponses, AuthLoginData, AuthLoginErrors, AuthLoginResponses, AuthLogoutData, AuthLogoutErrors, AuthLogoutResponses, AuthMeData, AuthMeErrors, AuthMeResponses, HomeownersRegisterData, HomeownersRegisterErrors, HomeownersRegisterResponses, InstallersRegisterData, InstallersRegisterErrors, InstallersRegisterResponses, ProjectsCreateData, ProjectsCreateErrors, ProjectsCreateResponses, ProjectsListData, ProjectsListErrors, ProjectsListResponses, ProjectsMineData, ProjectsMineErrors, ProjectsMineResponses, QuotesAcceptData, QuotesAcceptErrors, QuotesAcceptResponses, QuotesCreateData, QuotesCreateErrors, QuotesCreateResponses, QuotesListData, QuotesListErrors, QuotesListResponses, QuotesMineData, QuotesMineErrors, QuotesMineResponses, QuotesUpdateData, QuotesUpdateErrors, QuotesUpdateResponses, QuotesWithdrawData, QuotesWithdrawErrors, QuotesWithdrawResponses } from './types.gen';
+import type { AuthCsrfData, AuthCsrfErrors, AuthCsrfResponses, AuthLoginData, AuthLoginErrors, AuthLoginResponses, AuthLogoutData, AuthLogoutErrors, AuthLogoutResponses, AuthMeData, AuthMeErrors, AuthMeResponses, HomeownersProjectsCreateData, HomeownersProjectsCreateErrors, HomeownersProjectsCreateResponses, HomeownersProjectsListData, HomeownersProjectsListErrors, HomeownersProjectsListResponses, HomeownersQuotesAcceptData, HomeownersQuotesAcceptErrors, HomeownersQuotesAcceptResponses, HomeownersQuotesListData, HomeownersQuotesListErrors, HomeownersQuotesListResponses, HomeownersRegisterData, HomeownersRegisterErrors, HomeownersRegisterResponses, InstallersProjectsListData, InstallersProjectsListErrors, InstallersProjectsListResponses, InstallersQuotesCreateData, InstallersQuotesCreateErrors, InstallersQuotesCreateResponses, InstallersQuotesListData, InstallersQuotesListErrors, InstallersQuotesListResponses, InstallersQuotesUpdateData, InstallersQuotesUpdateErrors, InstallersQuotesUpdateResponses, InstallersQuotesWithdrawData, InstallersQuotesWithdrawErrors, InstallersQuotesWithdrawResponses, InstallersRegisterData, InstallersRegisterErrors, InstallersRegisterResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -79,6 +79,54 @@ export const homeownersRegister = <ThrowOnError extends boolean = false>(options
 });
 
 /**
+ * Homeowner Project Create
+ */
+export const homeownersProjectsCreate = <ThrowOnError extends boolean = false>(options: Options<HomeownersProjectsCreateData, ThrowOnError>): RequestResult<HomeownersProjectsCreateResponses, HomeownersProjectsCreateErrors, ThrowOnError> => (options.client ?? client).post<HomeownersProjectsCreateResponses, HomeownersProjectsCreateErrors, ThrowOnError>({
+    url: '/api/homeowners/projects/create',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Homeowner Project List
+ */
+export const homeownersProjectsList = <ThrowOnError extends boolean = false>(options?: Options<HomeownersProjectsListData, ThrowOnError>): RequestResult<HomeownersProjectsListResponses, HomeownersProjectsListErrors, ThrowOnError> => (options?.client ?? client).post<HomeownersProjectsListResponses, HomeownersProjectsListErrors, ThrowOnError>({
+    url: '/api/homeowners/projects/list',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers
+    }
+});
+
+/**
+ * Homeowner Quote List
+ */
+export const homeownersQuotesList = <ThrowOnError extends boolean = false>(options: Options<HomeownersQuotesListData, ThrowOnError>): RequestResult<HomeownersQuotesListResponses, HomeownersQuotesListErrors, ThrowOnError> => (options.client ?? client).post<HomeownersQuotesListResponses, HomeownersQuotesListErrors, ThrowOnError>({
+    url: '/api/homeowners/quotes/list',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Homeowner Quote Accept
+ */
+export const homeownersQuotesAccept = <ThrowOnError extends boolean = false>(options: Options<HomeownersQuotesAcceptData, ThrowOnError>): RequestResult<HomeownersQuotesAcceptResponses, HomeownersQuotesAcceptErrors, ThrowOnError> => (options.client ?? client).post<HomeownersQuotesAcceptResponses, HomeownersQuotesAcceptErrors, ThrowOnError>({
+    url: '/api/homeowners/quotes/accept',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
  * Installer Register
  */
 export const installersRegister = <ThrowOnError extends boolean = false>(options: Options<InstallersRegisterData, ThrowOnError>): RequestResult<InstallersRegisterResponses, InstallersRegisterErrors, ThrowOnError> => (options.client ?? client).post<InstallersRegisterResponses, InstallersRegisterErrors, ThrowOnError>({
@@ -91,10 +139,10 @@ export const installersRegister = <ThrowOnError extends boolean = false>(options
 });
 
 /**
- * Project Create
+ * Installer Project List
  */
-export const projectsCreate = <ThrowOnError extends boolean = false>(options: Options<ProjectsCreateData, ThrowOnError>): RequestResult<ProjectsCreateResponses, ProjectsCreateErrors, ThrowOnError> => (options.client ?? client).post<ProjectsCreateResponses, ProjectsCreateErrors, ThrowOnError>({
-    url: '/api/projects/create',
+export const installersProjectsList = <ThrowOnError extends boolean = false>(options: Options<InstallersProjectsListData, ThrowOnError>): RequestResult<InstallersProjectsListResponses, InstallersProjectsListErrors, ThrowOnError> => (options.client ?? client).post<InstallersProjectsListResponses, InstallersProjectsListErrors, ThrowOnError>({
+    url: '/api/installers/projects/list',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -103,97 +151,49 @@ export const projectsCreate = <ThrowOnError extends boolean = false>(options: Op
 });
 
 /**
- * Project Mine
+ * Installer Quote Create
  */
-export const projectsMine = <ThrowOnError extends boolean = false>(options?: Options<ProjectsMineData, ThrowOnError>): RequestResult<ProjectsMineResponses, ProjectsMineErrors, ThrowOnError> => (options?.client ?? client).post<ProjectsMineResponses, ProjectsMineErrors, ThrowOnError>({
-    url: '/api/projects/mine',
+export const installersQuotesCreate = <ThrowOnError extends boolean = false>(options: Options<InstallersQuotesCreateData, ThrowOnError>): RequestResult<InstallersQuotesCreateResponses, InstallersQuotesCreateErrors, ThrowOnError> => (options.client ?? client).post<InstallersQuotesCreateResponses, InstallersQuotesCreateErrors, ThrowOnError>({
+    url: '/api/installers/quotes/create',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Installer Quote Update
+ */
+export const installersQuotesUpdate = <ThrowOnError extends boolean = false>(options: Options<InstallersQuotesUpdateData, ThrowOnError>): RequestResult<InstallersQuotesUpdateResponses, InstallersQuotesUpdateErrors, ThrowOnError> => (options.client ?? client).post<InstallersQuotesUpdateResponses, InstallersQuotesUpdateErrors, ThrowOnError>({
+    url: '/api/installers/quotes/update',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Installer Quote Withdraw
+ */
+export const installersQuotesWithdraw = <ThrowOnError extends boolean = false>(options: Options<InstallersQuotesWithdrawData, ThrowOnError>): RequestResult<InstallersQuotesWithdrawResponses, InstallersQuotesWithdrawErrors, ThrowOnError> => (options.client ?? client).post<InstallersQuotesWithdrawResponses, InstallersQuotesWithdrawErrors, ThrowOnError>({
+    url: '/api/installers/quotes/withdraw',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Installer Quote List
+ */
+export const installersQuotesList = <ThrowOnError extends boolean = false>(options?: Options<InstallersQuotesListData, ThrowOnError>): RequestResult<InstallersQuotesListResponses, InstallersQuotesListErrors, ThrowOnError> => (options?.client ?? client).post<InstallersQuotesListResponses, InstallersQuotesListErrors, ThrowOnError>({
+    url: '/api/installers/quotes/list',
     ...options,
     headers: {
         'Content-Type': 'application/json',
         ...options?.headers
-    }
-});
-
-/**
- * Project List
- */
-export const projectsList = <ThrowOnError extends boolean = false>(options: Options<ProjectsListData, ThrowOnError>): RequestResult<ProjectsListResponses, ProjectsListErrors, ThrowOnError> => (options.client ?? client).post<ProjectsListResponses, ProjectsListErrors, ThrowOnError>({
-    url: '/api/projects/list',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Quote Create
- */
-export const quotesCreate = <ThrowOnError extends boolean = false>(options: Options<QuotesCreateData, ThrowOnError>): RequestResult<QuotesCreateResponses, QuotesCreateErrors, ThrowOnError> => (options.client ?? client).post<QuotesCreateResponses, QuotesCreateErrors, ThrowOnError>({
-    url: '/api/quotes/create',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Quote Update
- */
-export const quotesUpdate = <ThrowOnError extends boolean = false>(options: Options<QuotesUpdateData, ThrowOnError>): RequestResult<QuotesUpdateResponses, QuotesUpdateErrors, ThrowOnError> => (options.client ?? client).post<QuotesUpdateResponses, QuotesUpdateErrors, ThrowOnError>({
-    url: '/api/quotes/update',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Quote Withdraw
- */
-export const quotesWithdraw = <ThrowOnError extends boolean = false>(options: Options<QuotesWithdrawData, ThrowOnError>): RequestResult<QuotesWithdrawResponses, QuotesWithdrawErrors, ThrowOnError> => (options.client ?? client).post<QuotesWithdrawResponses, QuotesWithdrawErrors, ThrowOnError>({
-    url: '/api/quotes/withdraw',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Quote Mine
- */
-export const quotesMine = <ThrowOnError extends boolean = false>(options?: Options<QuotesMineData, ThrowOnError>): RequestResult<QuotesMineResponses, QuotesMineErrors, ThrowOnError> => (options?.client ?? client).post<QuotesMineResponses, QuotesMineErrors, ThrowOnError>({
-    url: '/api/quotes/mine',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options?.headers
-    }
-});
-
-/**
- * Quote List
- */
-export const quotesList = <ThrowOnError extends boolean = false>(options: Options<QuotesListData, ThrowOnError>): RequestResult<QuotesListResponses, QuotesListErrors, ThrowOnError> => (options.client ?? client).post<QuotesListResponses, QuotesListErrors, ThrowOnError>({
-    url: '/api/quotes/list',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Quote Accept
- */
-export const quotesAccept = <ThrowOnError extends boolean = false>(options: Options<QuotesAcceptData, ThrowOnError>): RequestResult<QuotesAcceptResponses, QuotesAcceptErrors, ThrowOnError> => (options.client ?? client).post<QuotesAcceptResponses, QuotesAcceptErrors, ThrowOnError>({
-    url: '/api/quotes/accept',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
     }
 });

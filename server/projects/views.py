@@ -1,30 +1,33 @@
 from ninja import Router
 
-from auth.guards import logged_in
 from config.schemas import ErrorResponse
 from homeowners.guards import HomeownerRequest, homeowner_only
 from installers.guards import InstallerRequest, installer_only
 
 from .schemas import (
-    ProjectCreateRequest,
-    ProjectCreateResponse,
-    ProjectListRequest,
-    ProjectListResponse,
-    ProjectMineRequest,
-    ProjectMineResponse,
+    HomeownerProjectCreateRequest,
+    HomeownerProjectCreateResponse,
+    HomeownerProjectListRequest,
+    HomeownerProjectListResponse,
+    InstallerProjectListRequest,
+    InstallerProjectListResponse,
 )
 from .services import create_project, list_open_projects, list_own_projects
 
-router = Router(auth=logged_in)
+homeowner_router = Router(auth=homeowner_only)
+installer_router = Router(auth=installer_only)
+
+ERRORS = {400: ErrorResponse, 401: ErrorResponse, 403: ErrorResponse}
 
 
-@router.post(
+@homeowner_router.post(
     "/projects/create",
-    response={200: ProjectCreateResponse, 400: ErrorResponse, 401: ErrorResponse, 403: ErrorResponse},
-    url_name="projects.create",
-    auth=homeowner_only,
+    response={200: HomeownerProjectCreateResponse, **ERRORS},
+    url_name="homeowners.projects.create",
 )
-def project_create(request: HomeownerRequest, data: ProjectCreateRequest) -> ProjectCreateResponse:
+def homeowner_project_create(
+    request: HomeownerRequest, data: HomeownerProjectCreateRequest
+) -> HomeownerProjectCreateResponse:
     project = create_project(
         homeowner=request.auth,
         street_address=data.street_address,
@@ -34,26 +37,28 @@ def project_create(request: HomeownerRequest, data: ProjectCreateRequest) -> Pro
         roof_type=data.roof_type,
         note=data.note,
     )
-    return ProjectCreateResponse.model_validate({"project": project})
+    return HomeownerProjectCreateResponse.model_validate({"project": project})
 
 
-@router.post(
-    "/projects/mine",
-    response={200: ProjectMineResponse, 400: ErrorResponse, 401: ErrorResponse, 403: ErrorResponse},
-    url_name="projects.mine",
-    auth=homeowner_only,
-)
-def project_mine(request: HomeownerRequest, data: ProjectMineRequest | None = None) -> ProjectMineResponse:
-    projects = list_own_projects(homeowner=request.auth)
-    return ProjectMineResponse.model_validate({"projects": list(projects)})
-
-
-@router.post(
+@homeowner_router.post(
     "/projects/list",
-    response={200: ProjectListResponse, 400: ErrorResponse, 401: ErrorResponse, 403: ErrorResponse},
-    url_name="projects.list",
-    auth=installer_only,
+    response={200: HomeownerProjectListResponse, **ERRORS},
+    url_name="homeowners.projects.list",
 )
-def project_list(request: InstallerRequest, data: ProjectListRequest) -> ProjectListResponse:
+def homeowner_project_list(
+    request: HomeownerRequest, data: HomeownerProjectListRequest | None = None
+) -> HomeownerProjectListResponse:
+    projects = list_own_projects(homeowner=request.auth)
+    return HomeownerProjectListResponse.model_validate({"projects": list(projects)})
+
+
+@installer_router.post(
+    "/projects/list",
+    response={200: InstallerProjectListResponse, **ERRORS},
+    url_name="installers.projects.list",
+)
+def installer_project_list(
+    request: InstallerRequest, data: InstallerProjectListRequest
+) -> InstallerProjectListResponse:
     projects = list_open_projects(state=data.state)
-    return ProjectListResponse.model_validate({"projects": list(projects)})
+    return InstallerProjectListResponse.model_validate({"projects": list(projects)})

@@ -51,56 +51,56 @@ class QuoteWithInstallerResponse(QuoteResponse):
     installer: InstallerSummaryResponse
 
 
-class QuoteCreateRequest(QuoteDetails):
+class InstallerQuoteCreateRequest(QuoteDetails):
     project_id: int
 
 
-class QuoteCreateResponse(BaseModel):
+class InstallerQuoteCreateResponse(BaseModel):
     quote: QuoteResponse
 
 
-class QuoteUpdateRequest(QuoteDetails):
+class InstallerQuoteUpdateRequest(QuoteDetails):
     quote_id: int
 
 
-class QuoteUpdateResponse(BaseModel):
+class InstallerQuoteUpdateResponse(BaseModel):
     quote: QuoteResponse
 
 
-class QuoteWithdrawRequest(BaseModel):
+class InstallerQuoteWithdrawRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     quote_id: int
 
 
-class QuoteWithdrawResponse(BaseModel):
+class InstallerQuoteWithdrawResponse(BaseModel):
     quote: QuoteResponse
 
 
-class QuoteMineRequest(BaseModel):
+class InstallerQuoteListRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-class QuoteMineResponse(BaseModel):
+class InstallerQuoteListResponse(BaseModel):
     quotes: list[QuoteWithProjectResponse]
 
 
-class QuoteListRequest(BaseModel):
+class HomeownerQuoteListRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     project_id: int
     sort: QuoteSort = QuoteSort.TOTAL_PRICE
 
 
-class QuoteListResponse(BaseModel):
+class HomeownerQuoteListResponse(BaseModel):
     quotes: list[QuoteWithInstallerResponse]
 
 
-class QuoteAcceptRequest(BaseModel):
+class HomeownerQuoteAcceptRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     quote_id: int
 
 
-class QuoteAcceptResponse(BaseModel):
+class HomeownerQuoteAcceptResponse(BaseModel):
     quote: QuoteResponse

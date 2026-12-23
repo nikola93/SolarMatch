@@ -58,7 +58,7 @@ class TestProjectCreate:
     def test_creates_a_project_for_the_homeowner(self, client, homeowner):
         client.force_login(homeowner.user)
 
-        response = post(client, "projects.create", VALID)
+        response = post(client, "homeowners.projects.create", VALID)
 
         assert response.status_code == 200
         project = Project.objects.get()
@@ -71,7 +71,7 @@ class TestProjectCreate:
         client.force_login(homeowner.user)
         body = {key: value for key, value in VALID.items() if key != "note"}
 
-        response = post(client, "projects.create", body)
+        response = post(client, "homeowners.projects.create", body)
 
         assert response.status_code == 200
         assert Project.objects.get().note == ""
@@ -79,20 +79,20 @@ class TestProjectCreate:
     def test_street_address_is_trimmed(self, client, homeowner):
         client.force_login(homeowner.user)
 
-        post(client, "projects.create", VALID | {"street_address": "  12 Oak Street  "})
+        post(client, "homeowners.projects.create", VALID | {"street_address": "  12 Oak Street  "})
 
         assert Project.objects.get().street_address == "12 Oak Street"
 
     def test_a_homeowner_can_have_several_projects(self, client, homeowner):
         client.force_login(homeowner.user)
 
-        post(client, "projects.create", VALID)
-        post(client, "projects.create", VALID | {"street_address": "7 Pine Road"})
+        post(client, "homeowners.projects.create", VALID)
+        post(client, "homeowners.projects.create", VALID | {"street_address": "7 Pine Road"})
 
         assert homeowner.projects.count() == 2
 
     def test_not_logged_in_returns_401(self, client):
-        response = post(client, "projects.create", VALID)
+        response = post(client, "homeowners.projects.create", VALID)
 
         assert response.status_code == 401
         assert error_types(response) == ["not_authenticated"]
@@ -100,7 +100,7 @@ class TestProjectCreate:
     def test_installer_returns_403(self, client, installer):
         client.force_login(installer.user)
 
-        response = post(client, "projects.create", VALID)
+        response = post(client, "homeowners.projects.create", VALID)
 
         assert response.status_code == 403
         assert error_types(response) == ["wrong_role"]
@@ -126,14 +126,14 @@ class TestProjectCreate:
     def test_invalid_request_returns_400(self, client, homeowner, body, error_type):
         client.force_login(homeowner.user)
 
-        response = post(client, "projects.create", body)
+        response = post(client, "homeowners.projects.create", body)
 
         assert response.status_code == 400
         assert error_types(response) == [error_type]
         assert not Project.objects.exists()
 
     def test_get_is_not_allowed(self, client):
-        response = client.get(url("projects.create"))
+        response = client.get(url("homeowners.projects.create"))
 
         assert response.status_code == 405
 
@@ -144,7 +144,7 @@ class TestProjectList:
         newer = make_project(homeowner, state="TX", zip_code="73301")
         client.force_login(installer.user)
 
-        response = post(client, "projects.list", {})
+        response = post(client, "installers.projects.list", {})
 
         assert response.status_code == 200
         assert [project["id"] for project in response.json()["projects"]] == [newer.id, older.id]
@@ -153,7 +153,7 @@ class TestProjectList:
         project = make_project(homeowner)
         client.force_login(installer.user)
 
-        response = post(client, "projects.list", {})
+        response = post(client, "installers.projects.list", {})
 
         [body] = response.json()["projects"]
         assert body.pop("created_at")
@@ -171,7 +171,7 @@ class TestProjectList:
         texan = make_project(homeowner, state="TX", zip_code="73301")
         client.force_login(installer.user)
 
-        response = post(client, "projects.list", {"state": "TX"})
+        response = post(client, "installers.projects.list", {"state": "TX"})
 
         assert [project["id"] for project in response.json()["projects"]] == [texan.id]
 
@@ -179,13 +179,13 @@ class TestProjectList:
         make_project(homeowner)
         client.force_login(installer.user)
 
-        response = post(client, "projects.list", {"state": "NY"})
+        response = post(client, "installers.projects.list", {"state": "NY"})
 
         assert response.status_code == 200
         assert response.json() == {"projects": []}
 
     def test_not_logged_in_returns_401(self, client):
-        response = post(client, "projects.list", {})
+        response = post(client, "installers.projects.list", {})
 
         assert response.status_code == 401
         assert error_types(response) == ["not_authenticated"]
@@ -193,7 +193,7 @@ class TestProjectList:
     def test_homeowner_returns_403(self, client, homeowner):
         client.force_login(homeowner.user)
 
-        response = post(client, "projects.list", {})
+        response = post(client, "installers.projects.list", {})
 
         assert response.status_code == 403
         assert error_types(response) == ["wrong_role"]
@@ -208,12 +208,12 @@ class TestProjectList:
     def test_invalid_request_returns_400(self, client, installer, body, error_type):
         client.force_login(installer.user)
 
-        response = post(client, "projects.list", body)
+        response = post(client, "installers.projects.list", body)
 
         assert response.status_code == 400
         assert error_types(response) == [error_type]
 
     def test_get_is_not_allowed(self, client):
-        response = client.get(url("projects.list"))
+        response = client.get(url("installers.projects.list"))
 
         assert response.status_code == 405

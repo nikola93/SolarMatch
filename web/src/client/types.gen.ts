@@ -139,34 +139,9 @@ export type HomeownerRegisterRequest = {
 };
 
 /**
- * InstallerRegisterResponse
+ * HomeownerProjectCreateResponse
  */
-export type InstallerRegisterResponse = {
-    user: UserResponse;
-};
-
-/**
- * InstallerRegisterRequest
- */
-export type InstallerRegisterRequest = {
-    /**
-     * Email
-     */
-    email: string;
-    /**
-     * Password
-     */
-    password: string;
-    /**
-     * Company Name
-     */
-    company_name: string;
-};
-
-/**
- * ProjectCreateResponse
- */
-export type ProjectCreateResponse = {
+export type HomeownerProjectCreateResponse = {
     project: ProjectResponse;
 };
 
@@ -219,9 +194,9 @@ export type RoofType = 'asphalt_shingle' | 'metal' | 'tile' | 'flat';
 export type StateCode = 'AL' | 'AK' | 'AZ' | 'AR' | 'CA' | 'CO' | 'CT' | 'DE' | 'DC' | 'FL' | 'GA' | 'HI' | 'ID' | 'IL' | 'IN' | 'IA' | 'KS' | 'KY' | 'LA' | 'ME' | 'MD' | 'MA' | 'MI' | 'MN' | 'MS' | 'MO' | 'MT' | 'NE' | 'NV' | 'NH' | 'NJ' | 'NM' | 'NY' | 'NC' | 'ND' | 'OH' | 'OK' | 'OR' | 'PA' | 'RI' | 'SC' | 'SD' | 'TN' | 'TX' | 'UT' | 'VT' | 'VA' | 'WA' | 'WV' | 'WI' | 'WY';
 
 /**
- * ProjectCreateRequest
+ * HomeownerProjectCreateRequest
  */
-export type ProjectCreateRequest = {
+export type HomeownerProjectCreateRequest = {
     /**
      * Street Address
      */
@@ -243,9 +218,9 @@ export type ProjectCreateRequest = {
 };
 
 /**
- * ProjectMineResponse
+ * HomeownerProjectListResponse
  */
-export type ProjectMineResponse = {
+export type HomeownerProjectListResponse = {
     /**
      * Projects
      */
@@ -253,63 +228,119 @@ export type ProjectMineResponse = {
 };
 
 /**
- * ProjectMineRequest
+ * HomeownerProjectListRequest
  */
-export type ProjectMineRequest = {
+export type HomeownerProjectListRequest = {
     [key: string]: never;
 };
 
 /**
- * ProjectListResponse
+ * HomeownerQuoteListResponse
  */
-export type ProjectListResponse = {
+export type HomeownerQuoteListResponse = {
     /**
-     * Projects
+     * Quotes
      */
-    projects: Array<ProjectSummaryResponse>;
+    quotes: Array<QuoteWithInstallerResponse>;
 };
 
 /**
- * ProjectSummaryResponse
+ * InstallerSummaryResponse
  *
- * What an installer sees while browsing. The street address is left out on purpose.
+ * What a homeowner sees of the installer behind a quote.
  */
-export type ProjectSummaryResponse = {
+export type InstallerSummaryResponse = {
     /**
      * Id
      */
     id: number;
     /**
-     * Zip Code
+     * Company Name
      */
-    zip_code: string;
-    state: StateCode;
+    company_name: string;
+};
+
+/**
+ * QuoteStatus
+ */
+export type QuoteStatus = 'pending' | 'accepted' | 'declined' | 'withdrawn';
+
+/**
+ * QuoteWithInstallerResponse
+ */
+export type QuoteWithInstallerResponse = {
     /**
-     * Average Monthly Bill Usd
+     * Id
      */
-    average_monthly_bill_usd: number;
-    roof_type: RoofType;
+    id: number;
     /**
-     * Note
+     * Project Id
      */
-    note: string;
+    project_id: number;
+    status: QuoteStatus;
+    /**
+     * System Size Kw
+     */
+    system_size_kw: string;
+    /**
+     * Total Price Usd
+     */
+    total_price_usd: string;
+    /**
+     * Price Per Watt Usd
+     */
+    price_per_watt_usd: string;
+    /**
+     * Panel Manufacturer
+     */
+    panel_manufacturer: string;
+    /**
+     * Panel Count
+     */
+    panel_count: number;
+    /**
+     * Warranty Years
+     */
+    warranty_years: number;
+    /**
+     * Estimated Annual Production Kwh
+     */
+    estimated_annual_production_kwh: number;
+    /**
+     * Message
+     */
+    message: string;
     /**
      * Created At
      */
     created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+    installer: InstallerSummaryResponse;
 };
 
 /**
- * ProjectListRequest
+ * HomeownerQuoteListRequest
  */
-export type ProjectListRequest = {
-    state?: StateCode | null;
+export type HomeownerQuoteListRequest = {
+    /**
+     * Project Id
+     */
+    project_id: number;
+    sort?: QuoteSort;
 };
 
 /**
- * QuoteCreateResponse
+ * QuoteSort
  */
-export type QuoteCreateResponse = {
+export type QuoteSort = 'total_price' | 'price_per_watt' | 'warranty';
+
+/**
+ * HomeownerQuoteAcceptResponse
+ */
+export type HomeownerQuoteAcceptResponse = {
     quote: QuoteResponse;
 };
 
@@ -369,14 +400,98 @@ export type QuoteResponse = {
 };
 
 /**
- * QuoteStatus
+ * HomeownerQuoteAcceptRequest
  */
-export type QuoteStatus = 'pending' | 'accepted' | 'declined' | 'withdrawn';
+export type HomeownerQuoteAcceptRequest = {
+    /**
+     * Quote Id
+     */
+    quote_id: number;
+};
 
 /**
- * QuoteCreateRequest
+ * InstallerRegisterResponse
  */
-export type QuoteCreateRequest = {
+export type InstallerRegisterResponse = {
+    user: UserResponse;
+};
+
+/**
+ * InstallerRegisterRequest
+ */
+export type InstallerRegisterRequest = {
+    /**
+     * Email
+     */
+    email: string;
+    /**
+     * Password
+     */
+    password: string;
+    /**
+     * Company Name
+     */
+    company_name: string;
+};
+
+/**
+ * InstallerProjectListResponse
+ */
+export type InstallerProjectListResponse = {
+    /**
+     * Projects
+     */
+    projects: Array<ProjectSummaryResponse>;
+};
+
+/**
+ * ProjectSummaryResponse
+ *
+ * What an installer sees while browsing. The street address is left out on purpose.
+ */
+export type ProjectSummaryResponse = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Zip Code
+     */
+    zip_code: string;
+    state: StateCode;
+    /**
+     * Average Monthly Bill Usd
+     */
+    average_monthly_bill_usd: number;
+    roof_type: RoofType;
+    /**
+     * Note
+     */
+    note: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
+ * InstallerProjectListRequest
+ */
+export type InstallerProjectListRequest = {
+    state?: StateCode | null;
+};
+
+/**
+ * InstallerQuoteCreateResponse
+ */
+export type InstallerQuoteCreateResponse = {
+    quote: QuoteResponse;
+};
+
+/**
+ * InstallerQuoteCreateRequest
+ */
+export type InstallerQuoteCreateRequest = {
     /**
      * System Size Kw
      */
@@ -412,16 +527,16 @@ export type QuoteCreateRequest = {
 };
 
 /**
- * QuoteUpdateResponse
+ * InstallerQuoteUpdateResponse
  */
-export type QuoteUpdateResponse = {
+export type InstallerQuoteUpdateResponse = {
     quote: QuoteResponse;
 };
 
 /**
- * QuoteUpdateRequest
+ * InstallerQuoteUpdateRequest
  */
-export type QuoteUpdateRequest = {
+export type InstallerQuoteUpdateRequest = {
     /**
      * System Size Kw
      */
@@ -457,16 +572,16 @@ export type QuoteUpdateRequest = {
 };
 
 /**
- * QuoteWithdrawResponse
+ * InstallerQuoteWithdrawResponse
  */
-export type QuoteWithdrawResponse = {
+export type InstallerQuoteWithdrawResponse = {
     quote: QuoteResponse;
 };
 
 /**
- * QuoteWithdrawRequest
+ * InstallerQuoteWithdrawRequest
  */
-export type QuoteWithdrawRequest = {
+export type InstallerQuoteWithdrawRequest = {
     /**
      * Quote Id
      */
@@ -474,9 +589,9 @@ export type QuoteWithdrawRequest = {
 };
 
 /**
- * QuoteMineResponse
+ * InstallerQuoteListResponse
  */
-export type QuoteMineResponse = {
+export type InstallerQuoteListResponse = {
     /**
      * Quotes
      */
@@ -540,125 +655,10 @@ export type QuoteWithProjectResponse = {
 };
 
 /**
- * QuoteMineRequest
+ * InstallerQuoteListRequest
  */
-export type QuoteMineRequest = {
+export type InstallerQuoteListRequest = {
     [key: string]: never;
-};
-
-/**
- * InstallerSummaryResponse
- *
- * What a homeowner sees of the installer behind a quote.
- */
-export type InstallerSummaryResponse = {
-    /**
-     * Id
-     */
-    id: number;
-    /**
-     * Company Name
-     */
-    company_name: string;
-};
-
-/**
- * QuoteListResponse
- */
-export type QuoteListResponse = {
-    /**
-     * Quotes
-     */
-    quotes: Array<QuoteWithInstallerResponse>;
-};
-
-/**
- * QuoteWithInstallerResponse
- */
-export type QuoteWithInstallerResponse = {
-    /**
-     * Id
-     */
-    id: number;
-    /**
-     * Project Id
-     */
-    project_id: number;
-    status: QuoteStatus;
-    /**
-     * System Size Kw
-     */
-    system_size_kw: string;
-    /**
-     * Total Price Usd
-     */
-    total_price_usd: string;
-    /**
-     * Price Per Watt Usd
-     */
-    price_per_watt_usd: string;
-    /**
-     * Panel Manufacturer
-     */
-    panel_manufacturer: string;
-    /**
-     * Panel Count
-     */
-    panel_count: number;
-    /**
-     * Warranty Years
-     */
-    warranty_years: number;
-    /**
-     * Estimated Annual Production Kwh
-     */
-    estimated_annual_production_kwh: number;
-    /**
-     * Message
-     */
-    message: string;
-    /**
-     * Created At
-     */
-    created_at: string;
-    /**
-     * Updated At
-     */
-    updated_at: string;
-    installer: InstallerSummaryResponse;
-};
-
-/**
- * QuoteListRequest
- */
-export type QuoteListRequest = {
-    /**
-     * Project Id
-     */
-    project_id: number;
-    sort?: QuoteSort;
-};
-
-/**
- * QuoteSort
- */
-export type QuoteSort = 'total_price' | 'price_per_watt' | 'warranty';
-
-/**
- * QuoteAcceptResponse
- */
-export type QuoteAcceptResponse = {
-    quote: QuoteResponse;
-};
-
-/**
- * QuoteAcceptRequest
- */
-export type QuoteAcceptRequest = {
-    /**
-     * Quote Id
-     */
-    quote_id: number;
 };
 
 export type AuthCsrfData = {
@@ -794,6 +794,146 @@ export type HomeownersRegisterResponses = {
 
 export type HomeownersRegisterResponse = HomeownersRegisterResponses[keyof HomeownersRegisterResponses];
 
+export type HomeownersProjectsCreateData = {
+    body: HomeownerProjectCreateRequest;
+    path?: never;
+    query?: never;
+    url: '/api/homeowners/projects/create';
+};
+
+export type HomeownersProjectsCreateErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+};
+
+export type HomeownersProjectsCreateError = HomeownersProjectsCreateErrors[keyof HomeownersProjectsCreateErrors];
+
+export type HomeownersProjectsCreateResponses = {
+    /**
+     * OK
+     */
+    200: HomeownerProjectCreateResponse;
+};
+
+export type HomeownersProjectsCreateResponse = HomeownersProjectsCreateResponses[keyof HomeownersProjectsCreateResponses];
+
+export type HomeownersProjectsListData = {
+    body?: HomeownerProjectListRequest | null;
+    path?: never;
+    query?: never;
+    url: '/api/homeowners/projects/list';
+};
+
+export type HomeownersProjectsListErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+};
+
+export type HomeownersProjectsListError = HomeownersProjectsListErrors[keyof HomeownersProjectsListErrors];
+
+export type HomeownersProjectsListResponses = {
+    /**
+     * OK
+     */
+    200: HomeownerProjectListResponse;
+};
+
+export type HomeownersProjectsListResponse = HomeownersProjectsListResponses[keyof HomeownersProjectsListResponses];
+
+export type HomeownersQuotesListData = {
+    body: HomeownerQuoteListRequest;
+    path?: never;
+    query?: never;
+    url: '/api/homeowners/quotes/list';
+};
+
+export type HomeownersQuotesListErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+    /**
+     * Not Found
+     */
+    404: ErrorResponse;
+};
+
+export type HomeownersQuotesListError = HomeownersQuotesListErrors[keyof HomeownersQuotesListErrors];
+
+export type HomeownersQuotesListResponses = {
+    /**
+     * OK
+     */
+    200: HomeownerQuoteListResponse;
+};
+
+export type HomeownersQuotesListResponse = HomeownersQuotesListResponses[keyof HomeownersQuotesListResponses];
+
+export type HomeownersQuotesAcceptData = {
+    body: HomeownerQuoteAcceptRequest;
+    path?: never;
+    query?: never;
+    url: '/api/homeowners/quotes/accept';
+};
+
+export type HomeownersQuotesAcceptErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+    /**
+     * Not Found
+     */
+    404: ErrorResponse;
+};
+
+export type HomeownersQuotesAcceptError = HomeownersQuotesAcceptErrors[keyof HomeownersQuotesAcceptErrors];
+
+export type HomeownersQuotesAcceptResponses = {
+    /**
+     * OK
+     */
+    200: HomeownerQuoteAcceptResponse;
+};
+
+export type HomeownersQuotesAcceptResponse = HomeownersQuotesAcceptResponses[keyof HomeownersQuotesAcceptResponses];
+
 export type InstallersRegisterData = {
     body: InstallerRegisterRequest;
     path?: never;
@@ -819,14 +959,14 @@ export type InstallersRegisterResponses = {
 
 export type InstallersRegisterResponse = InstallersRegisterResponses[keyof InstallersRegisterResponses];
 
-export type ProjectsCreateData = {
-    body: ProjectCreateRequest;
+export type InstallersProjectsListData = {
+    body: InstallerProjectListRequest;
     path?: never;
     query?: never;
-    url: '/api/projects/create';
+    url: '/api/installers/projects/list';
 };
 
-export type ProjectsCreateErrors = {
+export type InstallersProjectsListErrors = {
     /**
      * Bad Request
      */
@@ -841,91 +981,25 @@ export type ProjectsCreateErrors = {
     403: ErrorResponse;
 };
 
-export type ProjectsCreateError = ProjectsCreateErrors[keyof ProjectsCreateErrors];
+export type InstallersProjectsListError = InstallersProjectsListErrors[keyof InstallersProjectsListErrors];
 
-export type ProjectsCreateResponses = {
+export type InstallersProjectsListResponses = {
     /**
      * OK
      */
-    200: ProjectCreateResponse;
+    200: InstallerProjectListResponse;
 };
 
-export type ProjectsCreateResponse = ProjectsCreateResponses[keyof ProjectsCreateResponses];
+export type InstallersProjectsListResponse = InstallersProjectsListResponses[keyof InstallersProjectsListResponses];
 
-export type ProjectsMineData = {
-    body?: ProjectMineRequest | null;
+export type InstallersQuotesCreateData = {
+    body: InstallerQuoteCreateRequest;
     path?: never;
     query?: never;
-    url: '/api/projects/mine';
+    url: '/api/installers/quotes/create';
 };
 
-export type ProjectsMineErrors = {
-    /**
-     * Bad Request
-     */
-    400: ErrorResponse;
-    /**
-     * Unauthorized
-     */
-    401: ErrorResponse;
-    /**
-     * Forbidden
-     */
-    403: ErrorResponse;
-};
-
-export type ProjectsMineError = ProjectsMineErrors[keyof ProjectsMineErrors];
-
-export type ProjectsMineResponses = {
-    /**
-     * OK
-     */
-    200: ProjectMineResponse;
-};
-
-export type ProjectsMineResponse = ProjectsMineResponses[keyof ProjectsMineResponses];
-
-export type ProjectsListData = {
-    body: ProjectListRequest;
-    path?: never;
-    query?: never;
-    url: '/api/projects/list';
-};
-
-export type ProjectsListErrors = {
-    /**
-     * Bad Request
-     */
-    400: ErrorResponse;
-    /**
-     * Unauthorized
-     */
-    401: ErrorResponse;
-    /**
-     * Forbidden
-     */
-    403: ErrorResponse;
-};
-
-export type ProjectsListError = ProjectsListErrors[keyof ProjectsListErrors];
-
-export type ProjectsListResponses = {
-    /**
-     * OK
-     */
-    200: ProjectListResponse;
-};
-
-export type ProjectsListResponse = ProjectsListResponses[keyof ProjectsListResponses];
-
-export type QuotesCreateData = {
-    body: QuoteCreateRequest;
-    path?: never;
-    query?: never;
-    url: '/api/quotes/create';
-};
-
-export type QuotesCreateErrors = {
+export type InstallersQuotesCreateErrors = {
     /**
      * Bad Request
      */
@@ -944,25 +1018,25 @@ export type QuotesCreateErrors = {
     404: ErrorResponse;
 };
 
-export type QuotesCreateError = QuotesCreateErrors[keyof QuotesCreateErrors];
+export type InstallersQuotesCreateError = InstallersQuotesCreateErrors[keyof InstallersQuotesCreateErrors];
 
-export type QuotesCreateResponses = {
+export type InstallersQuotesCreateResponses = {
     /**
      * OK
      */
-    200: QuoteCreateResponse;
+    200: InstallerQuoteCreateResponse;
 };
 
-export type QuotesCreateResponse = QuotesCreateResponses[keyof QuotesCreateResponses];
+export type InstallersQuotesCreateResponse = InstallersQuotesCreateResponses[keyof InstallersQuotesCreateResponses];
 
-export type QuotesUpdateData = {
-    body: QuoteUpdateRequest;
+export type InstallersQuotesUpdateData = {
+    body: InstallerQuoteUpdateRequest;
     path?: never;
     query?: never;
-    url: '/api/quotes/update';
+    url: '/api/installers/quotes/update';
 };
 
-export type QuotesUpdateErrors = {
+export type InstallersQuotesUpdateErrors = {
     /**
      * Bad Request
      */
@@ -981,25 +1055,25 @@ export type QuotesUpdateErrors = {
     404: ErrorResponse;
 };
 
-export type QuotesUpdateError = QuotesUpdateErrors[keyof QuotesUpdateErrors];
+export type InstallersQuotesUpdateError = InstallersQuotesUpdateErrors[keyof InstallersQuotesUpdateErrors];
 
-export type QuotesUpdateResponses = {
+export type InstallersQuotesUpdateResponses = {
     /**
      * OK
      */
-    200: QuoteUpdateResponse;
+    200: InstallerQuoteUpdateResponse;
 };
 
-export type QuotesUpdateResponse = QuotesUpdateResponses[keyof QuotesUpdateResponses];
+export type InstallersQuotesUpdateResponse = InstallersQuotesUpdateResponses[keyof InstallersQuotesUpdateResponses];
 
-export type QuotesWithdrawData = {
-    body: QuoteWithdrawRequest;
+export type InstallersQuotesWithdrawData = {
+    body: InstallerQuoteWithdrawRequest;
     path?: never;
     query?: never;
-    url: '/api/quotes/withdraw';
+    url: '/api/installers/quotes/withdraw';
 };
 
-export type QuotesWithdrawErrors = {
+export type InstallersQuotesWithdrawErrors = {
     /**
      * Bad Request
      */
@@ -1018,25 +1092,25 @@ export type QuotesWithdrawErrors = {
     404: ErrorResponse;
 };
 
-export type QuotesWithdrawError = QuotesWithdrawErrors[keyof QuotesWithdrawErrors];
+export type InstallersQuotesWithdrawError = InstallersQuotesWithdrawErrors[keyof InstallersQuotesWithdrawErrors];
 
-export type QuotesWithdrawResponses = {
+export type InstallersQuotesWithdrawResponses = {
     /**
      * OK
      */
-    200: QuoteWithdrawResponse;
+    200: InstallerQuoteWithdrawResponse;
 };
 
-export type QuotesWithdrawResponse = QuotesWithdrawResponses[keyof QuotesWithdrawResponses];
+export type InstallersQuotesWithdrawResponse = InstallersQuotesWithdrawResponses[keyof InstallersQuotesWithdrawResponses];
 
-export type QuotesMineData = {
-    body?: QuoteMineRequest | null;
+export type InstallersQuotesListData = {
+    body?: InstallerQuoteListRequest | null;
     path?: never;
     query?: never;
-    url: '/api/quotes/mine';
+    url: '/api/installers/quotes/list';
 };
 
-export type QuotesMineErrors = {
+export type InstallersQuotesListErrors = {
     /**
      * Bad Request
      */
@@ -1051,87 +1125,13 @@ export type QuotesMineErrors = {
     403: ErrorResponse;
 };
 
-export type QuotesMineError = QuotesMineErrors[keyof QuotesMineErrors];
+export type InstallersQuotesListError = InstallersQuotesListErrors[keyof InstallersQuotesListErrors];
 
-export type QuotesMineResponses = {
+export type InstallersQuotesListResponses = {
     /**
      * OK
      */
-    200: QuoteMineResponse;
+    200: InstallerQuoteListResponse;
 };
 
-export type QuotesMineResponse = QuotesMineResponses[keyof QuotesMineResponses];
-
-export type QuotesListData = {
-    body: QuoteListRequest;
-    path?: never;
-    query?: never;
-    url: '/api/quotes/list';
-};
-
-export type QuotesListErrors = {
-    /**
-     * Bad Request
-     */
-    400: ErrorResponse;
-    /**
-     * Unauthorized
-     */
-    401: ErrorResponse;
-    /**
-     * Forbidden
-     */
-    403: ErrorResponse;
-    /**
-     * Not Found
-     */
-    404: ErrorResponse;
-};
-
-export type QuotesListError = QuotesListErrors[keyof QuotesListErrors];
-
-export type QuotesListResponses = {
-    /**
-     * OK
-     */
-    200: QuoteListResponse;
-};
-
-export type QuotesListResponse = QuotesListResponses[keyof QuotesListResponses];
-
-export type QuotesAcceptData = {
-    body: QuoteAcceptRequest;
-    path?: never;
-    query?: never;
-    url: '/api/quotes/accept';
-};
-
-export type QuotesAcceptErrors = {
-    /**
-     * Bad Request
-     */
-    400: ErrorResponse;
-    /**
-     * Unauthorized
-     */
-    401: ErrorResponse;
-    /**
-     * Forbidden
-     */
-    403: ErrorResponse;
-    /**
-     * Not Found
-     */
-    404: ErrorResponse;
-};
-
-export type QuotesAcceptError = QuotesAcceptErrors[keyof QuotesAcceptErrors];
-
-export type QuotesAcceptResponses = {
-    /**
-     * OK
-     */
-    200: QuoteAcceptResponse;
-};
-
-export type QuotesAcceptResponse = QuotesAcceptResponses[keyof QuotesAcceptResponses];
+export type InstallersQuotesListResponse = InstallersQuotesListResponses[keyof InstallersQuotesListResponses];
