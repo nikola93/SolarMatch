@@ -17,5 +17,6 @@ line-length = 110
 extend-exclude = ["migrations"]
 
 [tool.ruff.lint]
-# E/W: style, F: pyflakes, I: import order, N: naming, UP: modern syntax, B: likely bugs, DJ: Django
-select = ["E", "W", "F", "I", "N", "UP", "B", "DJ"]
+# E/W: style, F: pyflakes, I: import order, N: naming, UP: modern syntax, B: likely bugs,
+# A: shadowed builtins, DJ: Django
+select = ["E", "W", "F", "I", "N", "UP", "B", "A", "DJ"]
