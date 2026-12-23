@@ -2,7 +2,7 @@ services:
   db:
     image: postgres:17
     environment:
-      POSTGRES_DB: django_temp
+      POSTGRES_DB: solarmatch
       POSTGRES_USER: django
       POSTGRES_PASSWORD: django
     ports:

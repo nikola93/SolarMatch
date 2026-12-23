@@ -24,7 +24,7 @@ def csrf_protect(request: HttpRequest) -> bool:
     return True
 
 
-api = Api(title="Django-temp API", urls_namespace="api", auth=csrf_protect)
+api = Api(title="SolarMatch API", urls_namespace="api", auth=csrf_protect)
 api.add_router("", auth_router)
 api.add_router("", items_router)
 

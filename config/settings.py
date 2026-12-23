@@ -81,7 +81,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.environ.get("DB_NAME", "django_temp"),
+        "NAME": os.environ.get("DB_NAME", "solarmatch"),
         "USER": os.environ.get("DB_USER", "django"),
         "PASSWORD": os.environ.get("DB_PASSWORD", "django"),
         "HOST": os.environ.get("DB_HOST", "localhost"),
