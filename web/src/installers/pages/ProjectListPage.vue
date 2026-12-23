@@ -3,8 +3,9 @@ import { useQuery } from '@tanstack/vue-query'
 import { computed, ref, useId } from 'vue'
 import type { StateCode } from '../../client'
 import { installersProjectsListOptions } from '../../client/@tanstack/vue-query.gen'
-import { ROOF_TYPE_LABELS } from '../../roofTypes'
+import { formatDate } from '../../format'
 import { STATE_LABELS } from '../../stateCodes'
+import ProjectSummary from '../components/ProjectSummary.vue'
 
 const state = ref<StateCode | ''>('')
 const stateId = useId()
@@ -14,9 +15,6 @@ const { data, isPending, isError, refetch } = useQuery(
   computed(() => installersProjectsListOptions({ body: state.value ? { state: state.value } : {} })),
 )
 const projects = computed(() => data.value?.projects ?? [])
-
-const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
-const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
 </script>
 
 <template>
@@ -50,18 +48,17 @@ const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
         :key="project.id"
         class="rounded-md border border-gray-300 px-4 py-3 dark:border-gray-700"
       >
-        <div class="flex items-baseline justify-between gap-4">
-          <h2 class="font-medium text-gray-900 dark:text-gray-100">
-            {{ STATE_LABELS[project.state] }}, {{ project.zip_code }}
-          </h2>
+        <ProjectSummary :project="project">
           <time :datetime="project.created_at" class="shrink-0 text-sm">
-            {{ date.format(new Date(project.created_at)) }}
+            {{ formatDate(project.created_at) }}
           </time>
-        </div>
-        <p class="mt-1 text-sm">
-          {{ usd.format(project.average_monthly_bill_usd) }} per month · {{ ROOF_TYPE_LABELS[project.roof_type] }} roof
-        </p>
-        <p v-if="project.note" class="mt-2 text-sm whitespace-pre-line">{{ project.note }}</p>
+        </ProjectSummary>
+        <RouterLink
+          :to="{ name: 'installers-quote-create', params: { projectId: project.id } }"
+          class="mt-3 inline-block text-sm text-purple-600 underline dark:text-purple-400"
+        >
+          Submit a quote
+        </RouterLink>
       </li>
     </ul>
   </main>

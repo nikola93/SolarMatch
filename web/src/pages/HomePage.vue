@@ -20,20 +20,20 @@ const { mutate: logout, isPending, isError } = useMutation({
     <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">SolarMatch</h1>
     <p v-if="currentUser" class="mt-2">Logged in as {{ currentUser.email }} ({{ currentUser.role }}).</p>
 
-    <p class="mt-6">
-      <RouterLink
-        v-if="currentUser?.role === 'homeowner'"
-        :to="{ name: 'homeowners-project-create' }"
-        class="text-purple-600 underline dark:text-purple-400"
-      >
+    <p v-if="currentUser?.role === 'homeowner'" class="mt-6 flex gap-6">
+      <RouterLink :to="{ name: 'homeowners-project-list' }" class="text-purple-600 underline dark:text-purple-400">
+        My projects
+      </RouterLink>
+      <RouterLink :to="{ name: 'homeowners-project-create' }" class="text-purple-600 underline dark:text-purple-400">
         Create a project
       </RouterLink>
-      <RouterLink
-        v-else-if="currentUser?.role === 'installer'"
-        :to="{ name: 'installers-project-list' }"
-        class="text-purple-600 underline dark:text-purple-400"
-      >
+    </p>
+    <p v-else-if="currentUser?.role === 'installer'" class="mt-6 flex gap-6">
+      <RouterLink :to="{ name: 'installers-project-list' }" class="text-purple-600 underline dark:text-purple-400">
         Browse open projects
+      </RouterLink>
+      <RouterLink :to="{ name: 'installers-quote-list' }" class="text-purple-600 underline dark:text-purple-400">
+        My quotes
       </RouterLink>
     </p>
 

@@ -4,7 +4,12 @@ import LoginPage from './auth/pages/LoginPage.vue'
 import RegisterPage from './auth/pages/RegisterPage.vue'
 import type { Role } from './client'
 import ProjectCreatePage from './homeowners/pages/ProjectCreatePage.vue'
-import ProjectListPage from './installers/pages/ProjectListPage.vue'
+import HomeownerProjectListPage from './homeowners/pages/ProjectListPage.vue'
+import QuoteComparePage from './homeowners/pages/QuoteComparePage.vue'
+import InstallerProjectListPage from './installers/pages/ProjectListPage.vue'
+import QuoteCreatePage from './installers/pages/QuoteCreatePage.vue'
+import QuoteListPage from './installers/pages/QuoteListPage.vue'
+import QuoteUpdatePage from './installers/pages/QuoteUpdatePage.vue'
 import NotFoundPage from './pages/errors/NotFoundPage.vue'
 import HomePage from './pages/HomePage.vue'
 import { currentUser, sessionLoaded } from './session'
@@ -30,9 +35,42 @@ export const router = createRouter({
       meta: { requiresAuth: true, role: 'homeowner' },
     },
     {
+      path: '/homeowners/projects/list',
+      name: 'homeowners-project-list',
+      component: HomeownerProjectListPage,
+      meta: { requiresAuth: true, role: 'homeowner' },
+    },
+    {
+      path: '/homeowners/quotes/compare/:projectId(\\d+)',
+      name: 'homeowners-quote-compare',
+      component: QuoteComparePage,
+      props: (route) => ({ projectId: Number(route.params.projectId) }),
+      meta: { requiresAuth: true, role: 'homeowner' },
+    },
+    {
       path: '/installers/projects/list',
       name: 'installers-project-list',
-      component: ProjectListPage,
+      component: InstallerProjectListPage,
+      meta: { requiresAuth: true, role: 'installer' },
+    },
+    {
+      path: '/installers/quotes/create/:projectId(\\d+)',
+      name: 'installers-quote-create',
+      component: QuoteCreatePage,
+      props: (route) => ({ projectId: Number(route.params.projectId) }),
+      meta: { requiresAuth: true, role: 'installer' },
+    },
+    {
+      path: '/installers/quotes/list',
+      name: 'installers-quote-list',
+      component: QuoteListPage,
+      meta: { requiresAuth: true, role: 'installer' },
+    },
+    {
+      path: '/installers/quotes/update/:quoteId(\\d+)',
+      name: 'installers-quote-update',
+      component: QuoteUpdatePage,
+      props: (route) => ({ quoteId: Number(route.params.quoteId) }),
       meta: { requiresAuth: true, role: 'installer' },
     },
     { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundPage },
