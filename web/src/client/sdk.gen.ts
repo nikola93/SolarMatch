@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AuthCsrfData, AuthCsrfErrors, AuthCsrfResponses, AuthLoginData, AuthLoginErrors, AuthLoginResponses, AuthLogoutData, AuthLogoutErrors, AuthLogoutResponses, AuthMeData, AuthMeErrors, AuthMeResponses, HomeownersRegisterData, HomeownersRegisterErrors, HomeownersRegisterResponses, InstallersRegisterData, InstallersRegisterErrors, InstallersRegisterResponses } from './types.gen';
+import type { AuthCsrfData, AuthCsrfErrors, AuthCsrfResponses, AuthLoginData, AuthLoginErrors, AuthLoginResponses, AuthLogoutData, AuthLogoutErrors, AuthLogoutResponses, AuthMeData, AuthMeErrors, AuthMeResponses, HomeownersRegisterData, HomeownersRegisterErrors, HomeownersRegisterResponses, InstallersRegisterData, InstallersRegisterErrors, InstallersRegisterResponses, ProjectsCreateData, ProjectsCreateErrors, ProjectsCreateResponses, ProjectsListData, ProjectsListErrors, ProjectsListResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -83,6 +83,30 @@ export const homeownersRegister = <ThrowOnError extends boolean = false>(options
  */
 export const installersRegister = <ThrowOnError extends boolean = false>(options: Options<InstallersRegisterData, ThrowOnError>): RequestResult<InstallersRegisterResponses, InstallersRegisterErrors, ThrowOnError> => (options.client ?? client).post<InstallersRegisterResponses, InstallersRegisterErrors, ThrowOnError>({
     url: '/api/installers.register',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Project Create
+ */
+export const projectsCreate = <ThrowOnError extends boolean = false>(options: Options<ProjectsCreateData, ThrowOnError>): RequestResult<ProjectsCreateResponses, ProjectsCreateErrors, ThrowOnError> => (options.client ?? client).post<ProjectsCreateResponses, ProjectsCreateErrors, ThrowOnError>({
+    url: '/api/projects.create',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Project List
+ */
+export const projectsList = <ThrowOnError extends boolean = false>(options: Options<ProjectsListData, ThrowOnError>): RequestResult<ProjectsListResponses, ProjectsListErrors, ThrowOnError> => (options.client ?? client).post<ProjectsListResponses, ProjectsListErrors, ThrowOnError>({
+    url: '/api/projects.list',
     ...options,
     headers: {
         'Content-Type': 'application/json',

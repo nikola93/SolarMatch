@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useBootstrap } from './bootstrap'
-import ServerDownError from "./components/ServerDownError.vue";
+import ServerDownError from "./pages/errors/ServerDownError.vue";
 
 const { status, retrying, retry } = useBootstrap()
 </script>

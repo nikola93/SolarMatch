@@ -4,11 +4,11 @@ import { toTypedSchema } from '@vee-validate/zod'
 import { useForm } from 'vee-validate'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { homeownersRegister, installersRegister, type Role } from '../client'
-import { parseApiErrors } from '../errors'
-import { currentUser } from '../session'
-import FormField from './FormField.vue'
-import { type RegisterValues, registerSchema } from './zod/register'
+import { homeownersRegister, installersRegister, type Role } from '../../client'
+import FormField from '../../components/FormField.vue'
+import { parseApiErrors } from '../../errors'
+import { currentUser } from '../../session'
+import { type RegisterValues, registerSchema } from '../zod/register'
 
 const ROLES: { value: Role; label: string }[] = [
   { value: 'homeowner', label: 'Homeowner' },

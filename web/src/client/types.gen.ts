@@ -163,6 +163,126 @@ export type InstallerRegisterRequest = {
     company_name: string;
 };
 
+/**
+ * ProjectCreateResponse
+ */
+export type ProjectCreateResponse = {
+    project: ProjectResponse;
+};
+
+/**
+ * ProjectResponse
+ */
+export type ProjectResponse = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Street Address
+     */
+    street_address: string;
+    /**
+     * Zip Code
+     */
+    zip_code: string;
+    state: StateCode;
+    /**
+     * Average Monthly Bill Usd
+     */
+    average_monthly_bill_usd: number;
+    roof_type: RoofType;
+    /**
+     * Note
+     */
+    note: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
+ * RoofType
+ */
+export type RoofType = 'asphalt_shingle' | 'metal' | 'tile' | 'flat';
+
+/**
+ * StateCode
+ */
+export type StateCode = 'AL' | 'AK' | 'AZ' | 'AR' | 'CA' | 'CO' | 'CT' | 'DE' | 'DC' | 'FL' | 'GA' | 'HI' | 'ID' | 'IL' | 'IN' | 'IA' | 'KS' | 'KY' | 'LA' | 'ME' | 'MD' | 'MA' | 'MI' | 'MN' | 'MS' | 'MO' | 'MT' | 'NE' | 'NV' | 'NH' | 'NJ' | 'NM' | 'NY' | 'NC' | 'ND' | 'OH' | 'OK' | 'OR' | 'PA' | 'RI' | 'SC' | 'SD' | 'TN' | 'TX' | 'UT' | 'VT' | 'VA' | 'WA' | 'WV' | 'WI' | 'WY';
+
+/**
+ * ProjectCreateRequest
+ */
+export type ProjectCreateRequest = {
+    /**
+     * Street Address
+     */
+    street_address: string;
+    /**
+     * Zip Code
+     */
+    zip_code: string;
+    state: StateCode;
+    /**
+     * Average Monthly Bill Usd
+     */
+    average_monthly_bill_usd: number;
+    roof_type: RoofType;
+    /**
+     * Note
+     */
+    note?: string;
+};
+
+/**
+ * ProjectListResponse
+ */
+export type ProjectListResponse = {
+    /**
+     * Projects
+     */
+    projects: Array<ProjectSummaryResponse>;
+};
+
+/**
+ * ProjectSummaryResponse
+ *
+ * What an installer sees while browsing. The street address is left out on purpose.
+ */
+export type ProjectSummaryResponse = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Zip Code
+     */
+    zip_code: string;
+    state: StateCode;
+    /**
+     * Average Monthly Bill Usd
+     */
+    average_monthly_bill_usd: number;
+    roof_type: RoofType;
+    /**
+     * Note
+     */
+    note: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
+ * ProjectListRequest
+ */
+export type ProjectListRequest = {
+    state?: StateCode | null;
+};
+
 export type AuthCsrfData = {
     body?: CsrfRequest | null;
     path?: never;
@@ -320,3 +440,69 @@ export type InstallersRegisterResponses = {
 };
 
 export type InstallersRegisterResponse = InstallersRegisterResponses[keyof InstallersRegisterResponses];
+
+export type ProjectsCreateData = {
+    body: ProjectCreateRequest;
+    path?: never;
+    query?: never;
+    url: '/api/projects.create';
+};
+
+export type ProjectsCreateErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+};
+
+export type ProjectsCreateError = ProjectsCreateErrors[keyof ProjectsCreateErrors];
+
+export type ProjectsCreateResponses = {
+    /**
+     * OK
+     */
+    200: ProjectCreateResponse;
+};
+
+export type ProjectsCreateResponse = ProjectsCreateResponses[keyof ProjectsCreateResponses];
+
+export type ProjectsListData = {
+    body: ProjectListRequest;
+    path?: never;
+    query?: never;
+    url: '/api/projects.list';
+};
+
+export type ProjectsListErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+};
+
+export type ProjectsListError = ProjectsListErrors[keyof ProjectsListErrors];
+
+export type ProjectsListResponses = {
+    /**
+     * OK
+     */
+    200: ProjectListResponse;
+};
+
+export type ProjectsListResponse = ProjectsListResponses[keyof ProjectsListResponses];

@@ -4,11 +4,11 @@ import { toTypedSchema } from '@vee-validate/zod'
 import { useForm } from 'vee-validate'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { authLoginMutation } from '../client/@tanstack/vue-query.gen'
-import { parseApiErrors } from '../errors'
-import { currentUser } from '../session'
-import FormField from './FormField.vue'
-import { loginSchema } from './zod/login'
+import { authLoginMutation } from '../../client/@tanstack/vue-query.gen'
+import FormField from '../../components/FormField.vue'
+import { parseApiErrors } from '../../errors'
+import { currentUser } from '../../session'
+import { loginSchema } from '../zod/login'
 
 const router = useRouter()
 
