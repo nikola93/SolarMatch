@@ -3,7 +3,7 @@ from ninja import NinjaAPI
 from ninja.errors import ValidationError
 
 from auth.errors import InvalidCredentialsError, NotAuthenticatedError
-from users.errors import EmailTakenError, WeakPasswordError
+from users.errors import EmailTakenError, WeakPasswordError, WrongRoleError
 
 from .schemas import ErrorDetail, ErrorResponse
 
@@ -40,3 +40,7 @@ def register_error_handlers(api: NinjaAPI) -> None:
     @api.exception_handler(NotAuthenticatedError)
     def not_authenticated(request: HttpRequest, exc: NotAuthenticatedError) -> HttpResponse:
         return error_response(request, 401, error("not_authenticated", "You are not logged in."))
+
+    @api.exception_handler(WrongRoleError)
+    def wrong_role(request: HttpRequest, exc: WrongRoleError) -> HttpResponse:
+        return error_response(request, 403, error("wrong_role", "Your account cannot do this."))

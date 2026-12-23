@@ -5,6 +5,10 @@ class EmailTakenError(Exception):
     """Another user already has this email."""
 
 
+class WrongRoleError(Exception):
+    """The user's role is not allowed to do this."""
+
+
 class PasswordProblem(NamedTuple):
     code: str
     message: str

@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "auth",
     "homeowners",
     "installers",
+    "projects",
     "users",
 ]
 

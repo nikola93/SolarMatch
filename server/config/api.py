@@ -1,12 +1,11 @@
-from django.http import HttpRequest
 from ninja import NinjaAPI
-from ninja.errors import HttpError
 from ninja.operation import Operation
-from ninja.utils import check_csrf
 
+from auth.guards import csrf_protect
 from auth.views import router as auth_router
 from homeowners.views import router as homeowners_router
 from installers.views import router as installers_router
+from projects.views import router as projects_router
 
 from .error_handlers import register_error_handlers
 
@@ -18,15 +17,9 @@ class Api(NinjaAPI):
         return first + "".join(word.capitalize() for word in rest)
 
 
-# Ninja exempts its views from CsrfViewMiddleware, so the check runs here instead.
-def csrf_protect(request: HttpRequest) -> bool:
-    if check_csrf(request):
-        raise HttpError(403, "CSRF check failed")
-    return True
-
-
 api = Api(title="SolarMatch API", urls_namespace="api", auth=csrf_protect)
 api.add_router("", auth_router)
 api.add_router("", homeowners_router)
 api.add_router("", installers_router)
+api.add_router("", projects_router)
 register_error_handlers(api)
