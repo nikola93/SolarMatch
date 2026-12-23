@@ -1,4 +1,4 @@
 Django==6.1.4
 django-ninja==1.8.0
 psycopg[binary]==3.3.10
-pydantic==2.14.4
+pydantic[email]==2.14.4

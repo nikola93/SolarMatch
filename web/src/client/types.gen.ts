@@ -31,37 +31,58 @@ export type CsrfRequest = {
 };
 
 /**
- * ItemListResponse
+ * LoginResponse
  */
-export type ItemListResponse = {
-    /**
-     * Items
-     */
-    items: Array<ItemResponse>;
+export type LoginResponse = {
+    user: UserResponse;
 };
 
 /**
- * ItemResponse
+ * Role
  */
-export type ItemResponse = {
+export type Role = 'homeowner' | 'installer';
+
+/**
+ * UserResponse
+ */
+export type UserResponse = {
     /**
      * Id
      */
     id: number;
     /**
-     * Name
+     * Email
      */
-    name: string;
+    email: string;
+    role: Role;
 };
 
 /**
- * ItemListRequest
+ * LoginRequest
  */
-export type ItemListRequest = {
+export type LoginRequest = {
     /**
-     * Q
+     * Email
      */
-    q?: string;
+    email: string;
+    /**
+     * Password
+     */
+    password: string;
+};
+
+/**
+ * LogoutResponse
+ */
+export type LogoutResponse = {
+    [key: string]: unknown;
+};
+
+/**
+ * LogoutRequest
+ */
+export type LogoutRequest = {
+    [key: string]: never;
 };
 
 export type AuthCsrfData = {
@@ -89,27 +110,56 @@ export type AuthCsrfResponses = {
 
 export type AuthCsrfResponse = AuthCsrfResponses[keyof AuthCsrfResponses];
 
-export type ItemsListData = {
-    body?: ItemListRequest | null;
+export type AuthLoginData = {
+    body: LoginRequest;
     path?: never;
     query?: never;
-    url: '/api/items.list';
+    url: '/api/auth.login';
 };
 
-export type ItemsListErrors = {
+export type AuthLoginErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: ErrorResponse;
+};
+
+export type AuthLoginError = AuthLoginErrors[keyof AuthLoginErrors];
+
+export type AuthLoginResponses = {
+    /**
+     * OK
+     */
+    200: LoginResponse;
+};
+
+export type AuthLoginResponse = AuthLoginResponses[keyof AuthLoginResponses];
+
+export type AuthLogoutData = {
+    body?: LogoutRequest | null;
+    path?: never;
+    query?: never;
+    url: '/api/auth.logout';
+};
+
+export type AuthLogoutErrors = {
     /**
      * Bad Request
      */
     400: ErrorResponse;
 };
 
-export type ItemsListError = ItemsListErrors[keyof ItemsListErrors];
+export type AuthLogoutError = AuthLogoutErrors[keyof AuthLogoutErrors];
 
-export type ItemsListResponses = {
+export type AuthLogoutResponses = {
     /**
      * OK
      */
-    200: ItemListResponse;
+    200: LogoutResponse;
 };
 
-export type ItemsListResponse = ItemsListResponses[keyof ItemsListResponses];
+export type AuthLogoutResponse = AuthLogoutResponses[keyof AuthLogoutResponses];
