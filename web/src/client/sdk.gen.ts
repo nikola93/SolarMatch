@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AuthCsrfData, AuthCsrfErrors, AuthCsrfResponses, AuthLoginData, AuthLoginErrors, AuthLoginResponses, AuthLogoutData, AuthLogoutErrors, AuthLogoutResponses, AuthMeData, AuthMeErrors, AuthMeResponses, HomeownersRegisterData, HomeownersRegisterErrors, HomeownersRegisterResponses, InstallersRegisterData, InstallersRegisterErrors, InstallersRegisterResponses, ProjectsCreateData, ProjectsCreateErrors, ProjectsCreateResponses, ProjectsListData, ProjectsListErrors, ProjectsListResponses } from './types.gen';
+import type { AuthCsrfData, AuthCsrfErrors, AuthCsrfResponses, AuthLoginData, AuthLoginErrors, AuthLoginResponses, AuthLogoutData, AuthLogoutErrors, AuthLogoutResponses, AuthMeData, AuthMeErrors, AuthMeResponses, HomeownersRegisterData, HomeownersRegisterErrors, HomeownersRegisterResponses, InstallersRegisterData, InstallersRegisterErrors, InstallersRegisterResponses, ProjectsCreateData, ProjectsCreateErrors, ProjectsCreateResponses, ProjectsListData, ProjectsListErrors, ProjectsListResponses, ProjectsMineData, ProjectsMineErrors, ProjectsMineResponses, QuotesAcceptData, QuotesAcceptErrors, QuotesAcceptResponses, QuotesCreateData, QuotesCreateErrors, QuotesCreateResponses, QuotesListData, QuotesListErrors, QuotesListResponses, QuotesMineData, QuotesMineErrors, QuotesMineResponses, QuotesUpdateData, QuotesUpdateErrors, QuotesUpdateResponses, QuotesWithdrawData, QuotesWithdrawErrors, QuotesWithdrawResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -22,7 +22,7 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
  * Auth Csrf
  */
 export const authCsrf = <ThrowOnError extends boolean = false>(options?: Options<AuthCsrfData, ThrowOnError>): RequestResult<AuthCsrfResponses, AuthCsrfErrors, ThrowOnError> => (options?.client ?? client).post<AuthCsrfResponses, AuthCsrfErrors, ThrowOnError>({
-    url: '/api/auth.csrf',
+    url: '/api/auth/csrf',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -34,7 +34,7 @@ export const authCsrf = <ThrowOnError extends boolean = false>(options?: Options
  * Auth Login
  */
 export const authLogin = <ThrowOnError extends boolean = false>(options: Options<AuthLoginData, ThrowOnError>): RequestResult<AuthLoginResponses, AuthLoginErrors, ThrowOnError> => (options.client ?? client).post<AuthLoginResponses, AuthLoginErrors, ThrowOnError>({
-    url: '/api/auth.login',
+    url: '/api/auth/login',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -46,7 +46,7 @@ export const authLogin = <ThrowOnError extends boolean = false>(options: Options
  * Auth Logout
  */
 export const authLogout = <ThrowOnError extends boolean = false>(options?: Options<AuthLogoutData, ThrowOnError>): RequestResult<AuthLogoutResponses, AuthLogoutErrors, ThrowOnError> => (options?.client ?? client).post<AuthLogoutResponses, AuthLogoutErrors, ThrowOnError>({
-    url: '/api/auth.logout',
+    url: '/api/auth/logout',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -58,7 +58,7 @@ export const authLogout = <ThrowOnError extends boolean = false>(options?: Optio
  * Auth Me
  */
 export const authMe = <ThrowOnError extends boolean = false>(options?: Options<AuthMeData, ThrowOnError>): RequestResult<AuthMeResponses, AuthMeErrors, ThrowOnError> => (options?.client ?? client).post<AuthMeResponses, AuthMeErrors, ThrowOnError>({
-    url: '/api/auth.me',
+    url: '/api/auth/me',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -70,7 +70,7 @@ export const authMe = <ThrowOnError extends boolean = false>(options?: Options<A
  * Homeowner Register
  */
 export const homeownersRegister = <ThrowOnError extends boolean = false>(options: Options<HomeownersRegisterData, ThrowOnError>): RequestResult<HomeownersRegisterResponses, HomeownersRegisterErrors, ThrowOnError> => (options.client ?? client).post<HomeownersRegisterResponses, HomeownersRegisterErrors, ThrowOnError>({
-    url: '/api/homeowners.register',
+    url: '/api/homeowners/register',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -82,7 +82,7 @@ export const homeownersRegister = <ThrowOnError extends boolean = false>(options
  * Installer Register
  */
 export const installersRegister = <ThrowOnError extends boolean = false>(options: Options<InstallersRegisterData, ThrowOnError>): RequestResult<InstallersRegisterResponses, InstallersRegisterErrors, ThrowOnError> => (options.client ?? client).post<InstallersRegisterResponses, InstallersRegisterErrors, ThrowOnError>({
-    url: '/api/installers.register',
+    url: '/api/installers/register',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -94,7 +94,7 @@ export const installersRegister = <ThrowOnError extends boolean = false>(options
  * Project Create
  */
 export const projectsCreate = <ThrowOnError extends boolean = false>(options: Options<ProjectsCreateData, ThrowOnError>): RequestResult<ProjectsCreateResponses, ProjectsCreateErrors, ThrowOnError> => (options.client ?? client).post<ProjectsCreateResponses, ProjectsCreateErrors, ThrowOnError>({
-    url: '/api/projects.create',
+    url: '/api/projects/create',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -103,10 +103,94 @@ export const projectsCreate = <ThrowOnError extends boolean = false>(options: Op
 });
 
 /**
+ * Project Mine
+ */
+export const projectsMine = <ThrowOnError extends boolean = false>(options?: Options<ProjectsMineData, ThrowOnError>): RequestResult<ProjectsMineResponses, ProjectsMineErrors, ThrowOnError> => (options?.client ?? client).post<ProjectsMineResponses, ProjectsMineErrors, ThrowOnError>({
+    url: '/api/projects/mine',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers
+    }
+});
+
+/**
  * Project List
  */
 export const projectsList = <ThrowOnError extends boolean = false>(options: Options<ProjectsListData, ThrowOnError>): RequestResult<ProjectsListResponses, ProjectsListErrors, ThrowOnError> => (options.client ?? client).post<ProjectsListResponses, ProjectsListErrors, ThrowOnError>({
-    url: '/api/projects.list',
+    url: '/api/projects/list',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Quote Create
+ */
+export const quotesCreate = <ThrowOnError extends boolean = false>(options: Options<QuotesCreateData, ThrowOnError>): RequestResult<QuotesCreateResponses, QuotesCreateErrors, ThrowOnError> => (options.client ?? client).post<QuotesCreateResponses, QuotesCreateErrors, ThrowOnError>({
+    url: '/api/quotes/create',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Quote Update
+ */
+export const quotesUpdate = <ThrowOnError extends boolean = false>(options: Options<QuotesUpdateData, ThrowOnError>): RequestResult<QuotesUpdateResponses, QuotesUpdateErrors, ThrowOnError> => (options.client ?? client).post<QuotesUpdateResponses, QuotesUpdateErrors, ThrowOnError>({
+    url: '/api/quotes/update',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Quote Withdraw
+ */
+export const quotesWithdraw = <ThrowOnError extends boolean = false>(options: Options<QuotesWithdrawData, ThrowOnError>): RequestResult<QuotesWithdrawResponses, QuotesWithdrawErrors, ThrowOnError> => (options.client ?? client).post<QuotesWithdrawResponses, QuotesWithdrawErrors, ThrowOnError>({
+    url: '/api/quotes/withdraw',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Quote Mine
+ */
+export const quotesMine = <ThrowOnError extends boolean = false>(options?: Options<QuotesMineData, ThrowOnError>): RequestResult<QuotesMineResponses, QuotesMineErrors, ThrowOnError> => (options?.client ?? client).post<QuotesMineResponses, QuotesMineErrors, ThrowOnError>({
+    url: '/api/quotes/mine',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers
+    }
+});
+
+/**
+ * Quote List
+ */
+export const quotesList = <ThrowOnError extends boolean = false>(options: Options<QuotesListData, ThrowOnError>): RequestResult<QuotesListResponses, QuotesListErrors, ThrowOnError> => (options.client ?? client).post<QuotesListResponses, QuotesListErrors, ThrowOnError>({
+    url: '/api/quotes/list',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Quote Accept
+ */
+export const quotesAccept = <ThrowOnError extends boolean = false>(options: Options<QuotesAcceptData, ThrowOnError>): RequestResult<QuotesAcceptResponses, QuotesAcceptErrors, ThrowOnError> => (options.client ?? client).post<QuotesAcceptResponses, QuotesAcceptErrors, ThrowOnError>({
+    url: '/api/quotes/accept',
     ...options,
     headers: {
         'Content-Type': 'application/json',

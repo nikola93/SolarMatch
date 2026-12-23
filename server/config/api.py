@@ -13,8 +13,8 @@ from .error_handlers import register_error_handlers
 
 class Api(NinjaAPI):
     def get_openapi_operation_id(self, operation: Operation) -> str:
-        """/auth.login -> authLogin, which becomes the function name in generated clients."""
-        first, *rest = operation.path.strip("/").split(".")
+        """/auth/login -> authLogin, which becomes the function name in generated clients."""
+        first, *rest = operation.path.strip("/").split("/")
         return first + "".join(word.capitalize() for word in rest)
 
 

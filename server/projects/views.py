@@ -19,7 +19,7 @@ router = Router(auth=logged_in)
 
 
 @router.post(
-    "/projects.create",
+    "/projects/create",
     response={200: ProjectCreateResponse, 400: ErrorResponse, 401: ErrorResponse, 403: ErrorResponse},
     url_name="projects.create",
     auth=homeowner_only,
@@ -38,7 +38,7 @@ def project_create(request: HomeownerRequest, data: ProjectCreateRequest) -> Pro
 
 
 @router.post(
-    "/projects.mine",
+    "/projects/mine",
     response={200: ProjectMineResponse, 400: ErrorResponse, 401: ErrorResponse, 403: ErrorResponse},
     url_name="projects.mine",
     auth=homeowner_only,
@@ -49,7 +49,7 @@ def project_mine(request: HomeownerRequest, data: ProjectMineRequest | None = No
 
 
 @router.post(
-    "/projects.list",
+    "/projects/list",
     response={200: ProjectListResponse, 400: ErrorResponse, 401: ErrorResponse, 403: ErrorResponse},
     url_name="projects.list",
     auth=installer_only,

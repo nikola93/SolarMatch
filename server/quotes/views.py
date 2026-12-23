@@ -34,7 +34,7 @@ ERRORS = {400: ErrorResponse, 401: ErrorResponse, 403: ErrorResponse, 404: Error
 
 
 @router.post(
-    "/quotes.create",
+    "/quotes/create",
     response={200: QuoteCreateResponse, **ERRORS},
     url_name="quotes.create",
     auth=installer_only,
@@ -55,7 +55,7 @@ def quote_create(request: InstallerRequest, data: QuoteCreateRequest) -> QuoteCr
 
 
 @router.post(
-    "/quotes.update",
+    "/quotes/update",
     response={200: QuoteUpdateResponse, **ERRORS},
     url_name="quotes.update",
     auth=installer_only,
@@ -76,7 +76,7 @@ def quote_update(request: InstallerRequest, data: QuoteUpdateRequest) -> QuoteUp
 
 
 @router.post(
-    "/quotes.withdraw",
+    "/quotes/withdraw",
     response={200: QuoteWithdrawResponse, **ERRORS},
     url_name="quotes.withdraw",
     auth=installer_only,
@@ -87,7 +87,7 @@ def quote_withdraw(request: InstallerRequest, data: QuoteWithdrawRequest) -> Quo
 
 
 @router.post(
-    "/quotes.mine",
+    "/quotes/mine",
     response={200: QuoteMineResponse, 400: ErrorResponse, 401: ErrorResponse, 403: ErrorResponse},
     url_name="quotes.mine",
     auth=installer_only,
@@ -98,7 +98,7 @@ def quote_mine(request: InstallerRequest, data: QuoteMineRequest | None = None) 
 
 
 @router.post(
-    "/quotes.list", response={200: QuoteListResponse, **ERRORS}, url_name="quotes.list", auth=homeowner_only
+    "/quotes/list", response={200: QuoteListResponse, **ERRORS}, url_name="quotes.list", auth=homeowner_only
 )
 def quote_list(request: HomeownerRequest, data: QuoteListRequest) -> QuoteListResponse:
     quotes = list_project_quotes(homeowner=request.auth, project_id=data.project_id, sort=data.sort)
@@ -106,7 +106,7 @@ def quote_list(request: HomeownerRequest, data: QuoteListRequest) -> QuoteListRe
 
 
 @router.post(
-    "/quotes.accept",
+    "/quotes/accept",
     response={200: QuoteAcceptResponse, **ERRORS},
     url_name="quotes.accept",
     auth=homeowner_only,

@@ -22,14 +22,14 @@ router = Router()
 
 
 # No CSRF check because the client has no token yet; it only sets the cookie and changes nothing.
-@router.post("/auth.csrf", response={200: CsrfResponse, 400: ErrorResponse}, url_name="auth.csrf", auth=None)
+@router.post("/auth/csrf", response={200: CsrfResponse, 400: ErrorResponse}, url_name="auth.csrf", auth=None)
 def auth_csrf(request: HttpRequest, data: CsrfRequest | None = None) -> CsrfResponse:
     get_token(request)
     return CsrfResponse()
 
 
 @router.post(
-    "/auth.login",
+    "/auth/login",
     response={200: LoginResponse, 400: ErrorResponse, 401: ErrorResponse},
     url_name="auth.login",
 )
@@ -41,14 +41,14 @@ def auth_login(request: HttpRequest, data: LoginRequest) -> LoginResponse:
     return LoginResponse.model_validate({"user": user})
 
 
-@router.post("/auth.logout", response={200: LogoutResponse, 400: ErrorResponse}, url_name="auth.logout")
+@router.post("/auth/logout", response={200: LogoutResponse, 400: ErrorResponse}, url_name="auth.logout")
 def auth_logout(request: HttpRequest, data: LogoutRequest | None = None) -> LogoutResponse:
     logout(request)
     return LogoutResponse()
 
 
 @router.post(
-    "/auth.me",
+    "/auth/me",
     response={200: MeResponse, 400: ErrorResponse, 401: ErrorResponse},
     url_name="auth.me",
     auth=logged_in,

@@ -178,6 +178,7 @@ export type ProjectResponse = {
      * Id
      */
     id: number;
+    status: ProjectStatus;
     /**
      * Street Address
      */
@@ -201,6 +202,11 @@ export type ProjectResponse = {
      */
     created_at: string;
 };
+
+/**
+ * ProjectStatus
+ */
+export type ProjectStatus = 'open' | 'closed';
 
 /**
  * RoofType
@@ -234,6 +240,23 @@ export type ProjectCreateRequest = {
      * Note
      */
     note?: string;
+};
+
+/**
+ * ProjectMineResponse
+ */
+export type ProjectMineResponse = {
+    /**
+     * Projects
+     */
+    projects: Array<ProjectResponse>;
+};
+
+/**
+ * ProjectMineRequest
+ */
+export type ProjectMineRequest = {
+    [key: string]: never;
 };
 
 /**
@@ -283,11 +306,366 @@ export type ProjectListRequest = {
     state?: StateCode | null;
 };
 
+/**
+ * QuoteCreateResponse
+ */
+export type QuoteCreateResponse = {
+    quote: QuoteResponse;
+};
+
+/**
+ * QuoteResponse
+ */
+export type QuoteResponse = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Project Id
+     */
+    project_id: number;
+    status: QuoteStatus;
+    /**
+     * System Size Kw
+     */
+    system_size_kw: string;
+    /**
+     * Total Price Usd
+     */
+    total_price_usd: string;
+    /**
+     * Price Per Watt Usd
+     */
+    price_per_watt_usd: string;
+    /**
+     * Panel Manufacturer
+     */
+    panel_manufacturer: string;
+    /**
+     * Panel Count
+     */
+    panel_count: number;
+    /**
+     * Warranty Years
+     */
+    warranty_years: number;
+    /**
+     * Estimated Annual Production Kwh
+     */
+    estimated_annual_production_kwh: number;
+    /**
+     * Message
+     */
+    message: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+};
+
+/**
+ * QuoteStatus
+ */
+export type QuoteStatus = 'pending' | 'accepted' | 'declined' | 'withdrawn';
+
+/**
+ * QuoteCreateRequest
+ */
+export type QuoteCreateRequest = {
+    /**
+     * System Size Kw
+     */
+    system_size_kw: number | string;
+    /**
+     * Total Price Usd
+     */
+    total_price_usd: number | string;
+    /**
+     * Panel Manufacturer
+     */
+    panel_manufacturer: string;
+    /**
+     * Panel Count
+     */
+    panel_count: number;
+    /**
+     * Warranty Years
+     */
+    warranty_years: number;
+    /**
+     * Estimated Annual Production Kwh
+     */
+    estimated_annual_production_kwh: number;
+    /**
+     * Message
+     */
+    message?: string;
+    /**
+     * Project Id
+     */
+    project_id: number;
+};
+
+/**
+ * QuoteUpdateResponse
+ */
+export type QuoteUpdateResponse = {
+    quote: QuoteResponse;
+};
+
+/**
+ * QuoteUpdateRequest
+ */
+export type QuoteUpdateRequest = {
+    /**
+     * System Size Kw
+     */
+    system_size_kw: number | string;
+    /**
+     * Total Price Usd
+     */
+    total_price_usd: number | string;
+    /**
+     * Panel Manufacturer
+     */
+    panel_manufacturer: string;
+    /**
+     * Panel Count
+     */
+    panel_count: number;
+    /**
+     * Warranty Years
+     */
+    warranty_years: number;
+    /**
+     * Estimated Annual Production Kwh
+     */
+    estimated_annual_production_kwh: number;
+    /**
+     * Message
+     */
+    message?: string;
+    /**
+     * Quote Id
+     */
+    quote_id: number;
+};
+
+/**
+ * QuoteWithdrawResponse
+ */
+export type QuoteWithdrawResponse = {
+    quote: QuoteResponse;
+};
+
+/**
+ * QuoteWithdrawRequest
+ */
+export type QuoteWithdrawRequest = {
+    /**
+     * Quote Id
+     */
+    quote_id: number;
+};
+
+/**
+ * QuoteMineResponse
+ */
+export type QuoteMineResponse = {
+    /**
+     * Quotes
+     */
+    quotes: Array<QuoteWithProjectResponse>;
+};
+
+/**
+ * QuoteWithProjectResponse
+ */
+export type QuoteWithProjectResponse = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Project Id
+     */
+    project_id: number;
+    status: QuoteStatus;
+    /**
+     * System Size Kw
+     */
+    system_size_kw: string;
+    /**
+     * Total Price Usd
+     */
+    total_price_usd: string;
+    /**
+     * Price Per Watt Usd
+     */
+    price_per_watt_usd: string;
+    /**
+     * Panel Manufacturer
+     */
+    panel_manufacturer: string;
+    /**
+     * Panel Count
+     */
+    panel_count: number;
+    /**
+     * Warranty Years
+     */
+    warranty_years: number;
+    /**
+     * Estimated Annual Production Kwh
+     */
+    estimated_annual_production_kwh: number;
+    /**
+     * Message
+     */
+    message: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+    project: ProjectSummaryResponse;
+};
+
+/**
+ * QuoteMineRequest
+ */
+export type QuoteMineRequest = {
+    [key: string]: never;
+};
+
+/**
+ * InstallerSummaryResponse
+ *
+ * What a homeowner sees of the installer behind a quote.
+ */
+export type InstallerSummaryResponse = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Company Name
+     */
+    company_name: string;
+};
+
+/**
+ * QuoteListResponse
+ */
+export type QuoteListResponse = {
+    /**
+     * Quotes
+     */
+    quotes: Array<QuoteWithInstallerResponse>;
+};
+
+/**
+ * QuoteWithInstallerResponse
+ */
+export type QuoteWithInstallerResponse = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Project Id
+     */
+    project_id: number;
+    status: QuoteStatus;
+    /**
+     * System Size Kw
+     */
+    system_size_kw: string;
+    /**
+     * Total Price Usd
+     */
+    total_price_usd: string;
+    /**
+     * Price Per Watt Usd
+     */
+    price_per_watt_usd: string;
+    /**
+     * Panel Manufacturer
+     */
+    panel_manufacturer: string;
+    /**
+     * Panel Count
+     */
+    panel_count: number;
+    /**
+     * Warranty Years
+     */
+    warranty_years: number;
+    /**
+     * Estimated Annual Production Kwh
+     */
+    estimated_annual_production_kwh: number;
+    /**
+     * Message
+     */
+    message: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+    installer: InstallerSummaryResponse;
+};
+
+/**
+ * QuoteListRequest
+ */
+export type QuoteListRequest = {
+    /**
+     * Project Id
+     */
+    project_id: number;
+    sort?: QuoteSort;
+};
+
+/**
+ * QuoteSort
+ */
+export type QuoteSort = 'total_price' | 'price_per_watt' | 'warranty';
+
+/**
+ * QuoteAcceptResponse
+ */
+export type QuoteAcceptResponse = {
+    quote: QuoteResponse;
+};
+
+/**
+ * QuoteAcceptRequest
+ */
+export type QuoteAcceptRequest = {
+    /**
+     * Quote Id
+     */
+    quote_id: number;
+};
+
 export type AuthCsrfData = {
     body?: CsrfRequest | null;
     path?: never;
     query?: never;
-    url: '/api/auth.csrf';
+    url: '/api/auth/csrf';
 };
 
 export type AuthCsrfErrors = {
@@ -312,7 +690,7 @@ export type AuthLoginData = {
     body: LoginRequest;
     path?: never;
     query?: never;
-    url: '/api/auth.login';
+    url: '/api/auth/login';
 };
 
 export type AuthLoginErrors = {
@@ -341,7 +719,7 @@ export type AuthLogoutData = {
     body?: LogoutRequest | null;
     path?: never;
     query?: never;
-    url: '/api/auth.logout';
+    url: '/api/auth/logout';
 };
 
 export type AuthLogoutErrors = {
@@ -366,7 +744,7 @@ export type AuthMeData = {
     body?: MeRequest | null;
     path?: never;
     query?: never;
-    url: '/api/auth.me';
+    url: '/api/auth/me';
 };
 
 export type AuthMeErrors = {
@@ -395,7 +773,7 @@ export type HomeownersRegisterData = {
     body: HomeownerRegisterRequest;
     path?: never;
     query?: never;
-    url: '/api/homeowners.register';
+    url: '/api/homeowners/register';
 };
 
 export type HomeownersRegisterErrors = {
@@ -420,7 +798,7 @@ export type InstallersRegisterData = {
     body: InstallerRegisterRequest;
     path?: never;
     query?: never;
-    url: '/api/installers.register';
+    url: '/api/installers/register';
 };
 
 export type InstallersRegisterErrors = {
@@ -445,7 +823,7 @@ export type ProjectsCreateData = {
     body: ProjectCreateRequest;
     path?: never;
     query?: never;
-    url: '/api/projects.create';
+    url: '/api/projects/create';
 };
 
 export type ProjectsCreateErrors = {
@@ -474,11 +852,44 @@ export type ProjectsCreateResponses = {
 
 export type ProjectsCreateResponse = ProjectsCreateResponses[keyof ProjectsCreateResponses];
 
+export type ProjectsMineData = {
+    body?: ProjectMineRequest | null;
+    path?: never;
+    query?: never;
+    url: '/api/projects/mine';
+};
+
+export type ProjectsMineErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+};
+
+export type ProjectsMineError = ProjectsMineErrors[keyof ProjectsMineErrors];
+
+export type ProjectsMineResponses = {
+    /**
+     * OK
+     */
+    200: ProjectMineResponse;
+};
+
+export type ProjectsMineResponse = ProjectsMineResponses[keyof ProjectsMineResponses];
+
 export type ProjectsListData = {
     body: ProjectListRequest;
     path?: never;
     query?: never;
-    url: '/api/projects.list';
+    url: '/api/projects/list';
 };
 
 export type ProjectsListErrors = {
@@ -506,3 +917,221 @@ export type ProjectsListResponses = {
 };
 
 export type ProjectsListResponse = ProjectsListResponses[keyof ProjectsListResponses];
+
+export type QuotesCreateData = {
+    body: QuoteCreateRequest;
+    path?: never;
+    query?: never;
+    url: '/api/quotes/create';
+};
+
+export type QuotesCreateErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+    /**
+     * Not Found
+     */
+    404: ErrorResponse;
+};
+
+export type QuotesCreateError = QuotesCreateErrors[keyof QuotesCreateErrors];
+
+export type QuotesCreateResponses = {
+    /**
+     * OK
+     */
+    200: QuoteCreateResponse;
+};
+
+export type QuotesCreateResponse = QuotesCreateResponses[keyof QuotesCreateResponses];
+
+export type QuotesUpdateData = {
+    body: QuoteUpdateRequest;
+    path?: never;
+    query?: never;
+    url: '/api/quotes/update';
+};
+
+export type QuotesUpdateErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+    /**
+     * Not Found
+     */
+    404: ErrorResponse;
+};
+
+export type QuotesUpdateError = QuotesUpdateErrors[keyof QuotesUpdateErrors];
+
+export type QuotesUpdateResponses = {
+    /**
+     * OK
+     */
+    200: QuoteUpdateResponse;
+};
+
+export type QuotesUpdateResponse = QuotesUpdateResponses[keyof QuotesUpdateResponses];
+
+export type QuotesWithdrawData = {
+    body: QuoteWithdrawRequest;
+    path?: never;
+    query?: never;
+    url: '/api/quotes/withdraw';
+};
+
+export type QuotesWithdrawErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+    /**
+     * Not Found
+     */
+    404: ErrorResponse;
+};
+
+export type QuotesWithdrawError = QuotesWithdrawErrors[keyof QuotesWithdrawErrors];
+
+export type QuotesWithdrawResponses = {
+    /**
+     * OK
+     */
+    200: QuoteWithdrawResponse;
+};
+
+export type QuotesWithdrawResponse = QuotesWithdrawResponses[keyof QuotesWithdrawResponses];
+
+export type QuotesMineData = {
+    body?: QuoteMineRequest | null;
+    path?: never;
+    query?: never;
+    url: '/api/quotes/mine';
+};
+
+export type QuotesMineErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+};
+
+export type QuotesMineError = QuotesMineErrors[keyof QuotesMineErrors];
+
+export type QuotesMineResponses = {
+    /**
+     * OK
+     */
+    200: QuoteMineResponse;
+};
+
+export type QuotesMineResponse = QuotesMineResponses[keyof QuotesMineResponses];
+
+export type QuotesListData = {
+    body: QuoteListRequest;
+    path?: never;
+    query?: never;
+    url: '/api/quotes/list';
+};
+
+export type QuotesListErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+    /**
+     * Not Found
+     */
+    404: ErrorResponse;
+};
+
+export type QuotesListError = QuotesListErrors[keyof QuotesListErrors];
+
+export type QuotesListResponses = {
+    /**
+     * OK
+     */
+    200: QuoteListResponse;
+};
+
+export type QuotesListResponse = QuotesListResponses[keyof QuotesListResponses];
+
+export type QuotesAcceptData = {
+    body: QuoteAcceptRequest;
+    path?: never;
+    query?: never;
+    url: '/api/quotes/accept';
+};
+
+export type QuotesAcceptErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+    /**
+     * Not Found
+     */
+    404: ErrorResponse;
+};
+
+export type QuotesAcceptError = QuotesAcceptErrors[keyof QuotesAcceptErrors];
+
+export type QuotesAcceptResponses = {
+    /**
+     * OK
+     */
+    200: QuoteAcceptResponse;
+};
+
+export type QuotesAcceptResponse = QuotesAcceptResponses[keyof QuotesAcceptResponses];

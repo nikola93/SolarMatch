@@ -11,7 +11,7 @@ router = Router()
 
 
 @router.post(
-    "/installers.register",
+    "/installers/register",
     response={200: InstallerRegisterResponse, 400: ErrorResponse},
     url_name="installers.register",
 )

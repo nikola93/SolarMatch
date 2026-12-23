@@ -3,8 +3,8 @@
 import { queryOptions, type UseMutationOptions } from '@tanstack/vue-query';
 
 import { client } from '../client.gen';
-import { authCsrf, authLogin, authLogout, authMe, homeownersRegister, installersRegister, type Options, projectsCreate, projectsList } from '../sdk.gen';
-import type { AuthCsrfData, AuthCsrfError, AuthCsrfResponse, AuthLoginData, AuthLoginError, AuthLoginResponse, AuthLogoutData, AuthLogoutError, AuthLogoutResponse, AuthMeData, AuthMeError, AuthMeResponse, HomeownersRegisterData, HomeownersRegisterError, HomeownersRegisterResponse, InstallersRegisterData, InstallersRegisterError, InstallersRegisterResponse, ProjectsCreateData, ProjectsCreateError, ProjectsCreateResponse, ProjectsListData, ProjectsListError, ProjectsListResponse } from '../types.gen';
+import { authCsrf, authLogin, authLogout, authMe, homeownersRegister, installersRegister, type Options, projectsCreate, projectsList, projectsMine, quotesAccept, quotesCreate, quotesList, quotesMine, quotesUpdate, quotesWithdraw } from '../sdk.gen';
+import type { AuthCsrfData, AuthCsrfError, AuthCsrfResponse, AuthLoginData, AuthLoginError, AuthLoginResponse, AuthLogoutData, AuthLogoutError, AuthLogoutResponse, AuthMeData, AuthMeError, AuthMeResponse, HomeownersRegisterData, HomeownersRegisterError, HomeownersRegisterResponse, InstallersRegisterData, InstallersRegisterError, InstallersRegisterResponse, ProjectsCreateData, ProjectsCreateError, ProjectsCreateResponse, ProjectsListData, ProjectsListError, ProjectsListResponse, ProjectsMineData, ProjectsMineError, ProjectsMineResponse, QuotesAcceptData, QuotesAcceptError, QuotesAcceptResponse, QuotesCreateData, QuotesCreateError, QuotesCreateResponse, QuotesListData, QuotesListError, QuotesListResponse, QuotesMineData, QuotesMineError, QuotesMineResponse, QuotesUpdateData, QuotesUpdateError, QuotesUpdateResponse, QuotesWithdrawData, QuotesWithdrawError, QuotesWithdrawResponse } from '../types.gen';
 
 /**
  * Auth Csrf
@@ -158,6 +158,24 @@ const createQueryKey = <TOptions extends Options>(id: string, options?: TOptions
     return [params];
 };
 
+export const projectsMineQueryKey = (options?: Options<ProjectsMineData>) => createQueryKey('projectsMine', options);
+
+/**
+ * Project Mine
+ */
+export const projectsMineOptions = (options?: Options<ProjectsMineData>) => queryOptions<ProjectsMineResponse, ProjectsMineError, ProjectsMineResponse, ReturnType<typeof projectsMineQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await projectsMine({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: projectsMineQueryKey(options)
+});
+
 export const projectsListQueryKey = (options: Options<ProjectsListData>) => createQueryKey('projectsList', options);
 
 /**
@@ -175,3 +193,107 @@ export const projectsListOptions = (options: Options<ProjectsListData>) => query
     },
     queryKey: projectsListQueryKey(options)
 });
+
+/**
+ * Quote Create
+ */
+export const quotesCreateMutation = (options?: Partial<Options<QuotesCreateData>>): UseMutationOptions<QuotesCreateResponse, QuotesCreateError, Options<QuotesCreateData>> => {
+    const mutationOptions: UseMutationOptions<QuotesCreateResponse, QuotesCreateError, Options<QuotesCreateData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await quotesCreate({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Quote Update
+ */
+export const quotesUpdateMutation = (options?: Partial<Options<QuotesUpdateData>>): UseMutationOptions<QuotesUpdateResponse, QuotesUpdateError, Options<QuotesUpdateData>> => {
+    const mutationOptions: UseMutationOptions<QuotesUpdateResponse, QuotesUpdateError, Options<QuotesUpdateData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await quotesUpdate({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Quote Withdraw
+ */
+export const quotesWithdrawMutation = (options?: Partial<Options<QuotesWithdrawData>>): UseMutationOptions<QuotesWithdrawResponse, QuotesWithdrawError, Options<QuotesWithdrawData>> => {
+    const mutationOptions: UseMutationOptions<QuotesWithdrawResponse, QuotesWithdrawError, Options<QuotesWithdrawData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await quotesWithdraw({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const quotesMineQueryKey = (options?: Options<QuotesMineData>) => createQueryKey('quotesMine', options);
+
+/**
+ * Quote Mine
+ */
+export const quotesMineOptions = (options?: Options<QuotesMineData>) => queryOptions<QuotesMineResponse, QuotesMineError, QuotesMineResponse, ReturnType<typeof quotesMineQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await quotesMine({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: quotesMineQueryKey(options)
+});
+
+export const quotesListQueryKey = (options: Options<QuotesListData>) => createQueryKey('quotesList', options);
+
+/**
+ * Quote List
+ */
+export const quotesListOptions = (options: Options<QuotesListData>) => queryOptions<QuotesListResponse, QuotesListError, QuotesListResponse, ReturnType<typeof quotesListQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await quotesList({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: quotesListQueryKey(options)
+});
+
+/**
+ * Quote Accept
+ */
+export const quotesAcceptMutation = (options?: Partial<Options<QuotesAcceptData>>): UseMutationOptions<QuotesAcceptResponse, QuotesAcceptError, Options<QuotesAcceptData>> => {
+    const mutationOptions: UseMutationOptions<QuotesAcceptResponse, QuotesAcceptError, Options<QuotesAcceptData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await quotesAccept({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
