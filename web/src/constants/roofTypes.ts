@@ -1,4 +1,4 @@
-import type { RoofType } from './client'
+import type { RoofType } from '../client'
 
 // Typed as a Record so a roof type added on the server fails the type check until it has a label here.
 export const ROOF_TYPE_LABELS: Record<RoofType, string> = {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { QuoteStatus } from '../client'
-import { QUOTE_STATUS_LABELS } from '../quoteStatuses'
+import { QUOTE_STATUS_LABELS } from '../constants/quoteStatuses.ts'
 
 defineProps<{
   status: QuoteStatus

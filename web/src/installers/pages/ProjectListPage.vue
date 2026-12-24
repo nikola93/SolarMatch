@@ -4,7 +4,7 @@ import { computed, ref, useId } from 'vue'
 import type { StateCode } from '../../client'
 import { installersProjectsListOptions } from '../../client/@tanstack/vue-query.gen'
 import { formatDate } from '../../format'
-import { STATE_LABELS } from '../../stateCodes'
+import { STATE_LABELS } from '../../constants/stateCodes.ts'
 import ProjectSummary from '../components/ProjectSummary.vue'
 
 const state = ref<StateCode | ''>('')

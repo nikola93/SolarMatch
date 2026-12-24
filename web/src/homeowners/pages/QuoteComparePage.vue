@@ -13,8 +13,8 @@ import {
 import QuoteStatusBadge from '../../components/QuoteStatusBadge.vue'
 import { hasErrorType, parseApiErrors } from '../../errors'
 import { formatNumber, formatUsd, formatYears } from '../../format'
-import { QUOTE_SORT_LABELS } from '../../quoteSorts'
-import { STATE_LABELS } from '../../stateCodes'
+import { QUOTE_SORT_LABELS } from '../../constants/quoteSorts.ts'
+import { STATE_LABELS } from '../../constants/stateCodes.ts'
 
 const props = defineProps<{
   projectId: number

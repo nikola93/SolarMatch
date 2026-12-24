@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { ProjectSummaryResponse } from '../../client'
 import { formatWholeUsd } from '../../format'
-import { ROOF_TYPE_LABELS } from '../../roofTypes'
-import { STATE_LABELS } from '../../stateCodes'
+import { ROOF_TYPE_LABELS } from '../../constants/roofTypes.ts'
+import { STATE_LABELS } from '../../constants/stateCodes.ts'
 
 defineProps<{
   project: ProjectSummaryResponse

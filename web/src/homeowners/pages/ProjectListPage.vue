@@ -3,9 +3,9 @@ import { useQuery } from '@tanstack/vue-query'
 import { computed } from 'vue'
 import { homeownersProjectsListOptions } from '../../client/@tanstack/vue-query.gen'
 import { formatDate, formatWholeUsd } from '../../format'
-import { PROJECT_STATUS_LABELS } from '../../projectStatuses'
-import { ROOF_TYPE_LABELS } from '../../roofTypes'
-import { STATE_LABELS } from '../../stateCodes'
+import { PROJECT_STATUS_LABELS } from '../../constants/projectStatuses.ts'
+import { ROOF_TYPE_LABELS } from '../../constants/roofTypes.ts'
+import { STATE_LABELS } from '../../constants/stateCodes.ts'
 
 const { data, isPending, isError, refetch } = useQuery(homeownersProjectsListOptions())
 const projects = computed(() => data.value?.projects ?? [])

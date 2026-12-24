@@ -1,4 +1,4 @@
-import type { StateCode } from './client'
+import type { StateCode } from '../client'
 
 export const STATE_LABELS: Record<StateCode, string> = {
   AL: 'Alabama',

@@ -8,8 +8,8 @@ import FormField from '../../components/FormField.vue'
 import FormSelect from '../../components/FormSelect.vue'
 import FormTextarea from '../../components/FormTextarea.vue'
 import { parseApiErrors } from '../../errors'
-import { ROOF_TYPE_LABELS } from '../../roofTypes'
-import { STATE_LABELS } from '../../stateCodes'
+import { ROOF_TYPE_LABELS } from '../../constants/roofTypes.ts'
+import { STATE_LABELS } from '../../constants/stateCodes.ts'
 import { projectCreateSchema } from '../zod/projectCreate'
 
 const { handleSubmit, setErrors, resetForm } = useForm({ validationSchema: toTypedSchema(projectCreateSchema) })

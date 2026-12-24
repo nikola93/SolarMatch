@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { ROOF_TYPES } from '../../roofTypes'
-import { STATE_CODES } from '../../stateCodes'
+import { ROOF_TYPES } from '../../constants/roofTypes.ts'
+import { STATE_CODES } from '../../constants/stateCodes.ts'
 
 const WHOLE_DOLLARS = 'Enter a whole number of dollars.'
 
