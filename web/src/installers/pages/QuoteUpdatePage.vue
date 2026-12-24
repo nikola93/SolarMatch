@@ -1,19 +1,17 @@
 <script setup lang="ts">
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
-import { toTypedSchema } from '@vee-validate/zod'
-import { until } from '@vueuse/core'
-import { useForm } from 'vee-validate'
-import { computed, nextTick } from 'vue'
+import { computed } from 'vue'
 import { useRouter } from 'vue-router'
+import type { QuoteWithProjectResponse } from '../../client'
 import {
   installersQuotesGetOptions,
   installersQuotesListQueryKey,
   installersQuotesUpdateMutation,
 } from '../../client/@tanstack/vue-query.gen'
-import { hasErrorType, parseApiErrors } from '../../errors/errors.ts'
+import { hasErrorType } from '../../errors/errors.ts'
 import ProjectSummary from '../components/ProjectSummary.vue'
-import QuoteFields from '../components/QuoteFields.vue'
-import { quoteDetailsSchema } from '../zod/quoteDetails'
+import QuoteForm from '../components/QuoteForm.vue'
+import type { QuoteDetailsValues } from '../zod/quoteDetails'
 
 const props = defineProps<{
   quoteId: number
@@ -37,41 +35,26 @@ const {
 const quote = computed(() => data.value?.quote)
 const isMissing = computed(() => hasErrorType(loadError.value, 'quote_not_found'))
 
-const { handleSubmit, setErrors, resetForm } = useForm({ validationSchema: toTypedSchema(quoteDetailsSchema) })
-
-// Each input registers itself with an empty value when it appears, which would overwrite values
-// set earlier. So the form is filled once, after the quote has loaded and the inputs are on screen.
-async function fillForm() {
-  await until(quote).toBeTruthy()
-  await nextTick()
-  if (!quote.value) {
-    return
-  }
-  resetForm({
-    values: {
-      system_size_kw: quote.value.system_size_kw,
-      total_price_usd: quote.value.total_price_usd,
-      panel_manufacturer: quote.value.panel_manufacturer,
-      panel_count: quote.value.panel_count,
-      warranty_years: quote.value.warranty_years,
-      estimated_annual_production_kwh: quote.value.estimated_annual_production_kwh,
-      message: quote.value.message,
-    },
-  })
-}
-fillForm()
-
 const { mutate, isPending, error } = useMutation({
   ...installersQuotesUpdateMutation(),
   onSuccess: async () => {
     await queryClient.invalidateQueries({ queryKey: installersQuotesListQueryKey() })
     return router.push({ name: 'installers-quote-list' })
   },
-  onError: (error) => setErrors(parseApiErrors(error).fields),
 })
 
-const submit = handleSubmit((values) => mutate({ body: { ...values, quote_id: props.quoteId } }))
-const formErrors = computed(() => parseApiErrors(error.value).form)
+// The form holds every field as text, so the stored numbers are turned into text for it.
+function toFormValues(quote: QuoteWithProjectResponse): QuoteDetailsValues {
+  return {
+    system_size_kw: quote.system_size_kw,
+    total_price_usd: quote.total_price_usd,
+    panel_manufacturer: quote.panel_manufacturer,
+    panel_count: String(quote.panel_count),
+    warranty_years: String(quote.warranty_years),
+    estimated_annual_production_kwh: String(quote.estimated_annual_production_kwh),
+    message: quote.message,
+  }
+}
 </script>
 
 <template>
@@ -94,21 +77,15 @@ const formErrors = computed(() => parseApiErrors(error.value).form)
         class="mt-6 rounded-md border border-gray-300 px-4 py-3 dark:border-gray-700"
       />
 
-      <form class="mt-6 space-y-4" novalidate @submit="submit">
-        <QuoteFields />
-
-        <p v-for="message in formErrors" :key="message" role="alert" class="text-sm text-red-600 dark:text-red-400">
-          {{ message }}
-        </p>
-
-        <button
-          type="submit"
-          class="w-full cursor-pointer rounded-md bg-purple-600 px-4 py-2 font-medium text-white hover:bg-purple-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600 disabled:cursor-default disabled:opacity-60"
-          :disabled="isPending"
-        >
-          {{ isPending ? 'Saving quote…' : 'Save quote' }}
-        </button>
-      </form>
+      <QuoteForm
+        class="mt-6"
+        :initial-values="toFormValues(quote)"
+        submit-label="Save quote"
+        pending-label="Saving quote…"
+        :is-pending="isPending"
+        :error="error"
+        @submit="(values) => mutate({ body: { ...values, quote_id: quoteId } })"
+      />
     </template>
   </main>
 </template>

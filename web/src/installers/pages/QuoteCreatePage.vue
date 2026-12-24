@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
-import { toTypedSchema } from '@vee-validate/zod'
-import { useForm } from 'vee-validate'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import {
@@ -9,10 +7,9 @@ import {
   installersQuotesCreateMutation,
   installersQuotesListQueryKey,
 } from '../../client/@tanstack/vue-query.gen'
-import { hasErrorType, parseApiErrors } from '../../errors/errors.ts'
+import { hasErrorType } from '../../errors/errors.ts'
 import ProjectSummary from '../components/ProjectSummary.vue'
-import QuoteFields from '../components/QuoteFields.vue'
-import { quoteDetailsSchema } from '../zod/quoteDetails'
+import QuoteForm from '../components/QuoteForm.vue'
 
 const props = defineProps<{
   projectId: number
@@ -31,19 +28,13 @@ const project = computed(() => data.value?.project)
 // The server answers "not found" for a closed project as well: an installer only sees open ones.
 const isNotOpen = computed(() => hasErrorType(loadError.value, 'project_not_found'))
 
-const { handleSubmit, setErrors } = useForm({ validationSchema: toTypedSchema(quoteDetailsSchema) })
-
 const { mutate, isPending, error } = useMutation({
   ...installersQuotesCreateMutation(),
   onSuccess: async () => {
     await queryClient.invalidateQueries({ queryKey: installersQuotesListQueryKey() })
     return router.push({ name: 'installers-quote-list' })
   },
-  onError: (error) => setErrors(parseApiErrors(error).fields),
 })
-
-const submit = handleSubmit((values) => mutate({ body: { ...values, project_id: props.projectId } }))
-const formErrors = computed(() => parseApiErrors(error.value).form)
 </script>
 
 <template>
@@ -62,21 +53,14 @@ const formErrors = computed(() => parseApiErrors(error.value).form)
     <template v-else>
       <ProjectSummary :project="project" class="mt-6 rounded-md border border-gray-300 px-4 py-3 dark:border-gray-700" />
 
-      <form class="mt-6 space-y-4" novalidate @submit="submit">
-        <QuoteFields />
-
-        <p v-for="message in formErrors" :key="message" role="alert" class="text-sm text-red-600 dark:text-red-400">
-          {{ message }}
-        </p>
-
-        <button
-          type="submit"
-          class="w-full cursor-pointer rounded-md bg-purple-600 px-4 py-2 font-medium text-white hover:bg-purple-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600 disabled:cursor-default disabled:opacity-60"
-          :disabled="isPending"
-        >
-          {{ isPending ? 'Submitting quote…' : 'Submit quote' }}
-        </button>
-      </form>
+      <QuoteForm
+        class="mt-6"
+        submit-label="Submit quote"
+        pending-label="Submitting quote…"
+        :is-pending="isPending"
+        :error="error"
+        @submit="(values) => mutate({ body: { ...values, project_id: projectId } })"
+      />
     </template>
   </main>
 </template>

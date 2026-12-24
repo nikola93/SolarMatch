@@ -1,18 +1,18 @@
 <script setup lang="ts">
+import { revalidateLogic, useForm } from '@tanstack/vue-form'
 import { useMutation } from '@tanstack/vue-query'
-import { toTypedSchema } from '@vee-validate/zod'
-import { useForm } from 'vee-validate'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { authLoginMutation } from '../../client/@tanstack/vue-query.gen'
-import FormField from '../../components/FormField.vue'
+import FieldErrors from '../../components/FieldErrors.vue'
+import FieldLabel from '../../components/FieldLabel.vue'
+import TextInput from '../../components/TextInput.vue'
 import { parseApiErrors } from '../../errors/errors.ts'
+import { showServerErrors } from '../../utils/form.ts'
 import { currentUser } from '../session.ts'
 import { loginSchema } from '../zod/login'
 
 const router = useRouter()
-
-const { handleSubmit, setErrors } = useForm({ validationSchema: toTypedSchema(loginSchema) })
 
 const { mutate, isPending, error } = useMutation({
   ...authLoginMutation(),
@@ -20,10 +20,18 @@ const { mutate, isPending, error } = useMutation({
     currentUser.value = user
     return router.push({ name: 'home' })
   },
-  onError: (error) => setErrors(parseApiErrors(error).fields),
+  onError: (error) => showServerErrors(Form, error),
 })
 
-const submit = handleSubmit((values) => mutate({ body: values }))
+// Capitalised because the template uses it as a tag, <Form.Field>, and WebStorm only follows such
+// a tag into the library when the name before the dot starts with a capital.
+const Form = useForm({
+  defaultValues: { email: '', password: '' },
+  // Nothing is checked before the first submit attempt; after it, on every change.
+  validationLogic: revalidateLogic(),
+  validators: { onDynamic: loginSchema },
+  onSubmit: ({ value }) => mutate({ body: loginSchema.parse(value) }),
+})
 const formErrors = computed(() => parseApiErrors(error.value).form)
 </script>
 
@@ -31,9 +39,39 @@ const formErrors = computed(() => parseApiErrors(error.value).form)
   <main class="mx-auto w-full max-w-sm px-4 py-10">
     <h1 class="text-2xl font-semibold text-center text-gray-900 dark:text-gray-100">Log in</h1>
 
-    <form class="mt-6 space-y-4" novalidate @submit="submit">
-      <FormField name="email" label="Email" type="email" autocomplete="email" />
-      <FormField name="password" label="Password" type="password" autocomplete="current-password" />
+    <form class="mt-6 space-y-4" novalidate @submit.prevent="Form.handleSubmit()">
+      <Form.Field name="email" v-slot="{ field }">
+        <div>
+          <FieldLabel :for="field.name">Email</FieldLabel>
+          <TextInput
+            :id="field.name"
+            :name="field.name"
+            type="email"
+            autocomplete="email"
+            :model-value="field.state.value"
+            :aria-invalid="!field.state.meta.isValid"
+            @update:model-value="field.handleChange"
+            @blur="field.handleBlur"
+          />
+          <FieldErrors :errors="field.state.meta.errors" />
+        </div>
+      </Form.Field>
+      <Form.Field name="password" v-slot="{ field }">
+        <div>
+          <FieldLabel :for="field.name">Password</FieldLabel>
+          <TextInput
+            :id="field.name"
+            :name="field.name"
+            type="password"
+            autocomplete="current-password"
+            :model-value="field.state.value"
+            :aria-invalid="!field.state.meta.isValid"
+            @update:model-value="field.handleChange"
+            @blur="field.handleBlur"
+          />
+          <FieldErrors :errors="field.state.meta.errors" />
+        </div>
+      </Form.Field>
 
       <p v-for="message in formErrors" :key="message" role="alert" class="text-sm text-red-600 dark:text-red-400">
         {{ message }}

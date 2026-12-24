@@ -1,18 +1,18 @@
 <script setup lang="ts">
+import { revalidateLogic, useForm } from '@tanstack/vue-form'
 import { useMutation } from '@tanstack/vue-query'
-import { toTypedSchema } from '@vee-validate/zod'
-import { useForm } from 'vee-validate'
 import { computed } from 'vue'
 import { homeownersProjectsCreateMutation } from '../../client/@tanstack/vue-query.gen'
-import FormField from '../../components/FormField.vue'
-import FormSelect from '../../components/FormSelect.vue'
-import FormTextarea from '../../components/FormTextarea.vue'
+import FieldErrors from '../../components/FieldErrors.vue'
+import FieldLabel from '../../components/FieldLabel.vue'
+import SelectInput from '../../components/SelectInput.vue'
+import TextareaInput from '../../components/TextareaInput.vue'
+import TextInput from '../../components/TextInput.vue'
 import { parseApiErrors } from '../../errors/errors.ts'
 import { ROOF_TYPE_LABELS } from '../../constants/roofTypes.ts'
 import { STATE_LABELS } from '../../constants/stateCodes.ts'
-import { projectCreateSchema } from '../zod/projectCreate'
-
-const { handleSubmit, setErrors, resetForm } = useForm({ validationSchema: toTypedSchema(projectCreateSchema) })
+import { showServerErrors } from '../../utils/form.ts'
+import { emptyProjectCreate, projectCreateSchema } from '../zod/projectCreate'
 
 const {
   mutate,
@@ -21,11 +21,19 @@ const {
   data: created,
 } = useMutation({
   ...homeownersProjectsCreateMutation(),
-  onSuccess: () => resetForm(),
-  onError: (error) => setErrors(parseApiErrors(error).fields),
+  onSuccess: () => Form.reset(),
+  onError: (error) => showServerErrors(Form, error),
 })
 
-const submit = handleSubmit((values) => mutate({ body: values }))
+// Capitalised because the template uses it as a tag, <Form.Field>, and WebStorm only follows such
+// a tag into the library when the name before the dot starts with a capital.
+const Form = useForm({
+  defaultValues: emptyProjectCreate,
+  // Nothing is checked before the first submit attempt; after it, on every change.
+  validationLogic: revalidateLogic(),
+  validators: { onDynamic: projectCreateSchema },
+  onSubmit: ({ value }) => mutate({ body: projectCreateSchema.parse(value) }),
+})
 const formErrors = computed(() => parseApiErrors(error.value).form)
 </script>
 
@@ -42,20 +50,104 @@ const formErrors = computed(() => parseApiErrors(error.value).form)
       {{ created.project.zip_code }}.
     </p>
 
-    <form class="mt-6 space-y-4" novalidate @submit="submit">
-      <FormField name="street_address" label="Street address" type="text" autocomplete="street-address" />
+    <form class="mt-6 space-y-4" novalidate @submit.prevent="Form.handleSubmit()">
+      <Form.Field name="street_address" v-slot="{ field }">
+        <div>
+          <FieldLabel :for="field.name">Street address</FieldLabel>
+          <TextInput
+            :id="field.name"
+            :name="field.name"
+            type="text"
+            autocomplete="street-address"
+            :model-value="field.state.value"
+            :aria-invalid="!field.state.meta.isValid"
+            @update:model-value="field.handleChange"
+            @blur="field.handleBlur"
+          />
+          <FieldErrors :errors="field.state.meta.errors" />
+        </div>
+      </Form.Field>
       <div class="grid grid-cols-2 gap-4">
-        <FormField name="zip_code" label="ZIP code" type="text" inputmode="numeric" autocomplete="postal-code" />
-        <FormSelect name="state" label="State" placeholder="Choose…" :options="STATE_LABELS" />
+        <Form.Field name="zip_code" v-slot="{ field }">
+          <div>
+            <FieldLabel :for="field.name">ZIP code</FieldLabel>
+            <TextInput
+              :id="field.name"
+              :name="field.name"
+              type="text"
+              numeric="digits"
+              autocomplete="postal-code"
+              :model-value="field.state.value"
+              :aria-invalid="!field.state.meta.isValid"
+              @update:model-value="field.handleChange"
+              @blur="field.handleBlur"
+            />
+            <FieldErrors :errors="field.state.meta.errors" />
+          </div>
+        </Form.Field>
+        <Form.Field name="state" v-slot="{ field }">
+          <div>
+            <FieldLabel :for="field.name">State</FieldLabel>
+            <SelectInput
+              :id="field.name"
+              :name="field.name"
+              placeholder="Choose…"
+              :options="STATE_LABELS"
+              :model-value="field.state.value"
+              :aria-invalid="!field.state.meta.isValid"
+              @update:model-value="field.handleChange"
+              @blur="field.handleBlur"
+            />
+            <FieldErrors :errors="field.state.meta.errors" />
+          </div>
+        </Form.Field>
       </div>
-      <FormField
-        name="average_monthly_bill_usd"
-        label="Average monthly electric bill (USD)"
-        type="text"
-        inputmode="numeric"
-      />
-      <FormSelect name="roof_type" label="Roof type" placeholder="Choose…" :options="ROOF_TYPE_LABELS" />
-      <FormTextarea name="note" label="Note (optional)" />
+      <Form.Field name="average_monthly_bill_usd" v-slot="{ field }">
+        <div>
+          <FieldLabel :for="field.name">Average monthly electric bill (USD)</FieldLabel>
+          <TextInput
+            :id="field.name"
+            :name="field.name"
+            type="text"
+            numeric="digits"
+            :model-value="field.state.value"
+            :aria-invalid="!field.state.meta.isValid"
+            @update:model-value="field.handleChange"
+            @blur="field.handleBlur"
+          />
+          <FieldErrors :errors="field.state.meta.errors" />
+        </div>
+      </Form.Field>
+      <Form.Field name="roof_type" v-slot="{ field }">
+        <div>
+          <FieldLabel :for="field.name">Roof type</FieldLabel>
+          <SelectInput
+            :id="field.name"
+            :name="field.name"
+            placeholder="Choose…"
+            :options="ROOF_TYPE_LABELS"
+            :model-value="field.state.value"
+            :aria-invalid="!field.state.meta.isValid"
+            @update:model-value="field.handleChange"
+            @blur="field.handleBlur"
+          />
+          <FieldErrors :errors="field.state.meta.errors" />
+        </div>
+      </Form.Field>
+      <Form.Field name="note" v-slot="{ field }">
+        <div>
+          <FieldLabel :for="field.name">Note (optional)</FieldLabel>
+          <TextareaInput
+            :id="field.name"
+            :name="field.name"
+            :model-value="field.state.value"
+            :aria-invalid="!field.state.meta.isValid"
+            @update:model-value="field.handleChange"
+            @blur="field.handleBlur"
+          />
+          <FieldErrors :errors="field.state.meta.errors" />
+        </div>
+      </Form.Field>
 
       <p v-for="message in formErrors" :key="message" role="alert" class="text-sm text-red-600 dark:text-red-400">
         {{ message }}

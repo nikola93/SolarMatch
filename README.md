@@ -2,7 +2,7 @@
 
 A marketplace where a homeowner describes a solar project once and installers compete for it with quotes.
 
-The backend is Django with Django Ninja on Python 3.15, the database is PostgreSQL 17, and the frontend is Vue 3 with Vite, Vue Router and TypeScript.
+The backend is Django with Django Ninja on Python 3.15, the database is PostgreSQL 17, and the frontend is Vue 3 with Vite, Vue Router and TypeScript, with TanStack Query for server data and TanStack Form with Zod schemas for the forms.
 
 ## Run
 
