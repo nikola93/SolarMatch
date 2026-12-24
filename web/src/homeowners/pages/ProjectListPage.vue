@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useQuery } from '@tanstack/vue-query'
 import { computed } from 'vue'
+import type { ProjectResponse } from '../../client'
 import { homeownersProjectsListOptions, homeownersQuotesCountOptions } from '../../client/@tanstack/vue-query.gen'
 import { formatDate, formatWholeUsd } from '../../utils/format.ts'
 import { PROJECT_STATUS_LABELS } from '../../constants/projectStatuses.ts'
@@ -19,6 +20,16 @@ const quoteCounts = computed(() => {
   // The server leaves out a project that has no quotes to compare.
   return new Map(countData.value.counts.map((count) => [count.project_id, count.quote_count]))
 })
+
+// One quote can be looked at but not compared, and a closed project has nothing left to compare.
+function quotesLinkLabel(project: ProjectResponse): string {
+  const count = quoteCounts.value?.get(project.id)
+  if (count === 1) {
+    return 'See the quote'
+  }
+  const label = project.status === 'open' ? 'Compare quotes' : 'See the quotes'
+  return count === undefined ? label : `${label} (${count})`
+}
 </script>
 
 <template>
@@ -63,8 +74,7 @@ const quoteCounts = computed(() => {
             :to="{ name: 'homeowners-quote-compare', params: { projectId: project.id } }"
             class="text-purple-600 underline dark:text-purple-400"
           >
-            {{ project.status === 'open' ? 'Compare quotes' : 'See the quotes' }}
-            <template v-if="quoteCounts">({{ quoteCounts.get(project.id) }})</template>
+            {{ quotesLinkLabel(project) }}
           </RouterLink>
           <time :datetime="project.created_at">Created {{ formatDate(project.created_at) }}</time>
         </div>

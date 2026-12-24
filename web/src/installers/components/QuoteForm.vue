@@ -21,6 +21,8 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   submit: [values: QuoteDetails]
+  // Any change to a field, so the page can drop the error of its last submit.
+  edit: []
 }>()
 
 // Capitalised because the template uses it as a tag, <Form.Field>, and WebStorm only follows such
@@ -30,6 +32,7 @@ const Form = useForm({
   // Nothing is checked before the first submit attempt; after it, on every change.
   validationLogic: revalidateLogic(),
   validators: { onDynamic: quoteDetailsSchema },
+  listeners: { onChange: () => emit('edit') },
   onSubmit: ({ value }) => emit('submit', quoteDetailsSchema.parse(value)),
 })
 

@@ -19,7 +19,7 @@ const ROLES: { value: Role; label: string }[] = [
 
 const router = useRouter()
 
-const { mutate, isPending, error } = useMutation({
+const { mutate, isPending, error, reset } = useMutation({
   mutationFn: (values: RegisterValues) =>
     values.role === 'homeowner'
       ? homeownersRegister({
@@ -37,6 +37,13 @@ const { mutate, isPending, error } = useMutation({
   onError: (error) => showServerErrors(Form, error),
 })
 
+// A message from the server is about what was sent, so it goes away with the next edit.
+function clearServerError() {
+  if (error.value) {
+    reset()
+  }
+}
+
 // Capitalised because the template uses it as a tag, <Form.Field>, and WebStorm only follows such
 // a tag into the library when the name before the dot starts with a capital.
 const Form = useForm({
@@ -44,6 +51,7 @@ const Form = useForm({
   // Nothing is checked before the first submit attempt; after it, on every change.
   validationLogic: revalidateLogic(),
   validators: { onDynamic: registerSchema },
+  listeners: { onChange: clearServerError },
   onSubmit: ({ value }) => mutate(registerSchema.parse(value)),
 })
 // A ref that follows one value of the form, here to show the company name only to installers.

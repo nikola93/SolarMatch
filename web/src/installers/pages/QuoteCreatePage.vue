@@ -28,13 +28,20 @@ const project = computed(() => data.value?.project)
 // The server answers "not found" for a closed project as well: an installer only sees open ones.
 const isNotOpen = computed(() => hasErrorType(loadError.value, 'project_not_found'))
 
-const { mutate, isPending, error } = useMutation({
+const { mutate, isPending, error, reset } = useMutation({
   ...installersQuotesCreateMutation(),
   onSuccess: async () => {
     await queryClient.invalidateQueries({ queryKey: installersQuotesListQueryKey() })
     return router.push({ name: 'installers-quote-list' })
   },
 })
+
+// A message from the server is about what was sent, so it goes away with the next edit.
+function clearServerError() {
+  if (error.value) {
+    reset()
+  }
+}
 </script>
 
 <template>
@@ -59,6 +66,7 @@ const { mutate, isPending, error } = useMutation({
         pending-label="Submitting quote…"
         :is-pending="isPending"
         :error="error"
+        @edit="clearServerError"
         @submit="(values) => mutate({ body: { ...values, project_id: projectId } })"
       />
     </template>
