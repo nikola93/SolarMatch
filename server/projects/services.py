@@ -5,7 +5,8 @@ from homeowners.models import Homeowner
 from .constants.project_statuses import ProjectStatus
 from .constants.roof_types import RoofType
 from .constants.state_codes import StateCode
-from .errors import ProjectNotFoundError
+from .constants.zip_codes import zip_code_is_in_state
+from .errors import ProjectNotFoundError, ZipCodeNotInStateError
 from .models import Project
 
 
@@ -19,6 +20,8 @@ def create_project(
     roof_type: RoofType,
     note: str = "",
 ) -> Project:
+    if not zip_code_is_in_state(zip_code, state):
+        raise ZipCodeNotInStateError
     return Project.objects.create(
         homeowner=homeowner,
         street_address=street_address,

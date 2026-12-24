@@ -3,7 +3,7 @@ from ninja import NinjaAPI
 from ninja.errors import ValidationError
 
 from auth.errors import InvalidCredentialsError, NotAuthenticatedError
-from projects.errors import ProjectClosedError, ProjectNotFoundError
+from projects.errors import ProjectClosedError, ProjectNotFoundError, ZipCodeNotInStateError
 from quotes.errors import QuoteChangedError, QuoteNotFoundError, QuoteNotPendingError
 from users.errors import EmailTakenError, WeakPasswordError, WrongRoleError
 
@@ -50,6 +50,14 @@ def register_error_handlers(api: NinjaAPI) -> None:
     @api.exception_handler(ProjectNotFoundError)
     def project_not_found(request: HttpRequest, exc: ProjectNotFoundError) -> HttpResponse:
         return error_response(request, 404, error("project_not_found", "This project does not exist."))
+
+    @api.exception_handler(ZipCodeNotInStateError)
+    def zip_code_not_in_state(request: HttpRequest, exc: ZipCodeNotInStateError) -> HttpResponse:
+        return error_response(
+            request,
+            400,
+            error("zip_code_not_in_state", "This ZIP code is not in the selected state.", "zip_code"),
+        )
 
     @api.exception_handler(ProjectClosedError)
     def project_closed(request: HttpRequest, exc: ProjectClosedError) -> HttpResponse:
