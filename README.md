@@ -2,16 +2,19 @@
 
 A marketplace where a homeowner describes a solar project once and installers compete for it with quotes.
 
+The backend is Django with Django Ninja on Python 3.15, the database is PostgreSQL 17, and the frontend is Vue 3 with Vite, Vue Router and TypeScript.
+
 ## Run
 
 Needs Docker, with ports 5173, 8000 and 5433 free.
 
 ```sh
+cp .env.example .env
 docker compose up --build -d
 docker compose exec server python manage.py seed
 ```
 
-The app is at http://localhost:5173 and the API reference at http://localhost:8000/api/docs. The server applies migrations when it starts, and the seed can be run again safely.
+The secret key and the database credentials are read from `.env`, which is not in the repository; the example values work as they are. The app is at http://localhost:5173 and the API reference at http://localhost:8000/api/docs. The server applies migrations when it starts, and the seed can be run again safely.
 
 ## Demo logins
 

@@ -10,7 +10,7 @@ down:
 	docker compose down
 
 psql:
-	docker compose exec db psql -U django solarmatch
+	docker compose exec db sh -c 'psql -U "$$POSTGRES_USER" "$$POSTGRES_DB"'
 
 run:
 	$(MANAGE) runserver
