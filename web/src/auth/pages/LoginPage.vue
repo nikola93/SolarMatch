@@ -14,7 +14,7 @@ import { loginSchema } from '../zod/login'
 
 const router = useRouter()
 
-const { mutate, isPending, error } = useMutation({
+const { mutate, isPending, error, reset } = useMutation({
   ...authLoginMutation(),
   onSuccess: ({ user }) => {
     currentUser.value = user
@@ -23,6 +23,13 @@ const { mutate, isPending, error } = useMutation({
   onError: (error) => showServerErrors(Form, error),
 })
 
+// A message from the server is about what was sent, so it goes away with the next edit.
+function clearServerError() {
+  if (error.value) {
+    reset()
+  }
+}
+
 // Capitalised because the template uses it as a tag, <Form.Field>, and WebStorm only follows such
 // a tag into the library when the name before the dot starts with a capital.
 const Form = useForm({
@@ -30,6 +37,7 @@ const Form = useForm({
   // Nothing is checked before the first submit attempt; after it, on every change.
   validationLogic: revalidateLogic(),
   validators: { onDynamic: loginSchema },
+  listeners: { onChange: clearServerError },
   onSubmit: ({ value }) => mutate({ body: loginSchema.parse(value) }),
 })
 const formErrors = computed(() => parseApiErrors(error.value).form)

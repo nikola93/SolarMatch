@@ -18,12 +18,20 @@ const {
   mutate,
   isPending,
   error,
+  reset,
   data: created,
 } = useMutation({
   ...homeownersProjectsCreateMutation(),
   onSuccess: () => Form.reset(),
   onError: (error) => showServerErrors(Form, error),
 })
+
+// A message from the server is about what was sent, so it goes away with the next edit.
+function clearServerError() {
+  if (error.value) {
+    reset()
+  }
+}
 
 // Capitalised because the template uses it as a tag, <Form.Field>, and WebStorm only follows such
 // a tag into the library when the name before the dot starts with a capital.
@@ -32,6 +40,7 @@ const Form = useForm({
   // Nothing is checked before the first submit attempt; after it, on every change.
   validationLogic: revalidateLogic(),
   validators: { onDynamic: projectCreateSchema },
+  listeners: { onChange: clearServerError },
   onSubmit: ({ value }) => mutate({ body: projectCreateSchema.parse(value) }),
 })
 const formErrors = computed(() => parseApiErrors(error.value).form)

@@ -98,3 +98,8 @@ of each part of the code. I was navigating the architectural and coding principa
 languages and frameworks.
 
 I think I made it within one (and a half maybe) working day to accomplish everything, roughly 12h of work.
+
+
+### Screenshots
+
+Link to Google Drive with SC (public link): https://drive.google.com/drive/folders/1gPfied4JqljFMxzPiBmCIl8XlDYM_Y_j

@@ -35,13 +35,20 @@ const {
 const quote = computed(() => data.value?.quote)
 const isMissing = computed(() => hasErrorType(loadError.value, 'quote_not_found'))
 
-const { mutate, isPending, error } = useMutation({
+const { mutate, isPending, error, reset } = useMutation({
   ...installersQuotesUpdateMutation(),
   onSuccess: async () => {
     await queryClient.invalidateQueries({ queryKey: installersQuotesListQueryKey() })
     return router.push({ name: 'installers-quote-list' })
   },
 })
+
+// A message from the server is about what was sent, so it goes away with the next edit.
+function clearServerError() {
+  if (error.value) {
+    reset()
+  }
+}
 
 // The form holds every field as text, so the stored numbers are turned into text for it.
 function toFormValues(quote: QuoteWithProjectResponse): QuoteDetailsValues {
@@ -84,6 +91,7 @@ function toFormValues(quote: QuoteWithProjectResponse): QuoteDetailsValues {
         pending-label="Saving quote…"
         :is-pending="isPending"
         :error="error"
+        @edit="clearServerError"
         @submit="(values) => mutate({ body: { ...values, quote_id: quoteId } })"
       />
     </template>
