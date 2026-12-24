@@ -6,15 +6,15 @@ from django.utils import timezone
 
 from homeowners.models import Homeowner
 from installers.models import Installer
+from projects.constants.project_statuses import ProjectStatus
 from projects.errors import ProjectClosedError, ProjectNotFoundError
 from projects.models import Project
-from projects.project_statuses import ProjectStatus
 from projects.services import get_own_project
 
+from .constants.quote_sorts import QuoteSort
+from .constants.quote_statuses import QuoteStatus
 from .errors import QuoteChangedError, QuoteNotFoundError, QuoteNotPendingError
 from .models import Quote
-from .quote_sorts import QuoteSort
-from .quote_statuses import QuoteStatus
 
 
 def _lock_own_pending_quote(*, installer: Installer, quote_id: int) -> Quote:

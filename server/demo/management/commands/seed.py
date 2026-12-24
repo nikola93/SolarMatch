@@ -8,10 +8,10 @@ from homeowners.models import Homeowner
 from homeowners.services import register_homeowner
 from installers.models import Installer
 from installers.services import register_installer
-from projects.project_statuses import ProjectStatus
-from projects.roof_types import RoofType
+from projects.constants.project_statuses import ProjectStatus
+from projects.constants.roof_types import RoofType
+from projects.constants.state_codes import StateCode
 from projects.services import create_project
-from projects.state_codes import StateCode
 from quotes.services import create_quote
 
 HOMEOWNER_EMAIL = "homeowner@example.com"

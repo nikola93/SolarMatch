@@ -4,8 +4,8 @@ from typing import Self
 from django.db import models
 from django.db.models import F, Q
 
-from .quote_sorts import QuoteSort
-from .quote_statuses import QuoteStatus
+from .constants.quote_sorts import QuoteSort
+from .constants.quote_statuses import QuoteStatus
 
 
 class QuoteQuerySet(models.QuerySet["Quote"]):

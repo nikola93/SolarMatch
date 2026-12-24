@@ -2,11 +2,11 @@ from django.db.models import QuerySet
 
 from homeowners.models import Homeowner
 
+from .constants.project_statuses import ProjectStatus
+from .constants.roof_types import RoofType
+from .constants.state_codes import StateCode
 from .errors import ProjectNotFoundError
 from .models import Project
-from .project_statuses import ProjectStatus
-from .roof_types import RoofType
-from .state_codes import StateCode
 
 
 def create_project(

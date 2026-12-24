@@ -8,8 +8,8 @@ from config.schemas import RequestSchema
 from installers.schemas import InstallerSummaryResponse
 from projects.schemas import ProjectSummaryResponse
 
-from .quote_sorts import QuoteSort
-from .quote_statuses import QuoteStatus
+from .constants.quote_sorts import QuoteSort
+from .constants.quote_statuses import QuoteStatus
 
 
 class QuoteDetails(RequestSchema):
