@@ -90,3 +90,11 @@ Choices made where the brief is silent or open.
 - Sorting puts the lowest price or the longest warranty first.
 - A ZIP code is five digits and must belong to the chosen state, which is one of the 50 states or DC.
 - The average monthly bill is in whole dollars.
+
+### Time spent / AI use
+
+Since I was priorly unfamiliar with the entire stack, I was using AI as an assistant while building the app, but with understanding
+of each part of the code. I was navigating the architectural and coding principals, questioning all the ambiguities around the
+languages and frameworks.
+
+I think I made it within one (and a half maybe) working day to accomplish everything, roughly 12h of work.
