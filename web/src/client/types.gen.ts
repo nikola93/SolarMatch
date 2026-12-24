@@ -296,6 +296,10 @@ export type QuoteWithInstallerResponse = {
     project_id: number;
     status: QuoteStatus;
     /**
+     * Version
+     */
+    version: number;
+    /**
      * System Size Kw
      */
     system_size_kw: string;
@@ -375,6 +379,10 @@ export type QuoteResponse = {
     project_id: number;
     status: QuoteStatus;
     /**
+     * Version
+     */
+    version: number;
+    /**
      * System Size Kw
      */
     system_size_kw: string;
@@ -418,12 +426,18 @@ export type QuoteResponse = {
 
 /**
  * HomeownerQuoteAcceptRequest
+ *
+ * `version` is the one the homeowner was shown, so an edit made since then is not accepted unseen.
  */
 export type HomeownerQuoteAcceptRequest = {
     /**
      * Quote Id
      */
     quote_id: number;
+    /**
+     * Version
+     */
+    version: number;
 };
 
 /**
@@ -644,6 +658,10 @@ export type QuoteWithProjectResponse = {
      */
     project_id: number;
     status: QuoteStatus;
+    /**
+     * Version
+     */
+    version: number;
     /**
      * System Size Kw
      */

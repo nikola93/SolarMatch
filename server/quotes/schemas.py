@@ -4,6 +4,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
+from config.schemas import RequestSchema
 from installers.schemas import InstallerSummaryResponse
 from projects.schemas import ProjectSummaryResponse
 
@@ -11,10 +12,8 @@ from .quote_sorts import QuoteSort
 from .quote_statuses import QuoteStatus
 
 
-class QuoteDetails(BaseModel):
+class QuoteDetails(RequestSchema):
     """The fields an installer fills in, shared by create and update."""
-
-    model_config = ConfigDict(extra="forbid")
 
     system_size_kw: Decimal = Field(gt=0, max_digits=5, decimal_places=2)
     total_price_usd: Decimal = Field(gt=0, max_digits=10, decimal_places=2)
@@ -31,6 +30,7 @@ class QuoteResponse(BaseModel):
     id: int
     project_id: int
     status: QuoteStatus
+    version: int
     system_size_kw: Decimal
     total_price_usd: Decimal
     price_per_watt_usd: Decimal
@@ -70,9 +70,7 @@ class InstallerQuoteUpdateResponse(BaseModel):
     quote: QuoteResponse
 
 
-class InstallerQuoteWithdrawRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+class InstallerQuoteWithdrawRequest(RequestSchema):
     quote_id: int
 
 
@@ -80,9 +78,7 @@ class InstallerQuoteWithdrawResponse(BaseModel):
     quote: QuoteResponse
 
 
-class InstallerQuoteGetRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+class InstallerQuoteGetRequest(RequestSchema):
     quote_id: int
 
 
@@ -90,17 +86,15 @@ class InstallerQuoteGetResponse(BaseModel):
     quote: QuoteWithProjectResponse
 
 
-class InstallerQuoteListRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+class InstallerQuoteListRequest(RequestSchema):
+    pass
 
 
 class InstallerQuoteListResponse(BaseModel):
     quotes: list[QuoteWithProjectResponse]
 
 
-class HomeownerQuoteListRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+class HomeownerQuoteListRequest(RequestSchema):
     project_id: int
     sort: QuoteSort = QuoteSort.TOTAL_PRICE
 
@@ -109,10 +103,11 @@ class HomeownerQuoteListResponse(BaseModel):
     quotes: list[QuoteWithInstallerResponse]
 
 
-class HomeownerQuoteAcceptRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+class HomeownerQuoteAcceptRequest(RequestSchema):
+    """`version` is the one the homeowner was shown, so an edit made since then is not accepted unseen."""
 
     quote_id: int
+    version: int
 
 
 class HomeownerQuoteAcceptResponse(BaseModel):

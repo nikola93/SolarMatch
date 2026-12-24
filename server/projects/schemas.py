@@ -3,14 +3,14 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
+from config.schemas import RequestSchema
+
 from .project_statuses import ProjectStatus
 from .roof_types import RoofType
 from .state_codes import StateCode
 
 
-class HomeownerProjectCreateRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+class HomeownerProjectCreateRequest(RequestSchema):
     street_address: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
     zip_code: Annotated[str, StringConstraints(pattern=r"^[0-9]{5}$")]
     state: StateCode
@@ -37,17 +37,15 @@ class HomeownerProjectCreateResponse(BaseModel):
     project: ProjectResponse
 
 
-class HomeownerProjectListRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+class HomeownerProjectListRequest(RequestSchema):
+    pass
 
 
 class HomeownerProjectListResponse(BaseModel):
     projects: list[ProjectResponse]
 
 
-class HomeownerProjectGetRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+class HomeownerProjectGetRequest(RequestSchema):
     project_id: int
 
 
@@ -55,9 +53,7 @@ class HomeownerProjectGetResponse(BaseModel):
     project: ProjectResponse
 
 
-class InstallerProjectListRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+class InstallerProjectListRequest(RequestSchema):
     state: StateCode | None = None
 
 
@@ -79,9 +75,7 @@ class InstallerProjectListResponse(BaseModel):
     projects: list[ProjectSummaryResponse]
 
 
-class InstallerProjectGetRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+class InstallerProjectGetRequest(RequestSchema):
     project_id: int
 
 

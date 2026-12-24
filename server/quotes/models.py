@@ -23,6 +23,8 @@ class Quote(models.Model):
     project = models.ForeignKey("projects.Project", on_delete=models.CASCADE, related_name="quotes")
     installer = models.ForeignKey("installers.Installer", on_delete=models.CASCADE, related_name="quotes")
     status = models.CharField(max_length=20, choices=QuoteStatus, default=QuoteStatus.PENDING)
+    # Goes up by one with every edit, so an accept can say which version the homeowner saw.
+    version = models.PositiveIntegerField(default=1)
     system_size_kw = models.DecimalField(max_digits=5, decimal_places=2)
     total_price_usd = models.DecimalField(max_digits=10, decimal_places=2)
     panel_manufacturer = models.CharField(max_length=100)

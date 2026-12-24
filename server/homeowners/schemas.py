@@ -1,11 +1,10 @@
-from pydantic import BaseModel, ConfigDict, EmailStr
+from pydantic import BaseModel, EmailStr
 
+from config.schemas import RequestSchema
 from users.schemas import Password, UserResponse
 
 
-class HomeownerRegisterRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+class HomeownerRegisterRequest(RequestSchema):
     email: EmailStr
     password: Password
 

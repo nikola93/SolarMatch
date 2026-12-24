@@ -103,7 +103,7 @@ const {
   error: acceptError,
 } = useMutation({
   ...homeownersQuotesAcceptMutation(),
-  // Also after a failure: the quote may have been withdrawn in the meantime.
+  // Also after a failure: the quote may have been withdrawn or edited in the meantime.
   onSettled: async () => {
     await Promise.all([
       // Without a sort in the key, this matches the list of this project in every sort order.
@@ -211,7 +211,7 @@ const QUOTE_CELL =
                         type="button"
                         class="cursor-pointer rounded-md bg-purple-600 px-3 py-1.5 font-medium text-white hover:bg-purple-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600 disabled:cursor-default disabled:opacity-60"
                         :disabled="isAccepting"
-                        @click="accept({ body: { quote_id: quote.id } })"
+                        @click="accept({ body: { quote_id: quote.id, version: quote.version } })"
                       >
                         {{ isAccepting ? 'Accepting…' : 'Yes, accept' }}
                       </button>

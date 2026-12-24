@@ -11,7 +11,7 @@ from projects.models import Project
 from projects.project_statuses import ProjectStatus
 from projects.services import get_own_project
 
-from .errors import QuoteNotFoundError, QuoteNotPendingError
+from .errors import QuoteChangedError, QuoteNotFoundError, QuoteNotPendingError
 from .models import Quote
 from .quote_sorts import QuoteSort
 from .quote_statuses import QuoteStatus
@@ -82,6 +82,7 @@ def update_quote(
     quote.warranty_years = warranty_years
     quote.estimated_annual_production_kwh = estimated_annual_production_kwh
     quote.message = message
+    quote.version += 1
     quote.save()
     quote.refresh_from_db()
     return quote
@@ -117,7 +118,7 @@ def list_project_quotes(*, homeowner: Homeowner, project_id: int, sort: QuoteSor
 
 
 @transaction.atomic
-def accept_quote(*, homeowner: Homeowner, quote_id: int) -> Quote:
+def accept_quote(*, homeowner: Homeowner, quote_id: int, version: int) -> Quote:
     # The project row is the lock that makes two accepts on one project wait for each other.
     project = (
         Project.objects.select_for_update(of=("self",))
@@ -129,6 +130,9 @@ def accept_quote(*, homeowner: Homeowner, quote_id: int) -> Quote:
     quote = Quote.objects.select_for_update().get(id=quote_id)
     if quote.status != QuoteStatus.PENDING:
         raise QuoteNotPendingError
+    # The homeowner agreed to the version they were shown, not to an edit made since.
+    if quote.version != version:
+        raise QuoteChangedError
 
     quote.status = QuoteStatus.ACCEPTED
     quote.save()

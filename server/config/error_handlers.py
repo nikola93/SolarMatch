@@ -4,7 +4,7 @@ from ninja.errors import ValidationError
 
 from auth.errors import InvalidCredentialsError, NotAuthenticatedError
 from projects.errors import ProjectClosedError, ProjectNotFoundError
-from quotes.errors import QuoteNotFoundError, QuoteNotPendingError
+from quotes.errors import QuoteChangedError, QuoteNotFoundError, QuoteNotPendingError
 from users.errors import EmailTakenError, WeakPasswordError, WrongRoleError
 
 from .schemas import ErrorDetail, ErrorResponse
@@ -62,3 +62,9 @@ def register_error_handlers(api: NinjaAPI) -> None:
     @api.exception_handler(QuoteNotPendingError)
     def quote_not_pending(request: HttpRequest, exc: QuoteNotPendingError) -> HttpResponse:
         return error_response(request, 400, error("quote_not_pending", "This quote is no longer pending."))
+
+    @api.exception_handler(QuoteChangedError)
+    def quote_changed(request: HttpRequest, exc: QuoteChangedError) -> HttpResponse:
+        return error_response(
+            request, 400, error("quote_changed", "The installer changed this quote. Check it again.")
+        )

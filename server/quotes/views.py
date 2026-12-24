@@ -137,5 +137,5 @@ def homeowner_quote_list(
 def homeowner_quote_accept(
     request: HomeownerRequest, data: HomeownerQuoteAcceptRequest
 ) -> HomeownerQuoteAcceptResponse:
-    quote = accept_quote(homeowner=request.auth, quote_id=data.quote_id)
+    quote = accept_quote(homeowner=request.auth, quote_id=data.quote_id, version=data.version)
     return HomeownerQuoteAcceptResponse.model_validate({"quote": quote})
