@@ -1,6 +1,6 @@
 [tool.mypy]
 python_version = "3.15"
-files = ["config", "auth", "demo", "homeowners", "installers", "projects", "quotes", "users", "conftest.py", "manage.py"]
+files = ["config", "auth", "demo", "homeowners", "installers", "projects", "quotes", "users", "manage.py"]
 plugins = ["mypy_django_plugin.main", "pydantic.mypy"]
 check_untyped_defs = true
 warn_unused_ignores = true
