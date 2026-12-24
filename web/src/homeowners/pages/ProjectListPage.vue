@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useQuery } from '@tanstack/vue-query'
 import { computed } from 'vue'
-import { homeownersProjectsListOptions } from '../../client/@tanstack/vue-query.gen'
+import { homeownersProjectsListOptions, homeownersQuotesCountOptions } from '../../client/@tanstack/vue-query.gen'
 import { formatDate, formatWholeUsd } from '../../utils/format.ts'
 import { PROJECT_STATUS_LABELS } from '../../constants/projectStatuses.ts'
 import { ROOF_TYPE_LABELS } from '../../constants/roofTypes.ts'
@@ -9,6 +9,16 @@ import { STATE_LABELS } from '../../constants/stateCodes.ts'
 
 const { data, isPending, isError, refetch } = useQuery(homeownersProjectsListOptions())
 const projects = computed(() => data.value?.projects ?? [])
+
+const { data: countData } = useQuery(homeownersQuotesCountOptions())
+// Null until the counts have loaded. The link then shows no number and stays usable.
+const quoteCounts = computed(() => {
+  if (!countData.value) {
+    return null
+  }
+  // The server leaves out a project that has no quotes to compare.
+  return new Map(countData.value.counts.map((count) => [count.project_id, count.quote_count]))
+})
 </script>
 
 <template>
@@ -45,11 +55,16 @@ const projects = computed(() => data.value?.projects ?? [])
         </p>
         <p v-if="project.note" class="mt-2 text-sm whitespace-pre-line">{{ project.note }}</p>
         <div class="mt-3 flex items-baseline justify-between gap-4 text-sm">
+          <span v-if="quoteCounts && !quoteCounts.has(project.id)" aria-disabled="true" class="opacity-60">
+            Compare quotes (0)
+          </span>
           <RouterLink
+            v-else
             :to="{ name: 'homeowners-quote-compare', params: { projectId: project.id } }"
             class="text-purple-600 underline dark:text-purple-400"
           >
             {{ project.status === 'open' ? 'Compare quotes' : 'See the quotes' }}
+            <template v-if="quoteCounts">({{ quoteCounts.get(project.id) }})</template>
           </RouterLink>
           <time :datetime="project.created_at">Created {{ formatDate(project.created_at) }}</time>
         </div>

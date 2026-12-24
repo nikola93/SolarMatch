@@ -359,6 +359,39 @@ export type HomeownerQuoteListRequest = {
 export type QuoteSort = 'total_price' | 'price_per_watt' | 'warranty';
 
 /**
+ * HomeownerQuoteCountResponse
+ *
+ * A project without quotes to compare has no entry.
+ */
+export type HomeownerQuoteCountResponse = {
+    /**
+     * Counts
+     */
+    counts: Array<QuoteCountResponse>;
+};
+
+/**
+ * QuoteCountResponse
+ */
+export type QuoteCountResponse = {
+    /**
+     * Project Id
+     */
+    project_id: number;
+    /**
+     * Quote Count
+     */
+    quote_count: number;
+};
+
+/**
+ * HomeownerQuoteCountRequest
+ */
+export type HomeownerQuoteCountRequest = {
+    [key: string]: never;
+};
+
+/**
  * HomeownerQuoteAcceptResponse
  */
 export type HomeownerQuoteAcceptResponse = {
@@ -1008,6 +1041,39 @@ export type HomeownersQuotesListResponses = {
 };
 
 export type HomeownersQuotesListResponse = HomeownersQuotesListResponses[keyof HomeownersQuotesListResponses];
+
+export type HomeownersQuotesCountData = {
+    body?: HomeownerQuoteCountRequest | null;
+    path?: never;
+    query?: never;
+    url: '/api/homeowners/quotes/count';
+};
+
+export type HomeownersQuotesCountErrors = {
+    /**
+     * Bad Request
+     */
+    400: ErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: ErrorResponse;
+};
+
+export type HomeownersQuotesCountError = HomeownersQuotesCountErrors[keyof HomeownersQuotesCountErrors];
+
+export type HomeownersQuotesCountResponses = {
+    /**
+     * OK
+     */
+    200: HomeownerQuoteCountResponse;
+};
+
+export type HomeownersQuotesCountResponse = HomeownersQuotesCountResponses[keyof HomeownersQuotesCountResponses];
 
 export type HomeownersQuotesAcceptData = {
     body: HomeownerQuoteAcceptRequest;

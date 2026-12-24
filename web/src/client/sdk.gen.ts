@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AuthCsrfData, AuthCsrfErrors, AuthCsrfResponses, AuthLoginData, AuthLoginErrors, AuthLoginResponses, AuthLogoutData, AuthLogoutErrors, AuthLogoutResponses, AuthMeData, AuthMeErrors, AuthMeResponses, HomeownersProjectsCreateData, HomeownersProjectsCreateErrors, HomeownersProjectsCreateResponses, HomeownersProjectsGetData, HomeownersProjectsGetErrors, HomeownersProjectsGetResponses, HomeownersProjectsListData, HomeownersProjectsListErrors, HomeownersProjectsListResponses, HomeownersQuotesAcceptData, HomeownersQuotesAcceptErrors, HomeownersQuotesAcceptResponses, HomeownersQuotesListData, HomeownersQuotesListErrors, HomeownersQuotesListResponses, HomeownersRegisterData, HomeownersRegisterErrors, HomeownersRegisterResponses, InstallersProjectsGetData, InstallersProjectsGetErrors, InstallersProjectsGetResponses, InstallersProjectsListData, InstallersProjectsListErrors, InstallersProjectsListResponses, InstallersQuotesCreateData, InstallersQuotesCreateErrors, InstallersQuotesCreateResponses, InstallersQuotesGetData, InstallersQuotesGetErrors, InstallersQuotesGetResponses, InstallersQuotesListData, InstallersQuotesListErrors, InstallersQuotesListResponses, InstallersQuotesUpdateData, InstallersQuotesUpdateErrors, InstallersQuotesUpdateResponses, InstallersQuotesWithdrawData, InstallersQuotesWithdrawErrors, InstallersQuotesWithdrawResponses, InstallersRegisterData, InstallersRegisterErrors, InstallersRegisterResponses } from './types.gen';
+import type { AuthCsrfData, AuthCsrfErrors, AuthCsrfResponses, AuthLoginData, AuthLoginErrors, AuthLoginResponses, AuthLogoutData, AuthLogoutErrors, AuthLogoutResponses, AuthMeData, AuthMeErrors, AuthMeResponses, HomeownersProjectsCreateData, HomeownersProjectsCreateErrors, HomeownersProjectsCreateResponses, HomeownersProjectsGetData, HomeownersProjectsGetErrors, HomeownersProjectsGetResponses, HomeownersProjectsListData, HomeownersProjectsListErrors, HomeownersProjectsListResponses, HomeownersQuotesAcceptData, HomeownersQuotesAcceptErrors, HomeownersQuotesAcceptResponses, HomeownersQuotesCountData, HomeownersQuotesCountErrors, HomeownersQuotesCountResponses, HomeownersQuotesListData, HomeownersQuotesListErrors, HomeownersQuotesListResponses, HomeownersRegisterData, HomeownersRegisterErrors, HomeownersRegisterResponses, InstallersProjectsGetData, InstallersProjectsGetErrors, InstallersProjectsGetResponses, InstallersProjectsListData, InstallersProjectsListErrors, InstallersProjectsListResponses, InstallersQuotesCreateData, InstallersQuotesCreateErrors, InstallersQuotesCreateResponses, InstallersQuotesGetData, InstallersQuotesGetErrors, InstallersQuotesGetResponses, InstallersQuotesListData, InstallersQuotesListErrors, InstallersQuotesListResponses, InstallersQuotesUpdateData, InstallersQuotesUpdateErrors, InstallersQuotesUpdateResponses, InstallersQuotesWithdrawData, InstallersQuotesWithdrawErrors, InstallersQuotesWithdrawResponses, InstallersRegisterData, InstallersRegisterErrors, InstallersRegisterResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -123,6 +123,18 @@ export const homeownersQuotesList = <ThrowOnError extends boolean = false>(optio
     headers: {
         'Content-Type': 'application/json',
         ...options.headers
+    }
+});
+
+/**
+ * Homeowner Quote Count
+ */
+export const homeownersQuotesCount = <ThrowOnError extends boolean = false>(options?: Options<HomeownersQuotesCountData, ThrowOnError>): RequestResult<HomeownersQuotesCountResponses, HomeownersQuotesCountErrors, ThrowOnError> => (options?.client ?? client).post<HomeownersQuotesCountResponses, HomeownersQuotesCountErrors, ThrowOnError>({
+    url: '/api/homeowners/quotes/count',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers
     }
 });
 

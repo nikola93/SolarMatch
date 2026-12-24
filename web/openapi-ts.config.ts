@@ -1,7 +1,7 @@
 import { defineConfig } from '@hey-api/openapi-ts'
 
 // Every RPC is a POST, so read-only ones are recognised by name to get query helpers.
-const READ_ONLY_RPC = /\/(get|list|search)$/
+const READ_ONLY_RPC = /\/(get|list|search|count)$/
 
 export default defineConfig({
   input: 'http://localhost:8000/api/openapi.json',
