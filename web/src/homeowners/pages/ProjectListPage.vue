@@ -2,7 +2,7 @@
 import { useQuery } from '@tanstack/vue-query'
 import { computed } from 'vue'
 import { homeownersProjectsListOptions } from '../../client/@tanstack/vue-query.gen'
-import { formatDate, formatWholeUsd } from '../../format'
+import { formatDate, formatWholeUsd } from '../../utils/format.ts'
 import { PROJECT_STATUS_LABELS } from '../../constants/projectStatuses.ts'
 import { ROOF_TYPE_LABELS } from '../../constants/roofTypes.ts'
 import { STATE_LABELS } from '../../constants/stateCodes.ts'

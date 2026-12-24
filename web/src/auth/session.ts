@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { authMe, type UserResponse } from './client'
+import { authMe, type UserResponse } from '../client'
 
 export const currentUser = ref<UserResponse | null>(null)
 export const sessionLoaded = ref(false)

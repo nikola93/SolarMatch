@@ -1,5 +1,5 @@
-import { authCsrf } from './client'
-import { client } from './client/client.gen'
+import { authCsrf } from '../client'
+import { client } from '../client/client.gen.ts'
 
 const CSRF_COOKIE = 'csrftoken'
 

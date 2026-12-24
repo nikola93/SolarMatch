@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ProjectSummaryResponse } from '../../client'
-import { formatWholeUsd } from '../../format'
+import { formatWholeUsd } from '../../utils/format.ts'
 import { ROOF_TYPE_LABELS } from '../../constants/roofTypes.ts'
 import { STATE_LABELS } from '../../constants/stateCodes.ts'
 

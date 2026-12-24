@@ -11,8 +11,8 @@ import {
   homeownersQuotesListQueryKey,
 } from '../../client/@tanstack/vue-query.gen'
 import QuoteStatusBadge from '../../components/QuoteStatusBadge.vue'
-import { hasErrorType, parseApiErrors } from '../../errors'
-import { formatNumber, formatUsd, formatYears } from '../../format'
+import { hasErrorType, parseApiErrors } from '../../errors/errors.ts'
+import { formatNumber, formatUsd, formatYears } from '../../utils/format.ts'
 import { QUOTE_SORT_LABELS } from '../../constants/quoteSorts.ts'
 import { STATE_LABELS } from '../../constants/stateCodes.ts'
 

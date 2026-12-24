@@ -1,6 +1,6 @@
 import { ref } from 'vue'
-import { initApi } from './api'
-import { loadCurrentUser } from './session'
+import { initApi } from './api/api.ts'
+import { loadCurrentUser } from './auth/session.ts'
 
 export function useBootstrap() {
   const status = ref<'loading' | 'ready' | 'error'>('loading')

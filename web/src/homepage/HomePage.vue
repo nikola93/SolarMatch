@@ -2,7 +2,7 @@
 import { useMutation } from '@tanstack/vue-query'
 import { useRouter } from 'vue-router'
 import { authLogoutMutation } from '../client/@tanstack/vue-query.gen'
-import { currentUser } from '../session'
+import { currentUser } from '../auth/session.ts'
 
 const router = useRouter()
 

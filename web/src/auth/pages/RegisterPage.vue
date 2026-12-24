@@ -6,8 +6,8 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { homeownersRegister, installersRegister, type Role } from '../../client'
 import FormField from '../../components/FormField.vue'
-import { parseApiErrors } from '../../errors'
-import { currentUser } from '../../session'
+import { parseApiErrors } from '../../errors/errors.ts'
+import { currentUser } from '../session.ts'
 import { type RegisterValues, registerSchema } from '../zod/register'
 
 const ROLES: { value: Role; label: string }[] = [

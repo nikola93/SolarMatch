@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/vue-query'
 import { computed, ref, useId } from 'vue'
 import type { StateCode } from '../../client'
 import { installersProjectsListOptions } from '../../client/@tanstack/vue-query.gen'
-import { formatDate } from '../../format'
+import { formatDate } from '../../utils/format.ts'
 import { STATE_LABELS } from '../../constants/stateCodes.ts'
 import ProjectSummary from '../components/ProjectSummary.vue'
 

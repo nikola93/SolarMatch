@@ -6,8 +6,8 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { authLoginMutation } from '../../client/@tanstack/vue-query.gen'
 import FormField from '../../components/FormField.vue'
-import { parseApiErrors } from '../../errors'
-import { currentUser } from '../../session'
+import { parseApiErrors } from '../../errors/errors.ts'
+import { currentUser } from '../session.ts'
 import { loginSchema } from '../zod/login'
 
 const router = useRouter()

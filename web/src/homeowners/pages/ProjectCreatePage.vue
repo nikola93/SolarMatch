@@ -7,7 +7,7 @@ import { homeownersProjectsCreateMutation } from '../../client/@tanstack/vue-que
 import FormField from '../../components/FormField.vue'
 import FormSelect from '../../components/FormSelect.vue'
 import FormTextarea from '../../components/FormTextarea.vue'
-import { parseApiErrors } from '../../errors'
+import { parseApiErrors } from '../../errors/errors.ts'
 import { ROOF_TYPE_LABELS } from '../../constants/roofTypes.ts'
 import { STATE_LABELS } from '../../constants/stateCodes.ts'
 import { projectCreateSchema } from '../zod/projectCreate'

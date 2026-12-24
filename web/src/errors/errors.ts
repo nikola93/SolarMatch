@@ -1,4 +1,4 @@
-import type { ErrorResponse } from './client'
+import type { ErrorResponse } from '../client'
 
 export type ApiErrors = {
   fields: Record<string, string[]>

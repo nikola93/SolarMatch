@@ -10,7 +10,7 @@ import {
   installersQuotesListQueryKey,
   installersQuotesUpdateMutation,
 } from '../../client/@tanstack/vue-query.gen'
-import { hasErrorType, parseApiErrors } from '../../errors'
+import { hasErrorType, parseApiErrors } from '../../errors/errors.ts'
 import ProjectSummary from '../components/ProjectSummary.vue'
 import QuoteFields from '../components/QuoteFields.vue'
 import { quoteDetailsSchema } from '../zod/quoteDetails'

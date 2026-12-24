@@ -7,8 +7,8 @@ import {
   installersQuotesWithdrawMutation,
 } from '../../client/@tanstack/vue-query.gen'
 import QuoteStatusBadge from '../../components/QuoteStatusBadge.vue'
-import { parseApiErrors } from '../../errors'
-import { formatDate, formatNumber, formatUsd, formatYears } from '../../format'
+import { parseApiErrors } from '../../errors/errors.ts'
+import { formatDate, formatNumber, formatUsd, formatYears } from '../../utils/format.ts'
 import ProjectSummary from '../components/ProjectSummary.vue'
 
 const queryClient = useQueryClient()

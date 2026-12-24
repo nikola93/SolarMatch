@@ -2,8 +2,8 @@ import { VueQueryPlugin, type VueQueryPluginOptions } from '@tanstack/vue-query'
 import { createApp } from 'vue'
 import './style.css'
 import App from './App.vue'
-import { isErrorResponse } from './errors'
-import { router } from './router'
+import { isErrorResponse } from './errors/errors.ts'
+import { router } from './api/router.ts'
 
 const queryOptions: VueQueryPluginOptions = {
   queryClientConfig: {
