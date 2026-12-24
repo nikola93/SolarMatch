@@ -103,6 +103,21 @@ class HomeownerQuoteListResponse(BaseModel):
     quotes: list[QuoteWithInstallerResponse]
 
 
+class HomeownerQuoteCountRequest(RequestSchema):
+    pass
+
+
+class QuoteCountResponse(BaseModel):
+    project_id: int
+    quote_count: int
+
+
+class HomeownerQuoteCountResponse(BaseModel):
+    """A project without quotes to compare has no entry."""
+
+    counts: list[QuoteCountResponse]
+
+
 class HomeownerQuoteAcceptRequest(RequestSchema):
     """`version` is the one the homeowner was shown, so an edit made since then is not accepted unseen."""
 

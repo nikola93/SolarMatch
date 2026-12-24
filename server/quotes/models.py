@@ -9,6 +9,10 @@ from .constants.quote_statuses import QuoteStatus
 
 
 class QuoteQuerySet(models.QuerySet["Quote"]):
+    def visible_to_homeowner(self) -> Self:
+        """A withdrawn quote is hidden from the homeowner; every other status is shown."""
+        return self.exclude(status=QuoteStatus.WITHDRAWN)
+
     def sorted_by(self, sort: QuoteSort) -> Self:
         match sort:
             case QuoteSort.TOTAL_PRICE:

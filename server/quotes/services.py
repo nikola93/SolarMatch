@@ -1,7 +1,7 @@
 from decimal import Decimal
 
 from django.db import transaction
-from django.db.models import QuerySet
+from django.db.models import Count, QuerySet
 from django.utils import timezone
 
 from homeowners.models import Homeowner
@@ -110,11 +110,22 @@ def list_own_quotes(*, installer: Installer) -> QuerySet[Quote]:
 def list_project_quotes(*, homeowner: Homeowner, project_id: int, sort: QuoteSort) -> QuerySet[Quote]:
     project = get_own_project(homeowner=homeowner, project_id=project_id)
     return (
-        Quote.objects.sorted_by(sort)
+        Quote.objects.visible_to_homeowner()
+        .sorted_by(sort)
         .filter(project=project)
-        .exclude(status=QuoteStatus.WITHDRAWN)
         .select_related("installer")
     )
+
+
+def count_project_quotes(*, homeowner: Homeowner) -> dict[int, int]:
+    """The number of quotes to compare, by project id. A project of the homeowner without any is left out."""
+    rows = (
+        Quote.objects.visible_to_homeowner()
+        .filter(project__homeowner=homeowner)
+        .values("project_id")
+        .annotate(quote_count=Count("id"))
+    )
+    return {row["project_id"]: row["quote_count"] for row in rows}
 
 
 @transaction.atomic

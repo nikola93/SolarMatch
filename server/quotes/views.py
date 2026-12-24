@@ -7,6 +7,8 @@ from installers.guards import InstallerRequest, installer_only
 from .schemas import (
     HomeownerQuoteAcceptRequest,
     HomeownerQuoteAcceptResponse,
+    HomeownerQuoteCountRequest,
+    HomeownerQuoteCountResponse,
     HomeownerQuoteListRequest,
     HomeownerQuoteListResponse,
     InstallerQuoteCreateRequest,
@@ -19,9 +21,11 @@ from .schemas import (
     InstallerQuoteUpdateResponse,
     InstallerQuoteWithdrawRequest,
     InstallerQuoteWithdrawResponse,
+    QuoteCountResponse,
 )
 from .services import (
     accept_quote,
+    count_project_quotes,
     create_quote,
     get_own_quote,
     list_own_quotes,
@@ -127,6 +131,23 @@ def homeowner_quote_list(
 ) -> HomeownerQuoteListResponse:
     quotes = list_project_quotes(homeowner=request.auth, project_id=data.project_id, sort=data.sort)
     return HomeownerQuoteListResponse.model_validate({"quotes": list(quotes)})
+
+
+@homeowner_router.post(
+    "/quotes/count",
+    response={200: HomeownerQuoteCountResponse, **ERRORS},
+    url_name="homeowners.quotes.count",
+)
+def homeowner_quote_count(
+    request: HomeownerRequest, data: HomeownerQuoteCountRequest | None = None
+) -> HomeownerQuoteCountResponse:
+    counts = count_project_quotes(homeowner=request.auth)
+    return HomeownerQuoteCountResponse(
+        counts=[
+            QuoteCountResponse(project_id=project_id, quote_count=quote_count)
+            for project_id, quote_count in counts.items()
+        ]
+    )
 
 
 @homeowner_router.post(
