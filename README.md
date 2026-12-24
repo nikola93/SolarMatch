@@ -2,6 +2,46 @@
 
 A marketplace where a homeowner describes a solar project once and installers compete for it with quotes.
 
+## Run
+
+Needs Docker, with ports 5173, 8000 and 5433 free.
+
+```sh
+docker compose up --build -d
+docker compose exec server python manage.py seed
+```
+
+The app is at http://localhost:5173 and the API reference at http://localhost:8000/api/docs. The server applies migrations when it starts, and the seed can be run again safely.
+
+## Demo logins
+
+The seed creates three accounts, all with the password `solarmatch-demo`.
+
+| Email | Role | Has |
+|---|---|---|
+| `homeowner@example.com` | Homeowner | Five projects, two of them with quotes |
+| `installer@example.com` | Installer (Sunworks) | Three pending quotes |
+| `installer2@example.com` | Installer (Brightside Solar) | Two pending quotes |
+
+## Test
+
+```sh
+docker compose exec server python -m pytest
+docker compose exec web npx vitest run
+```
+
+## Lint
+
+```sh
+docker compose exec server python -m ruff check
+docker compose exec server python -m ruff format --check
+docker compose exec server python -m mypy
+docker compose exec web npm run lint
+docker compose exec web npx vue-tsc -b
+```
+
+Ruff lints and checks formatting, mypy and `vue-tsc` check types, and `npm run lint` runs ESLint.
+
 ## Decisions
 
 Choices made where the brief is silent or open.
